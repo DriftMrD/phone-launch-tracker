@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="ibg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#050507"/><stop offset="1" stop-color="#0a0a16"/></linearGradient>
+    <linearGradient id="iwin1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0071e3" stop-opacity=".22"/><stop offset="1" stop-color="#0071e3" stop-opacity=".05"/></linearGradient>
+    <linearGradient id="iwin2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#af52de" stop-opacity=".22"/><stop offset="1" stop-color="#af52de" stop-opacity=".05"/></linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#ibg)"/>
+  <text x="80" y="120" fill="#a1a1a6" font-family="Arial" font-size="30" letter-spacing="4">iOS 27.1 · DUO ONLY</text>
+  <text x="80" y="190" fill="#ffffff" font-family="Arial" font-size="60" font-weight="bold">Split View 多任务</text>
+  <text x="80" y="250" fill="#a1a1a6" font-family="Arial" font-size="28">iPhone 首次真双开 · 折叠形态专属软件</text>
+
+  <!-- inner screen with two app windows -->
+  <g transform="translate(800,520)">
+    <rect x="-640" y="-270" width="1280" height="540" rx="34" fill="#0c0c12" stroke="#2c2c34" stroke-width="3"/>
+    <rect x="-616" y="-246" width="600" height="492" rx="20" fill="url(#iwin1)" stroke="#0071e3" stroke-width="2"/>
+    <rect x="16" y="-246" width="600" height="492" rx="20" fill="url(#iwin2)" stroke="#af52de" stroke-width="2"/>
+    <!-- left app content -->
+    <rect x="-596" y="-226" width="560" height="44" rx="10" fill="#0071e3" opacity=".5"/>
+    <rect x="-596" y="-166" width="360" height="20" rx="6" fill="#2c2c34"/>
+    <rect x="-596" y="-134" width="560" height="120" rx="12" fill="#181826"/>
+    <rect x="-596" y="-2" width="260" height="120" rx="12" fill="#181826"/>
+    <rect x="-312" y="-2" width="244" height="120" rx="12" fill="#181826"/>
+    <!-- right app content -->
+    <rect x="36" y="-226" width="560" height="44" rx="10" fill="#af52de" opacity=".5"/>
+    <rect x="36" y="-166" width="420" height="20" rx="6" fill="#2c2c34"/>
+    <rect x="36" y="-134" width="250" height="240" rx="12" fill="#181826"/>
+    <rect x="306" y="-134" width="290" height="116" rx="12" fill="#181826"/>
+    <rect x="306" y="6" width="290" height="116" rx="12" fill="#181826"/>
+    <!-- vertical dynamic island -->
+    <rect x="-14" y="-120" width="28" height="120" rx="14" fill="#3a3a44"/>
+  </g>
+  <text x="80" y="860" fill="#6e6e73" font-family="Arial" font-size="24">开合/姿态自适应布局 · 侧边 Dynamic Island · StandBy 双屏 · Siri AI 五语种</text>
+</svg>

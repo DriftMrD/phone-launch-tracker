@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="lbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#050507"/><stop offset="1" stop-color="#0a0a14"/></linearGradient>
+    <linearGradient id="lwhite" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5f5f7"/><stop offset="1" stop-color="#d8d8de"/></linearGradient>
+    <linearGradient id="lnight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a2740"/><stop offset="1" stop-color="#0a1020"/></linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#lbg)"/>
+  <text x="80" y="120" fill="#a1a1a6" font-family="Arial" font-size="30" letter-spacing="4">COLORWAYS</text>
+  <text x="80" y="190" fill="#ffffff" font-family="Arial" font-size="60" font-weight="bold">两种配色</text>
+
+  <!-- Star White -->
+  <g transform="translate(430,520)">
+    <rect x="-110" y="-280" width="220" height="560" rx="40" fill="url(#lwhite)" stroke="#cfcfd6" stroke-width="2"/>
+    <rect x="-92" y="-262" width="184" height="524" rx="28" fill="#0a0a0e"/>
+    <circle cx="0" cy="-228" r="9" fill="#2c2c34"/>
+    <rect x="-72" y="-244" width="44" height="44" rx="12" fill="#1c1c22"/>
+    <rect x="28" y="-244" width="44" height="44" rx="12" fill="#1c1c22"/>
+    <text x="0" y="330" text-anchor="middle" fill="#f5f5f7" font-family="Arial" font-size="30" font-weight="bold">Star White</text>
+  </g>
+
+  <!-- Night Sky -->
+  <g transform="translate(980,520)">
+    <rect x="-110" y="-280" width="220" height="560" rx="40" fill="url(#lnight)" stroke="#2a3a5c" stroke-width="2"/>
+    <rect x="-92" y="-262" width="184" height="524" rx="28" fill="#05060a"/>
+    <circle cx="0" cy="-228" r="9" fill="#2c2c34"/>
+    <rect x="-72" y="-244" width="44" height="44" rx="12" fill="#16203a"/>
+    <rect x="28" y="-244" width="44" height="44" rx="12" fill="#16203a"/>
+    <text x="0" y="330" text-anchor="middle" fill="#a1a1a6" font-family="Arial" font-size="30" font-weight="bold">Night Sky</text>
+  </g>
+
+  <text x="80" y="860" fill="#6e6e73" font-family="Arial" font-size="24">抛光钛金属边框 · Ceramic Shield 2 前屏 · 三款存储 256GB 起</text>
+</svg>

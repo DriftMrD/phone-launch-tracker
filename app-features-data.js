@@ -9,6 +9,7 @@ module.exports = {
 
 PHONES: [
   { id: 'iphone18',         name: 'iPhone 18',        brand: 'apple',   os: 'iOS 27' },
+  { id: 'iphoneduo',        name: 'iPhone Duo',       brand: 'apple',   os: 'iOS 27.1' },
   { id: 'samsungs26',       name: 'Galaxy S26',       brand: 'samsung', os: 'One UI 9' },
   { id: 'samsungzfold8',    name: 'Z Fold 8',         brand: 'samsung', os: 'One UI 9' },
   { id: 'huaweimatext2',    name: 'Mate XT 2',        brand: 'huawei',  os: 'HarmonyOS 7' },
@@ -970,6 +971,35 @@ FEATURES: [
   desc: 'iOS 27.1 于 10/12 抢先向 iPhone Duo 推送（构建 24A94425，替换预装 24A94232），为 10/23 开售做准备：内屏 7.6″ Split View 双开并排 App、开合/姿态自适应布局、重设计 Dynamic Island、Call Context 来电信息组件、StandBy 适配折叠姿态。其他 iPhone 走 iOS 27.2 节奏。',
   note: 'iOS 把折叠形态当成「一次大版本专属适配」而非通用能力，说明折叠 UI 的工程量级。tOS 若规划折叠/双屏，应把「分屏/姿态自适应/外屏预览」作为独立产品模块立项，而非挂在通用主题里。',
   source: { kind: 'update', label: '系统更新 · iOS 27.1', href: 'updates/apple-ios27.html', url: 'https://www.macobserver.com/news/apple-releases-ios-27-1-update-for-iphone-duo-ahead-of-launch/' }
+},
+
+/* ========== iPhone Duo（2026-10-23 开售）新增 ========== */
+
+{
+  name: 'Siri AI 折叠版：屏幕感知 + 跨 App 编排，Duo 独占五语种',
+  product: 'assistant',
+  phones: ['iphoneduo'],
+  desc: 'iPhone Duo 搭载 iOS 27.1，Siri AI 支持屏幕感知与跨 App 编排；随 Duo 上线法/日/韩/葡/西五种语言，但中国大陆与欧盟仍暂不提供。',
+  note: '语音助手真正的护城河是「看得懂屏幕、能替你跨 App 办事」。苹果把 Siri AI 作为折叠专属卖点之一，方向对；但区域限制（EU/中国不上线）对国内用户是硬伤，tOS 海外机更该强调 on-device 与合规路径。',
+  source: { kind: 'launch', label: '发布会 · iPhone Duo', href: 'reports/iphoneduo.html', url: 'https://www.apple.com/iphone-duo/' }
+},
+
+{
+  name: 'StandBy 折叠姿态适配：双屏皆可当时钟与相框',
+  product: 'clock',
+  phones: ['iphoneduo'],
+  desc: 'iOS 27.1 让 StandBy 在 iPhone Duo 的内屏与外屏都能显示时钟、照片、小组件与日历，不接电也可常亮，折叠/半开姿态自动适配布局。',
+  note: '把「充电时的副屏」做成折叠双屏通用能力，是 iPhone 首次。tOS 若有折叠/双屏规划，也应把 StandBy 类常亮场景前置，而不是只卷主屏息屏显示。',
+  source: { kind: 'launch', label: '发布会 · iPhone Duo', href: 'reports/iphoneduo.html', url: 'https://www.apple.com/newsroom/2026/10/open-up-to-new-possibilities-with-iphone-duo/' }
+},
+
+{
+  name: '折叠形态独占交互：外屏 Duo Preview + Smart Take + 半折支架',
+  product: 'labs',
+  phones: ['iphoneduo'],
+  desc: 'iPhone Duo 的外屏 Duo Preview 给被拍者实时预览、Smart Take 端侧 AI 等所有人就绪后自动拍摄、Kid Cue 外屏播放动画引导儿童看镜头；半折可立起当支架免手持自拍。这些只有折叠形态才做得出来的交互，是 Duo 影像体验的核心差异点。',
+  note: '折叠屏的影像价值不在像素，而在「形态独占玩法」。外屏预览/Smart Take/半折支架这类交互，普通直板机复制不了，正是 tOS 规划折叠时应优先复刻的方向——功能级、可感知、不靠参数堆砌。',
+  source: { kind: 'launch', label: '发布会 · iPhone Duo', href: 'reports/iphoneduo.html', url: 'https://www.apple.com/iphone-duo/' }
 }
 
 ]

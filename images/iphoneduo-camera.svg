@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#050507"/><stop offset="1" stop-color="#0a0a14"/></linearGradient>
+    <radialGradient id="clens" cx="40%" cy="35%" r="65%"><stop offset="0" stop-color="#1a1a22"/><stop offset="1" stop-color="#050507"/></radialGradient>
+    <linearGradient id="cring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a44"/><stop offset="1" stop-color="#101016"/></linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#cbg)"/>
+  <g transform="translate(560,460)">
+    <rect x="-150" y="-150" width="300" height="300" rx="64" fill="#101016" stroke="#2c2c34" stroke-width="2"/>
+    <circle cx="-62" cy="-62" r="92" fill="url(#clens)" stroke="url(#cring)" stroke-width="10"/>
+    <circle cx="62" cy="62" r="92" fill="url(#clens)" stroke="url(#cring)" stroke-width="10"/>
+    <circle cx="-62" cy="-62" r="52" fill="#050608" stroke="#23232b" stroke-width="3"/>
+    <circle cx="62" cy="62" r="52" fill="#050608" stroke="#23232b" stroke-width="3"/>
+    <circle cx="-62" cy="-62" r="20" fill="#0a0a12"/>
+    <circle cx="62" cy="62" r="20" fill="#0a0a12"/>
+    <circle cx="-62" cy="-62" r="8" fill="#0071e3" opacity=".7"/>
+    <circle cx="62" cy="62" r="8" fill="#0071e3" opacity=".7"/>
+  </g>
+  <text x="980" y="250" fill="#ffffff" font-family="Arial" font-size="56" font-weight="bold">双 48MP 系统</text>
+  <text x="980" y="310" fill="#a1a1a6" font-family="Arial" font-size="32">Fusion 主摄 (f/1.6) + 48MP 超广角</text>
+  <g font-family="Arial" fill="#f5f5f7">
+    <text x="980" y="410" font-size="38" font-weight="bold">无独立长焦 · 2x 光学品质裁切</text>
+    <text x="980" y="480" font-size="38" font-weight="bold">12MP 外屏前摄 + 屏下内屏前摄</text>
+    <text x="980" y="550" font-size="38" font-weight="bold">4K Dolby Vision · 最高 120fps</text>
+  </g>
+  <text x="980" y="640" fill="#6e6e73" font-family="Arial" font-size="28">Duo 专属：Smart Take / Duo Preview / Kid Cue / Duo FaceTime</text>
+  <text x="980" y="710" fill="#6e6e73" font-family="Arial" font-size="28">无 ProRAW / ProRes / 可变光圈（留予 Pro 系列）</text>
+</svg>

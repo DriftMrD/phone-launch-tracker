@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iPhone Duo 发布会报告 · 手机发布会追踪器</title>
+<style>
+  :root {
+    --bg: #000000;
+    --surface: #0a0a0a;
+    --card: #0f0f0f;
+    --card-hover: #141414;
+    --border: #1c1c1e;
+    --border-light: #2c2c2e;
+    --text: #f5f5f7;
+    --text-secondary: #a1a1a6;
+    --text-muted: #6e6e73;
+    --white: #ffffff;
+
+    --apple-blue: #0071e3;
+    --apple-purple: #af52de;
+    --apple-pink: #ff375f;
+    --apple-orange: #ff9f0a;
+    --apple-green: #34c759;
+    --apple-teal: #5ac8fa;
+
+    --grad-hero: linear-gradient(180deg, #000000 0%, #0a0a14 50%, #0d0a18 100%);
+    --grad-accent: linear-gradient(135deg, var(--apple-blue) 0%, var(--apple-purple) 45%, var(--apple-pink) 100%);
+    --grad-soft: linear-gradient(135deg, rgba(0,113,227,0.08) 0%, rgba(175,82,222,0.08) 50%, rgba(255,55,95,0.06) 100%);
+
+    --font-sans: 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+    --font-mono: 'SF Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-weight: 400;
+  }
+
+  .report-page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 40px 120px;
+    position: relative;
+  }
+
+  /* ==================== HERO ==================== */
+  .hero {
+    position: relative;
+    min-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 40px 60px;
+    margin: 0 -40px;
+    overflow: hidden;
+    background: var(--grad-hero);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 40%, rgba(0,113,227,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 35% at 25% 45%, rgba(175,82,222,0.05) 0%, transparent 50%),
+      radial-gradient(ellipse 40% 35% at 75% 45%, rgba(255,55,95,0.05) 0%, transparent 50%);
+    z-index: 0;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 300px;
+    background: linear-gradient(to top, var(--bg) 0%, transparent 100%);
+    z-index: 1;
+  }
+
+  .hero > * { position: relative; z-index: 2; }
+
+  .hero-logo {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 40px;
+    opacity: 0.9;
+  }
+  .hero-logo svg { width: 100%; height: 100%; }
+
+  .hero-kicker {
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 {
+    font-size: clamp(44px, 7.5vw, 84px);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    color: var(--white);
+    margin-bottom: 28px;
+  }
+
+  .hero h1 .grad {
+    background: var(--grad-accent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero-sub {
+    font-size: 19px;
+    font-weight: 400;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 600px;
+    margin-bottom: 48px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--white);
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 10px 24px;
+    border-radius: 980px;
+    margin-bottom: 32px;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--apple-blue);
+    border-radius: 50%;
+    box-shadow: 0 0 12px rgba(0,113,227,0.5);
+  }
+
+  .hero-tags {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .hero-tags span {
+    font-size: 14px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hero-tags span::before {
+    content: '';
+    width: 4px; height: 4px;
+    background: var(--text-muted);
+    border-radius: 50%;
+    opacity: 0.4;
+  }
+  .hero-tags span:first-child::before { display: none; }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    opacity: 0.4;
+    animation: heroFloat 3s ease-in-out infinite;
+  }
+  .hero-scroll svg { width: 20px; height: 20px; stroke: var(--text-muted); stroke-width: 1.5; }
+  @keyframes heroFloat {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(10px); }
+  }
+
+  /* ==================== BENTO ==================== */
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin: 0 0 80px;
+  }
+  .bento-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px 28px;
+    transition: all 0.35s cubic-bezier(0.25, 0, 0, 1);
+    position: relative;
+  }
+  .bento-card:hover { background: var(--card-hover); border-color: var(--border-light); transform: scale(1.01); }
+  .bento-card.col-2 { grid-column: span 2; }
+  .bento-card.col-3 { grid-column: span 3; }
+  .bento-card.col-6 { grid-column: span 6; }
+  .bento-card.hero-card {
+    background:
+      radial-gradient(ellipse 80% 40% at 70% 15%, rgba(0,113,227,0.06), transparent 55%),
+      radial-gradient(ellipse 60% 30% at 30% 80%, rgba(175,82,222,0.05), transparent 50%),
+      var(--card);
+    border-color: var(--border-light);
+  }
+  .bento-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .bento-num {
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+  .bento-num.large { font-size: 56px; }
+  .bento-val { font-size: 14px; color: var(--text-secondary); line-height: 1.55; font-weight: 400; }
+  .bento-card.hero-card .bento-headline {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+  .bento-card.hero-card .bento-headline .grad {
+    background: var(--grad-accent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bento-card.hero-card .bento-sub { font-size: 15px; color: var(--text-secondary); line-height: 1.65; max-width: 600px; }
+  .bento-accent-line {
+    position: absolute;
+    top: 0; left: 28px; right: 28px;
+    height: 1px;
+    background: var(--grad-accent);
+    opacity: 0.25;
+  }
+
+  /* ==================== SECTION DIVIDER ==================== */
+  .section-divider { height: 1px; background: var(--border); margin: 40px 0; position: relative; }
+  .section-divider::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 60px; height: 1px;
+    background: var(--grad-accent);
+    opacity: 0.4;
+  }
+
+  /* ==================== CHAPTER ==================== */
+  .chapter { margin: 80px 0 32px; }
+  .chapter-badge { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+  .chapter-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--grad-accent);
+    box-shadow: 0 0 16px rgba(175,82,222,0.3);
+  }
+  .chapter-num { font-family: var(--font-mono); font-size: 13px; font-weight: 600; letter-spacing: 0.06em; color: var(--text-muted); }
+  .chapter-kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: var(--text-muted); text-transform: uppercase; }
+  .chapter-title {
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: var(--white);
+    margin: 0 0 20px;
+  }
+  .chapter-intro {
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    max-width: 680px;
+  }
+  .chapter-intro strong { color: var(--text); font-weight: 600; }
+
+  /* ==================== FEATURE ==================== */
+  .feat { margin: 48px 0; padding: 0; }
+  .feat-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+  .feat-num { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.04em; }
+  .feat-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    padding: 4px 12px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .feat-tag.pro { color: var(--apple-blue); border-color: rgba(0,113,227,0.15); }
+  .feat-tag.ultra { color: var(--apple-purple); border-color: rgba(175,82,222,0.15); }
+  .feat-tag.ai { color: var(--apple-pink); border-color: rgba(255,55,95,0.15); }
+  .feat-tag.chip { color: var(--apple-teal); border-color: rgba(90,200,250,0.15); }
+  .feat-tag.cam { color: var(--apple-orange); border-color: rgba(255,159,10,0.15); }
+  .feat-title {
+    font-size: clamp(22px, 3.5vw, 30px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    margin: 0 0 20px;
+  }
+  .feat p { font-size: 16px; font-weight: 400; color: var(--text-secondary); line-height: 1.75; margin-bottom: 14px; }
+  .feat p strong { color: var(--text); font-weight: 600; }
+  .feat ul { padding-left: 18px; margin: 12px 0 18px; list-style: none; }
+  .feat li { font-size: 15px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 8px; padding-left: 14px; position: relative; }
+  .feat li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 10px;
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    opacity: 0.5;
+  }
+  .feat li strong { color: var(--text); font-weight: 600; }
+
+  /* ==================== COLUMNS ==================== */
+  .cols { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: 32px; align-items: start; margin: 24px 0; }
+  .cols-2 { grid-template-columns: 1fr 1fr; }
+
+  /* ==================== FIGURE ==================== */
+  .fig {
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--card);
+    position: relative;
+    transition: border-color 0.3s;
+  }
+  .fig:hover { border-color: var(--border-light); }
+  .fig img { width: 100%; display: block; cursor: pointer; transition: transform 0.4s cubic-bezier(0.25, 0, 0, 1); }
+  .fig img:hover { transform: scale(1.02); }
+  .fig figcaption {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-muted);
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+    line-height: 1.5;
+    background: var(--card);
+  }
+  .fig-badge {
+    position: absolute;
+    top: 12px; left: 12px; z-index: 2;
+    font-size: 11px; font-weight: 600;
+    color: var(--white);
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 4px 12px;
+    border-radius: 6px;
+    letter-spacing: 0.02em;
+  }
+
+  /* ==================== AI BOX ==================== */
+  .ai-box {
+    position: relative;
+    border-radius: 16px;
+    padding: 28px;
+    margin: 20px 0;
+    background: var(--card);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .ai-box::before {
+    content: '';
+    position: absolute; inset: 0;
+    border-radius: 16px;
+    padding: 1px;
+    background: var(--grad-accent);
+    opacity: 0.3;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .ai-box .ai-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.04em;
+    color: var(--apple-pink);
+    margin-bottom: 16px;
+  }
+  .ai-box .ai-badge::before { content: ''; width: 6px; height: 6px; background: var(--grad-accent); border-radius: 50%; }
+
+  /* ==================== NOTE ==================== */
+  .note { border-radius: 14px; padding: 18px 22px; margin: 18px 0; }
+  .note-comment { background: rgba(0,113,227,0.04); border: 1px solid rgba(0,113,227,0.08); }
+  .note-warning { background: rgba(255,159,10,0.04); border: 1px solid rgba(255,159,10,0.08); }
+  .note-label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 8px; }
+  .note-comment .note-label { color: var(--apple-blue); }
+  .note-warning .note-label { color: var(--apple-orange); }
+  .note-text { font-size: 15px; font-weight: 400; color: var(--text-secondary); line-height: 1.7; }
+  .note-text strong { color: var(--text); font-weight: 600; }
+
+  /* ==================== SPEC TABLE ==================== */
+  .spec-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 20px 0 28px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .spec-table th {
+    background: var(--card);
+    text-align: left;
+    padding: 12px 18px;
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--border);
+    text-transform: uppercase;
+  }
+  .spec-table td { padding: 12px 18px; border-bottom: 1px solid var(--border); color: var(--text-secondary); background: var(--surface); }
+  .spec-table tr:last-child td { border-bottom: none; }
+  .spec-table td strong { color: var(--text); font-weight: 600; }
+
+  /* ==================== TIMELINE ==================== */
+  .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0 32px; }
+  .timeline-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 22px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+  .timeline-item:hover { border-color: var(--border-light); background: var(--card-hover); }
+  .timeline-phase { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: var(--text-muted); text-transform: uppercase; margin-bottom: 10px; }
+  .timeline-date { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; color: var(--white); margin-bottom: 8px; }
+  .timeline-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+  .timeline-item.active { border-color: rgba(0,113,227,0.25); background: rgba(0,113,227,0.03); }
+  .timeline-item.active .timeline-phase { color: var(--apple-blue); }
+
+  /* ==================== LIGHTBOX ==================== */
+  .lightbox {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 2000;
+    background: rgba(0,0,0,0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-out;
+  }
+  .lightbox.show { display: flex; }
+  .lightbox img { max-width: 92vw; max-height: 88vh; border-radius: 8px; object-fit: contain; box-shadow: 0 8px 40px rgba(0,0,0,0.5); }
+
+  /* ==================== FOOTER ==================== */
+  .page-footer { text-align: center; padding: 60px 0 20px; border-top: 1px solid var(--border); margin-top: 80px; }
+  .page-footer a { color: var(--apple-blue); text-decoration: none; transition: opacity 0.2s; }
+  .page-footer a:hover { opacity: 0.7; }
+  .page-footer p { font-size: 13px; font-weight: 400; color: var(--text-muted); line-height: 1.6; }
+
+  /* ==================== MOBILE ==================== */
+  @media (max-width: 768px) {
+    .report-page { padding: 0 20px 80px; }
+    .hero { min-height: 85vh; padding: 60px 20px 40px; margin: 0 -20px; }
+    .hero h1 { font-size: 40px; }
+    .hero-sub { font-size: 16px; }
+    .hero-logo { width: 40px; height: 40px; margin-bottom: 28px; }
+    .bento { grid-template-columns: 1fr 1fr; }
+    .bento-card.col-2 { grid-column: span 2; }
+    .bento-card.col-3 { grid-column: span 3; }
+    .bento-card.col-6 { grid-column: span 2; }
+    .bento-card.hero-card .bento-headline { font-size: 20px; }
+    .chapter { margin: 56px 0 24px; }
+    .chapter-title { font-size: 28px; }
+    .cols { grid-template-columns: 1fr; gap: 24px; }
+    .cols-2 { grid-template-columns: 1fr; }
+    .feat { margin: 36px 0; }
+    .feat-title { font-size: 24px; }
+    .timeline { grid-template-columns: 1fr; }
+    .hero-scroll { bottom: 32px; }
+  }
+  @media (max-width: 480px) {
+    .bento { grid-template-columns: 1fr; }
+    .bento-card.col-2, .bento-card.col-3, .bento-card.col-6 { grid-column: auto; }
+    .hero h1 { font-size: 34px; }
+    .hero-sub { font-size: 15px; }
+    .hero-tags { gap: 12px; }
+    .hero-tags span { font-size: 12px; }
+    .chapter-title { font-size: 24px; }
+    .feat-title { font-size: 20px; }
+    .bento-num { font-size: 32px; }
+    .bento-num.large { font-size: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="report-page">
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero">
+    <div class="hero-logo">
+      <svg viewBox="0 0 24 24" fill="white">
+        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+      </svg>
+    </div>
+    <div class="hero-kicker">Apple Park, Cupertino · 2026 年 9 月 9 日发布 · 10 月 23 日开售</div>
+    <h1>iPhone Duo<br>&amp; <span class="grad">首款折叠屏</span></h1>
+    <p class="hero-sub">苹果迟到七年交出的折叠答卷——7.6″ 内屏 + 5.4″ 外屏、A20 Pro 2nm、无 Face ID（改侧边 Touch ID）。$1,999 起，史上最贵 iPhone，也是最「做减法」的一代。</p>
+    <div class="hero-badge">已开售 · 10 月 23 日 · 70+ 国家首批发售</div>
+    <div class="hero-tags">
+      <span>A20 Pro · 台积电 2nm</span>
+      <span>7.6″ 内屏 120Hz</span>
+      <span>首款折叠 iPhone</span>
+      <span>iOS 27.1 折叠专属</span>
+    </div>
+    <div class="hero-scroll">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </div>
+  </section>
+
+  <!-- ==================== BENTO ==================== -->
+  <div class="bento">
+    <div class="bento-card col-6 hero-card">
+      <div class="bento-accent-line"></div>
+      <div class="bento-label">核心结论</div>
+      <div class="bento-headline">折叠屏的「<span class="grad">第一代 fun</span>」，贵但形态正确</div>
+      <div class="bento-sub">MKBHD 评价其为「real first generation fun」——内屏体验惊艳、铰链扎实，但 254g 偏重、无长焦、生态尚需约半年成熟。它是 specialised 产品，不是失败品，买它要先接受一堆权衡。</div>
+    </div>
+
+    <div class="bento-card col-2">
+      <div class="bento-label">起售价</div>
+      <div class="bento-num">$1,999</div>
+      <div class="bento-val">256GB 起；国行 15999 元起，2TB 顶配 26499 元</div>
+    </div>
+    <div class="bento-card col-2">
+      <div class="bento-label">内屏</div>
+      <div class="bento-num">7.6″</div>
+      <div class="bento-val">120Hz OLED · 3000nits · 纳米纹理弱化折痕</div>
+    </div>
+    <div class="bento-card col-2">
+      <div class="bento-num large">254g</div>
+      <div class="bento-val">Grade 5 钛金属 · 折叠 11.3mm / 展开 5.2mm · IP68</div>
+    </div>
+
+    <div class="bento-card col-3">
+      <div class="bento-label">核心芯片</div>
+      <div class="bento-num large">A20 Pro</div>
+      <div class="bento-val">台积电 2nm · 12GB RAM · 自研 C2 基带 + N1 无线</div>
+    </div>
+    <div class="bento-card col-3">
+      <div class="bento-label">关键节点</div>
+      <div class="bento-num large">10·23</div>
+      <div class="bento-val">9/9 发布 → 10/16 预购 → 10/23 开售 + iOS 27.1</div>
+    </div>
+  </div>
+
+  <!-- ==================== CHAPTER 01: 形态设计 ==================== -->
+  <div class="section-divider"></div>
+
+  <div class="chapter">
+    <div class="chapter-badge">
+      <span class="chapter-dot"></span>
+      <span class="chapter-num">01</span>
+      <span class="chapter-kicker">DESIGN</span>
+    </div>
+    <h2 class="chapter-title">形态设计：从零造的折叠，不是「挂铰链」</h2>
+    <p class="chapter-intro">相较竞品那种「旗舰塞个铰链」的折法，iPhone Duo 从软件、相机到电池都围绕折叠重做。展开的观感与厚度，是这一代最硬的底气。</p>
+  </div>
+
+  <div class="feat">
+    <div class="feat-meta">
+      <span class="feat-num">01</span>
+      <span class="feat-tag pro">形态</span>
+      <span class="feat-tag pro">折叠</span>
+    </div>
+    <h3 class="feat-title">书本式内折：外屏 5.4″，内屏 7.6″</h3>
+    <div class="cols">
+      <figure class="fig">
+        <img src="../images/iphoneduo-fold.svg" onclick="openLightbox(this.src)" alt="iPhone Duo 折叠与展开两种形态" loading="lazy">
+        <figcaption>折叠态 5.4″ 外屏（约 90% iPhone 18 Pro 屏占比）；展开 7.6″ 内屏，面积比 18 Pro Max 大 50%</figcaption>
+      </figure>
+      <div>
+        <p>iPhone Duo 采用横向书本式内折，内外双屏均支持 120Hz ProMotion 自适应刷新：</p>
+        <ul>
+          <li><strong>外屏 5.4″</strong>：覆盖约 90% 的 iPhone 18 Pro 显示面积，单手可用不展开；</li>
+          <li><strong>内屏 7.6″</strong>：峰值 3000nits，纳米纹理（nano-texture）镀层削弱反光、让折痕几乎不可见；</li>
+          <li><strong>展开 5.2mm / 折叠 11.3mm</strong>，是 iPhone 史上最薄；铰链由 100+ 精密零件组成；</li>
+          <li><strong>Grade 5 钛金属</strong>中框 + Ceramic Shield 2 前屏，IP68 防水——折叠品类罕见。</li>
+        </ul>
+        <div class="note note-comment">
+          <span class="note-label">点评</span>
+          <div class="note-text">折痕「视觉近乎无」是苹果这一代最被反复提及的卖点。但需注意：它靠纳米玻璃雾面在视觉上弱化反射，物理折痕仍在——何同学 3000 次折叠测试后折痕已加深。长期耐用性要等首批用户用满一年才有结论。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="feat">
+    <div class="feat-meta">
+      <span class="feat-num">02</span>
+      <span class="feat-tag ultra">取舍</span>
+      <span class="feat-tag ultra">第一代</span>
+    </div>
+    <h3 class="feat-title">为轻薄让路：无 Face ID、无长焦、eSIM-only</h3>
+    <p>第一代折叠做了大量激进取舍——这些直接影响日常体验，下单前必须看清：</p>
+    <ul>
+      <li><strong>取消 Face ID</strong>：改为侧边电源键集成 Touch ID（开/合都可用），但有用户反馈内置解锁有可感知延迟；</li>
+      <li><strong>后置仅双 48MP</strong>：主摄 + 超广角，<strong>无独立长焦</strong>，2x 为光学品质裁切；</li>
+      <li><strong>无 Action Button / 静音键</strong>、无可变光圈、无 ProRAW / ProRes；</li>
+      <li><strong>无实体 SIM 卡槽</strong>：全球 eSIM-only；</li>
+      <li><strong>外屏 12MP 前摄 + 屏下内屏前摄</strong>：屏下内摄自拍画质被评偏弱。</li>
+    </ul>
+    <div class="note note-warning">
+      <span class="note-label">第一代风险</span>
+      <div class="note-text">254g 的重量与厚度，让它在「普通手机用法」里并不舒服；三星 Z Fold8 据称轻约 20%。对相机灵活性、轻薄手感敏感的用户，这一代 Duo 的代价偏高。</div>
+    </div>
+  </div>
+
+  <!-- ==================== CHAPTER 02: 性能与续航 ==================== -->
+  <div class="section-divider"></div>
+
+  <div class="chapter">
+    <div class="chapter-badge">
+      <span class="chapter-dot" style="background: linear-gradient(135deg, var(--apple-teal), var(--apple-blue)); box-shadow: 0 0 16px rgba(90,200,250,0.25);"></span>
+      <span class="chapter-num">02</span>
+      <span class="chapter-kicker">PERFORMANCE</span>
+    </div>
+    <h2 class="chapter-title">性能与续航：双电芯扛住大屏</h2>
+    <p class="chapter-intro">A20 Pro 2nm 与双电池架构，直接决定 5.2mm 机身 + 7.6″ 内屏能否撑住一天。能效比，是折叠形态能否成立的关键。</p>
+  </div>
+
+  <div class="feat">
+    <div class="feat-meta">
+      <span class="feat-num">01</span>
+      <span class="feat-tag chip">A20 Pro · N2</span>
+    </div>
+    <h3 class="feat-title">A20 Pro 2nm · 12GB RAM + 双电池架构</h3>
+    <div class="cols">
+      <figure class="fig">
+        <img src="../images/iphoneduo-a20.svg" onclick="openLightbox(this.src)" alt="A20 Pro 芯片" loading="lazy">
+        <figcaption>A20 Pro：台积电 2nm 工艺，16 核神经引擎，自研 C2 基带，12GB RAM 起步</figcaption>
+      </figure>
+      <div>
+        <p>三片机身共享同一颗 A20 Pro（2nm，N2）：</p>
+        <ul>
+          <li><strong>12GB RAM 起步</strong>：支撑内屏多任务与端侧 Siri AI；</li>
+          <li><strong>自研 C2 蜂窝 + N1 无线</strong>：Wi-Fi 7、蓝牙 6、Thread；</li>
+          <li><strong>双电芯电池</strong>（一半一片）：内屏视频最高 31 小时、外屏 44 小时；</li>
+          <li><strong>有线约 20 分钟充至 50%</strong>，25W MagSafe 无线。</li>
+        </ul>
+        <div class="note note-comment">
+          <span class="note-label">点评</span>
+          <div class="note-text">实测中 MKBHD 一天结束常剩 30% 以上，续航是这一代少有的稳项。能效比红利让 5.2mm 机身也有底气——这是折叠屏最该卷的地方。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CHAPTER 03: 影像 ==================== -->
+  <div class="section-divider"></div>
+
+  <div class="chapter">
+    <div class="chapter-badge">
+      <span class="chapter-dot" style="background: linear-gradient(135deg, var(--apple-orange), var(--apple-pink)); box-shadow: 0 0 16px rgba(255,159,10,0.25);"></span>
+      <span class="chapter-num">03</span>
+      <span class="chapter-kicker">CAMERA</span>
+    </div>
+    <h2 class="chapter-title">影像：双 48MP，但玩法在「折叠」上</h2>
+    <p class="chapter-intro">Duo 的影像硬件并不激进（无长焦），真正独有的是只有折叠形态才做得出来的相机玩法——外屏预览、免手持抓拍、儿童引导。</p>
+  </div>
+
+  <div class="feat">
+    <div class="feat-meta">
+      <span class="feat-num">01</span>
+      <span class="feat-tag cam">双 48MP</span>
+      <span class="feat-tag cam">Duo 专属玩法</span>
+    </div>
+    <h3 class="feat-title">Fusion 双摄 + 四种折叠独占拍摄</h3>
+    <div class="cols">
+      <figure class="fig">
+        <img src="../images/iphoneduo-camera.svg" onclick="openLightbox(this.src)" alt="iPhone Duo 双 48MP 系统" loading="lazy">
+        <span class="fig-badge">影像取舍</span>
+        <figcaption>后置双 48MP（主摄 f/1.6 + 超广角）+ 12MP 外摄 + 屏下内摄；无长焦</figcaption>
+      </figure>
+      <div>
+        <p>硬件为 Fusion 主摄（f/1.6）+ 48MP 超广角，视频最高 4K Dolby Vision 120fps。折叠形态解锁四类独占玩法：</p>
+        <ul>
+          <li><strong>Smart Take</strong>：端侧 AI 等所有人就绪后自动拍摄，无需计时器；</li>
+          <li><strong>Duo Preview</strong>：外屏给被拍者实时预览，方便调整姿势；</li>
+          <li><strong>Kid Cue</strong>：外屏播放花生漫画动画引导儿童看镜头；</li>
+          <li><strong>Duo FaceTime</strong>：身旁的人可用外屏加入你的视频通话。</li>
+        </ul>
+        <div class="note note-warning">
+          <span class="note-label">相机短板</span>
+          <div class="note-text">无长焦、无 ProRAW/ProRes，ProRes 与 Log 视频也缺席，让 Duo 在摄影灵活性上更接近入门 iPhone。屏下内摄自拍画质偏弱，是品类通病。买它别冲影像。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CHAPTER 04: 软件 iOS 27.1 ==================== -->
+  <div class="section-divider"></div>
+
+  <div class="chapter">
+    <div class="chapter-badge">
+      <span class="chapter-dot" style="background: linear-gradient(135deg, var(--apple-pink), var(--apple-purple)); box-shadow: 0 0 20px rgba(255,55,95,0.25);"></span>
+      <span class="chapter-num">04</span>
+      <span class="chapter-kicker">iOS 27.1 · DUO ONLY</span>
+    </div>
+    <h2 class="chapter-title">软件：iOS 27.1 为折叠而生</h2>
+    <p class="chapter-intro">iOS 27.1 是「只给 Duo 一台设备」的版本——其他 iPhone 直接跳到 27.2。它重做了大屏多任务与折叠感知交互，但也暴露了生态适配的空窗。</p>
+  </div>
+
+  <div class="ai-box">
+    <div class="ai-badge">iOS 27.1 · 折叠专属</div>
+    <div class="feat" style="margin:0;">
+      <div class="feat-meta">
+        <span class="feat-num">01</span>
+        <span class="feat-tag ai">多任务</span>
+        <span class="feat-tag ai">Siri AI</span>
+      </div>
+      <h3 class="feat-title">Split View 双开 + 侧边 Dynamic Island</h3>
+      <div class="cols">
+        <figure class="fig">
+          <img src="../images/iphoneduo-ios.svg" onclick="openLightbox(this.src)" alt="iOS 27.1 Split View" loading="lazy">
+          <span class="fig-badge">10/23 推送</span>
+          <figcaption>iOS 27.1：内屏 Split View 双开、开合/姿态自适应布局、侧边 Dynamic Island</figcaption>
+        </figure>
+        <div>
+          <p>iOS 27.1 把系统界面围绕折叠重做：</p>
+          <ul>
+            <li><strong>Split View 多任务</strong>：iPhone 首次可并排双开 App，或两个 Safari 窗口并排，保存 App 组合；</li>
+            <li><strong>开合/姿态自适应</strong>：合盖、半开如笔记本、展平如平板三种 Hinge State 自动切换布局；</li>
+            <li><strong>侧边 Dynamic Island</strong>：内外屏都改成竖向灵动岛，显示实时活动；</li>
+            <li><strong>StandBy 双屏</strong>：不接电也能在内/外屏当时钟、相框；</li>
+            <li><strong>Siri AI 新增五语种</strong>：法/日/韩/葡/西随 Duo 上线（仍非 EU 首发）。</li>
+          </ul>
+          <div class="note note-warning" style="background: rgba(255,159,10,0.04); border-color: rgba(255,159,10,0.08);">
+            <span class="note-label" style="color: var(--apple-orange);">生态空窗</span>
+            <div class="note-text">Spotify、Google Maps、Discord、X 等尚未充分适配折叠大屏；MKBHD 估计 App 生态约需半年成熟。iOS 27.1 安全内容与 27.0.2 相同、无新 CVE，其他 iPhone 走 27.2。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== GALLERY ==================== -->
+  <div class="section-divider"></div>
+
+  <div class="chapter">
+    <div class="chapter-badge">
+      <span class="chapter-dot" style="background: var(--grad-accent); box-shadow: 0 0 16px rgba(175,82,222,0.2);"></span>
+      <span class="chapter-num">05</span>
+      <span class="chapter-kicker">GALLERY</span>
+    </div>
+    <h2 class="chapter-title">产品图集</h2>
+  </div>
+
+  <div class="cols cols-2">
+    <figure class="fig">
+      <img src="../images/iphoneduo-hero.svg" onclick="openLightbox(this.src)" alt="iPhone Duo 全家福" loading="lazy">
+      <figcaption>iPhone Duo 主视觉（概念渲染）</figcaption>
+    </figure>
+    <figure class="fig">
+      <img src="../images/iphoneduo-fold.svg" onclick="openLightbox(this.src)" alt="折叠形态" loading="lazy">
+      <figcaption>折叠态 5.4″ 外屏 ↔ 展开态 7.6″ 内屏</figcaption>
+    </figure>
+    <figure class="fig">
+      <img src="../images/iphoneduo-a20.svg" onclick="openLightbox(this.src)" alt="A20 Pro 芯片" loading="lazy">
+      <figcaption>A20 Pro · 台积电 2nm</figcaption>
+    </figure>
+    <figure class="fig">
+      <img src="../images/iphoneduo-lineup.svg" onclick="openLightbox(this.src)" alt="两种配色" loading="lazy">
+      <figcaption>Star White / Night Sky 双配色</figcaption>
+    </figure>
+  </div>
+
+  <!-- ==================== KEY TAKEAWAYS ==================== -->
+  <div class="section-divider"></div>
+
+  <div class="chapter">
+    <div class="chapter-badge">
+      <span class="chapter-dot" style="background: var(--grad-accent); box-shadow: 0 0 20px rgba(175,82,222,0.2);"></span>
+      <span class="chapter-num">06</span>
+      <span class="chapter-kicker">KEY TAKEAWAYS</span>
+    </div>
+    <h2 class="chapter-title">核心要点</h2>
+  </div>
+
+  <div class="takeaway">
+    <div class="takeaway-dot" style="background: var(--apple-blue); box-shadow: 0 0 16px rgba(0,113,227,0.2);"></div>
+    <div class="takeaway-content">
+      <h3>形态正确，但是第一代</h3>
+      <p>内屏体验、铰链手感、折痕弱化都获好评；但 254g 偏重、无长焦、无 Face ID（侧边 Touch ID 有延迟），是「做减法」的代价。它是 specialised 产品，不是失败品。</p>
+    </div>
+  </div>
+
+  <div class="takeaway">
+    <div class="takeaway-dot" style="background: var(--apple-purple); box-shadow: 0 0 16px rgba(175,82,222,0.2);"></div>
+    <div class="takeaway-content">
+      <h3>iOS 27.1 是折叠专属，生态尚需半年</h3>
+      <p>Split View 双开、侧边灵动岛、StandBy 双屏是真重构；但主流 App 未充分适配，MKBHD 估计约半年成熟。买 Duo 等于买一张「未来生态」的入场券。</p>
+    </div>
+  </div>
+
+  <div class="takeaway">
+    <div class="takeaway-dot" style="background: var(--apple-teal); box-shadow: 0 0 16px rgba(90,200,250,0.2);"></div>
+    <div class="takeaway-content">
+      <h3>续航稳、影像与手感让步</h3>
+      <p>双电芯 + A20 Pro 能效让一天续航无忧；但无长焦、无 ProRAW/ProRes、屏下内摄偏弱，拍照党与轻薄手感优先者建议等第二代。</p>
+    </div>
+  </div>
+
+  <div class="takeaway">
+    <div class="takeaway-dot" style="background: var(--apple-pink); box-shadow: 0 0 16px rgba(255,55,95,0.2);"></div>
+    <div class="takeaway-content">
+      <h3>对国内用户：硬件到位，Siri AI 待定</h3>
+      <p>国行 15999 元起、已正式开售。硬件与 iOS 27.1 折叠体验可正常享用；Siri AI 因监管暂不提供，影像与生态短板需自行权衡。</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="page-footer">
+    <p>手机发布会追踪器 · iPhone Duo 深度分析<br>数据截至 2026年10月26日 · <a href="https://www.apple.com/iphone-duo/" target="_blank">Apple iPhone Duo</a> · <a href="https://www.apple.com/newsroom/2026/10/open-up-to-new-possibilities-with-iphone-duo/" target="_blank">Newsroom</a></p>
+  </footer>
+
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('show')">
+  <img id="lightboxImg" src="" alt="查看大图">
+</div>
+
+<script>
+function openLightbox(src) {
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightbox').classList.add('show');
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('show');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="abg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#050507"/><stop offset="1" stop-color="#0a0a14"/></linearGradient>
+    <linearGradient id="adie" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0071e3"/><stop offset=".5" stop-color="#af52de"/><stop offset="1" stop-color="#ff375f"/></linearGradient>
+    <linearGradient id="apad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#303038"/><stop offset="1" stop-color="#16161c"/></linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#abg)"/>
+  <g transform="translate(500,460)">
+    <rect x="-300" y="-300" width="600" height="600" rx="40" fill="#0c0c12" stroke="#2a2a32" stroke-width="3"/>
+    <rect x="-180" y="-180" width="360" height="360" rx="26" fill="url(#adie)"/>
+    <text x="0" y="-30" text-anchor="middle" fill="#05060a" font-family="Arial" font-size="54" font-weight="bold">A20 Pro</text>
+    <text x="0" y="36" text-anchor="middle" fill="#05060a" font-family="Arial" font-size="34" font-weight="bold">2nm · N2</text>
+    <g fill="#0071e3">
+      <rect x="-340" y="-260" width="40" height="40" rx="8"/><rect x="-340" y="-160" width="40" height="40" rx="8"/><rect x="-340" y="-60" width="40" height="40" rx="8"/><rect x="-340" y="40" width="40" height="40" rx="8"/><rect x="-340" y="140" width="40" height="40" rx="8"/><rect x="-340" y="240" width="40" height="40" rx="8"/>
+      <rect x="300" y="-260" width="40" height="40" rx="8"/><rect x="300" y="-160" width="40" height="40" rx="8"/><rect x="300" y="-60" width="40" height="40" rx="8"/><rect x="300" y="40" width="40" height="40" rx="8"/><rect x="300" y="140" width="40" height="40" rx="8"/><rect x="300" y="240" width="40" height="40" rx="8"/>
+      <rect x="-260" y="-340" width="40" height="40" rx="8"/><rect x="-160" y="-340" width="40" height="40" rx="8"/><rect x="-60" y="-340" width="40" height="40" rx="8"/><rect x="40" y="-340" width="40" height="40" rx="8"/><rect x="140" y="-340" width="40" height="40" rx="8"/><rect x="240" y="-340" width="40" height="40" rx="8"/>
+      <rect x="-260" y="300" width="40" height="40" rx="8"/><rect x="-160" y="300" width="40" height="40" rx="8"/><rect x="-60" y="300" width="40" height="40" rx="8"/><rect x="40" y="300" width="40" height="40" rx="8"/><rect x="140" y="300" width="40" height="40" rx="8"/><rect x="240" y="300" width="40" height="40" rx="8"/>
+    </g>
+  </g>
+  <text x="900" y="250" fill="#ffffff" font-family="Arial" font-size="56" font-weight="bold">A20 Pro</text>
+  <text x="900" y="310" fill="#a1a1a6" font-family="Arial" font-size="32">台积电 2nm (N2) · 16 核神经引擎</text>
+  <g font-family="Arial" fill="#f5f5f7">
+    <text x="900" y="410" font-size="38" font-weight="bold">12GB RAM 起步</text>
+    <text x="900" y="480" font-size="38" font-weight="bold">自研 C2 调制解调器</text>
+    <text x="900" y="550" font-size="38" font-weight="bold">N1 无线芯片 (Wi-Fi 7 / 蓝牙 6)</text>
+    <text x="900" y="620" font-size="38" font-weight="bold">双电池架构 · 蒸气腔散热</text>
+  </g>
+  <text x="900" y="710" fill="#6e6e73" font-family="Arial" font-size="28">同性能功耗约 -25~30% · 持续性能较 17 Pro +35%</text>
+</svg>
