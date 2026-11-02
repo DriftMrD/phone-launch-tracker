@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0a0612"/><stop offset="100%" stop-color="#140a1e"/></linearGradient>
+<radialGradient id="g" cx="50%" cy="38%" r="62%"><stop offset="0%" stop-color="#c4161c" stop-opacity="0.22"/><stop offset="60%" stop-color="#c4161c" stop-opacity="0.04"/><stop offset="100%" stop-color="#c4161c" stop-opacity="0"/></radialGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c4161c"/><stop offset="100%" stop-color="#6a2cff"/></linearGradient>
+</defs>
+<rect width="1000" height="640" fill="url(#bg)"/>
+<rect width="1000" height="640" fill="url(#g)"/>
+<g><rect x="363" y="210" width="20" height="12" rx="3" fill="url(#ac)"/><rect x="617" y="210" width="20" height="12" rx="3" fill="url(#ac)"/><rect x="363" y="240" width="20" height="12" rx="3" fill="url(#ac)"/><rect x="617" y="240" width="20" height="12" rx="3" fill="url(#ac)"/><rect x="363" y="270" width="20" height="12" rx="3" fill="url(#ac)"/><rect x="617" y="270" width="20" height="12" rx="3" fill="url(#ac)"/><rect x="363" y="300" width="20" height="12" rx="3" fill="url(#ac)"/><rect x="617" y="300" width="20" height="12" rx="3" fill="url(#ac)"/><rect x="363" y="330" width="20" height="12" rx="3" fill="url(#ac)"/><rect x="617" y="330" width="20" height="12" rx="3" fill="url(#ac)"/><rect x="363" y="360" width="20" height="12" rx="3" fill="url(#ac)"/><rect x="617" y="360" width="20" height="12" rx="3" fill="url(#ac)"/><rect x="363" y="390" width="20" height="12" rx="3" fill="url(#ac)"/><rect x="617" y="390" width="20" height="12" rx="3" fill="url(#ac)"/><rect x="410" y="163" width="12" height="20" rx="3" fill="url(#ac)"/><rect x="410" y="417" width="12" height="20" rx="3" fill="url(#ac)"/><rect x="440" y="163" width="12" height="20" rx="3" fill="url(#ac)"/><rect x="440" y="417" width="12" height="20" rx="3" fill="url(#ac)"/><rect x="470" y="163" width="12" height="20" rx="3" fill="url(#ac)"/><rect x="470" y="417" width="12" height="20" rx="3" fill="url(#ac)"/><rect x="500" y="163" width="12" height="20" rx="3" fill="url(#ac)"/><rect x="500" y="417" width="12" height="20" rx="3" fill="url(#ac)"/><rect x="530" y="163" width="12" height="20" rx="3" fill="url(#ac)"/><rect x="530" y="417" width="12" height="20" rx="3" fill="url(#ac)"/><rect x="560" y="163" width="12" height="20" rx="3" fill="url(#ac)"/><rect x="560" y="417" width="12" height="20" rx="3" fill="url(#ac)"/><rect x="590" y="163" width="12" height="20" rx="3" fill="url(#ac)"/><rect x="590" y="417" width="12" height="20" rx="3" fill="url(#ac)"/>
+<rect x="385" y="185" width="230" height="230" rx="26" fill="#0c0c12" stroke="url(#ac)" stroke-width="3"/>
+<rect x="407" y="207" width="186" height="186" rx="14" fill="#06060a" stroke="#c4161c" stroke-width="1.2" opacity="0.85"/>
+<rect x="460" y="260" width="80" height="80" rx="10" fill="url(#ac)" opacity="0.18"/>
+<circle cx="500" cy="300" r="6" fill="#c4161c"/>
+</g>
+<text x="40" y="606" font-family="Inter, PingFang SC, sans-serif" font-size="22" font-weight="700" fill="#ffb4ba" opacity="0.85">麒麟 9025</text>
+</svg>

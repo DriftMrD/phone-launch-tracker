@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>华为双十一焕新季 发布会报告 · 手机发布会追踪器</title>
+<style>
+  :root {
+    --bg: #0a0612;
+    --surface: #120a1c;
+    --card: #150a20;
+    --card-hover: #1d102e;
+    --border: #2a1638;
+    --border-light: #3a1f4e;
+    --text: #f3eefb;
+    --text-secondary: #a895c0;
+    --text-muted: #6b5a82;
+    --white: #ffffff;
+
+    --apple-blue: #c4161c;
+    --apple-purple: #6a2cff;
+    --apple-pink: #ff5a7a;
+    --apple-orange: #e0407a;
+    --apple-green: #2ec28a;
+    --apple-teal: #9b5cff;
+
+    --grad-hero: linear-gradient(180deg, #0a0612 0%, #120a20 50%, #0a0614 100%);
+    --grad-accent: linear-gradient(135deg, #c4161c 0%, #8a1f8f 45%, #6a2cff 100%);
+    --grad-soft: linear-gradient(135deg, rgba(196,22,28,0.08) 0%, rgba(106,44,255,0.08) 50%, rgba(255,90,122,0.06) 100%);
+
+    --font-sans: 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+    --font-mono: 'SF Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.5; overflow-x: hidden; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-weight: 400; }
+
+  .report-page { max-width: 900px; margin: 0 auto; padding: 0 40px 120px; position: relative; }
+
+  .hero { position: relative; min-height: 88vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 80px 40px 60px; margin: 0 -40px; overflow: hidden; background: var(--grad-hero); }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(196,22,28,0.12) 0%, transparent 60%), radial-gradient(ellipse 45% 35% at 75% 50%, rgba(106,44,255,0.12) 0%, transparent 55%), radial-gradient(ellipse 40% 35% at 20% 45%, rgba(255,90,122,0.06) 0%, transparent 50%); z-index: 0; }
+  .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 300px; background: linear-gradient(to top, var(--bg) 0%, transparent 100%); z-index: 1; }
+  .hero > * { position: relative; z-index: 2; }
+
+  .hero-logo { width: 54px; height: 54px; margin-bottom: 36px; opacity: 0.96; display: flex; align-items: center; justify-content: center; border: 1.5px solid rgba(196,22,28,0.5); border-radius: 14px; color: var(--apple-blue); font-weight: 800; font-size: 16px; letter-spacing: 0.04em; box-shadow: 0 0 30px rgba(196,22,28,0.22); }
+  .hero-kicker { font-size: 16px; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.02em; margin-bottom: 16px; }
+  .hero h1 { font-size: clamp(40px, 7vw, 78px); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; color: var(--white); margin-bottom: 26px; }
+  .hero h1 .grad { background: var(--grad-accent); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero-sub { font-size: 19px; font-weight: 400; color: var(--text-secondary); line-height: 1.6; max-width: 620px; margin-bottom: 44px; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--white); background: rgba(196,22,28,0.08); border: 1px solid rgba(196,22,28,0.25); padding: 10px 24px; border-radius: 980px; margin-bottom: 30px; }
+  .hero-badge::before { content: ''; width: 8px; height: 8px; background: var(--apple-blue); border-radius: 50%; box-shadow: 0 0 12px rgba(196,22,28,0.6); }
+  .hero-tags { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+  .hero-tags span { font-size: 14px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
+  .hero-tags span::before { content: ''; width: 4px; height: 4px; background: var(--apple-purple); border-radius: 50%; opacity: 0.6; }
+  .hero-tags span:first-child::before { display: none; }
+  .hero-scroll { position: absolute; bottom: 48px; left: 50%; transform: translateX(-50%); z-index: 2; opacity: 0.4; animation: heroFloat 3s ease-in-out infinite; }
+  .hero-scroll svg { width: 20px; height: 20px; stroke: var(--text-muted); stroke-width: 1.5; }
+  @keyframes heroFloat { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(10px); } }
+
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin: 0 0 80px; }
+  .bento-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 32px 28px; transition: all 0.35s cubic-bezier(0.25,0,0,1); position: relative; }
+  .bento-card:hover { background: var(--card-hover); border-color: var(--border-light); transform: scale(1.01); }
+  .bento-card.col-2 { grid-column: span 2; }
+  .bento-card.col-3 { grid-column: span 3; }
+  .bento-card.col-6 { grid-column: span 6; }
+  .bento-card.hero-card { background: radial-gradient(ellipse 80% 40% at 70% 15%, rgba(196,22,28,0.08), transparent 55%), radial-gradient(ellipse 60% 30% at 30% 80%, rgba(106,44,255,0.08), transparent 50%), var(--card); border-color: var(--border-light); }
+  .bento-label { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--text-muted); text-transform: uppercase; margin-bottom: 14px; }
+  .bento-num { font-size: 40px; font-weight: 800; line-height: 1; letter-spacing: -0.025em; color: var(--white); margin-bottom: 10px; }
+  .bento-num.large { font-size: 52px; }
+  .bento-val { font-size: 14px; color: var(--text-secondary); line-height: 1.55; font-weight: 400; }
+  .bento-card.hero-card .bento-headline { font-size: 24px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; color: var(--white); margin-bottom: 10px; }
+  .bento-card.hero-card .bento-headline .grad { background: var(--grad-accent); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .bento-card.hero-card .bento-sub { font-size: 15px; color: var(--text-secondary); line-height: 1.65; max-width: 600px; }
+  .bento-accent-line { position: absolute; top: 0; left: 28px; right: 28px; height: 1px; background: var(--grad-accent); opacity: 0.3; }
+
+  .section-divider { height: 1px; background: var(--border); margin: 40px 0; position: relative; }
+  .section-divider::after { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 60px; height: 1px; background: var(--grad-accent); opacity: 0.5; }
+
+  .chapter { margin: 80px 0 32px; }
+  .chapter-badge { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+  .chapter-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--grad-accent); box-shadow: 0 0 16px rgba(106,44,255,0.4); }
+  .chapter-num { font-family: var(--font-mono); font-size: 13px; font-weight: 600; letter-spacing: 0.06em; color: var(--text-muted); }
+  .chapter-kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: var(--text-muted); text-transform: uppercase; }
+  .chapter-title { font-size: clamp(28px, 5vw, 42px); font-weight: 800; line-height: 1.1; letter-spacing: -0.025em; color: var(--white); margin: 0 0 20px; }
+  .chapter-intro { font-size: 17px; font-weight: 400; color: var(--text-secondary); line-height: 1.75; max-width: 680px; }
+  .chapter-intro strong { color: var(--text); font-weight: 600; }
+
+  .feat { margin: 48px 0; padding: 0; }
+  .feat-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+  .feat-num { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.04em; }
+  .feat-tag { font-size: 11px; font-weight: 600; letter-spacing: 0.03em; padding: 4px 12px; border-radius: 6px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); }
+  .feat-tag.pro { color: var(--apple-blue); border-color: rgba(196,22,28,0.25); }
+  .feat-tag.ultra { color: var(--apple-purple); border-color: rgba(106,44,255,0.25); }
+  .feat-tag.ai { color: var(--apple-pink); border-color: rgba(255,90,122,0.25); }
+  .feat-tag.chip { color: var(--apple-teal); border-color: rgba(155,92,255,0.25); }
+  .feat-tag.cam { color: var(--apple-green); border-color: rgba(46,194,138,0.25); }
+  .feat-title { font-size: clamp(22px, 3.5vw, 30px); font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; color: var(--white); margin: 0 0 20px; }
+  .feat p { font-size: 16px; font-weight: 400; color: var(--text-secondary); line-height: 1.75; margin-bottom: 14px; }
+  .feat p strong { color: var(--text); font-weight: 600; }
+  .feat ul { padding-left: 18px; margin: 12px 0 18px; list-style: none; }
+  .feat li { font-size: 15px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 8px; padding-left: 14px; position: relative; }
+  .feat li::before { content: ''; position: absolute; left: 0; top: 10px; width: 4px; height: 4px; border-radius: 50%; background: var(--apple-purple); opacity: 0.6; }
+  .feat li strong { color: var(--text); font-weight: 600; }
+
+  .cols { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: 32px; align-items: start; margin: 24px 0; }
+  .cols-2 { grid-template-columns: 1fr 1fr; }
+
+  .fig { margin: 0; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--card); position: relative; transition: border-color 0.3s; }
+  .fig:hover { border-color: var(--border-light); }
+  .fig img { width: 100%; display: block; cursor: pointer; transition: transform 0.4s cubic-bezier(0.25,0,0,1); }
+  .fig img:hover { transform: scale(1.02); }
+  .fig figcaption { font-size: 13px; font-weight: 400; color: var(--text-muted); padding: 12px 16px; border-top: 1px solid var(--border); line-height: 1.5; background: var(--card); }
+  .fig-badge { position: absolute; top: 12px; left: 12px; z-index: 2; font-size: 11px; font-weight: 600; color: var(--white); background: rgba(0,0,0,0.7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 4px 12px; border-radius: 6px; letter-spacing: 0.02em; }
+
+  .ai-box { position: relative; border-radius: 16px; padding: 28px; margin: 20px 0; background: var(--card); border: 1px solid var(--border); overflow: hidden; }
+  .ai-box::before { content: ''; position: absolute; inset: 0; border-radius: 16px; padding: 1px; background: var(--grad-accent); opacity: 0.3; -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+  .ai-box .ai-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; color: var(--apple-pink); margin-bottom: 16px; }
+  .ai-box .ai-badge::before { content: ''; width: 6px; height: 6px; background: var(--grad-accent); border-radius: 50%; }
+
+  .note { border-radius: 14px; padding: 18px 22px; margin: 18px 0; }
+  .note-comment { background: rgba(196,22,28,0.05); border: 1px solid rgba(196,22,28,0.12); }
+  .note-warning { background: rgba(106,44,255,0.05); border: 1px solid rgba(106,44,255,0.12); }
+  .note-label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 8px; }
+  .note-comment .note-label { color: var(--apple-blue); }
+  .note-warning .note-label { color: var(--apple-purple); }
+  .note-text { font-size: 15px; font-weight: 400; color: var(--text-secondary); line-height: 1.7; }
+  .note-text strong { color: var(--text); font-weight: 600; }
+
+  .spec-table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 20px 0 28px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); font-size: 14px; }
+  .spec-table th { background: var(--card); text-align: left; padding: 12px 18px; font-weight: 600; font-size: 12px; color: var(--text-muted); letter-spacing: 0.04em; border-bottom: 1px solid var(--border); text-transform: uppercase; }
+  .spec-table td { padding: 12px 18px; border-bottom: 1px solid var(--border); color: var(--text-secondary); background: var(--surface); }
+  .spec-table tr:last-child td { border-bottom: none; }
+  .spec-table td strong { color: var(--text); font-weight: 600; }
+
+  .takeaway { display: flex; gap: 18px; align-items: flex-start; padding: 22px 0; border-bottom: 1px solid var(--border); }
+  .takeaway:last-child { border-bottom: none; }
+  .takeaway-dot { width: 12px; height: 12px; border-radius: 50%; margin-top: 6px; flex: none; box-shadow: 0 0 16px rgba(106,44,255,0.3); }
+  .takeaway-content h3 { font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 8px; letter-spacing: -0.01em; }
+  .takeaway-content p { font-size: 15px; color: var(--text-secondary); line-height: 1.7; }
+
+  .lightbox { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 2000; background: rgba(0,0,0,0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); display: none; align-items: center; justify-content: center; cursor: zoom-out; }
+  .lightbox.show { display: flex; }
+  .lightbox img { max-width: 92vw; max-height: 88vh; border-radius: 8px; object-fit: contain; box-shadow: 0 8px 40px rgba(0,0,0,0.5); }
+
+  .page-footer { text-align: center; padding: 60px 0 20px; border-top: 1px solid var(--border); margin-top: 80px; }
+  .page-footer a { color: var(--apple-blue); text-decoration: none; transition: opacity 0.2s; }
+  .page-footer a:hover { opacity: 0.7; }
+  .page-footer p { font-size: 13px; font-weight: 400; color: var(--text-muted); line-height: 1.6; }
+
+  @media (max-width: 768px) {
+    .report-page { padding: 0 20px 80px; }
+    .hero { min-height: 85vh; padding: 60px 20px 40px; margin: 0 -20px; }
+    .hero h1 { font-size: 38px; } .hero-sub { font-size: 16px; } .hero-logo { width: 42px; height: 42px; margin-bottom: 28px; }
+    .bento { grid-template-columns: 1fr 1fr; }
+    .bento-card.col-2 { grid-column: span 2; } .bento-card.col-3 { grid-column: span 3; } .bento-card.col-6 { grid-column: span 2; }
+    .bento-card.hero-card .bento-headline { font-size: 20px; } .chapter { margin: 56px 0 24px; } .chapter-title { font-size: 28px; }
+    .cols { grid-template-columns: 1fr; gap: 24px; } .cols-2 { grid-template-columns: 1fr; } .feat { margin: 36px 0; } .feat-title { font-size: 24px; }
+    .hero-scroll { bottom: 32px; }
+  }
+  @media (max-width: 480px) {
+    .bento { grid-template-columns: 1fr; }
+    .bento-card.col-2, .bento-card.col-3, .bento-card.col-6 { grid-column: auto; }
+    .hero h1 { font-size: 32px; } .hero-sub { font-size: 15px; } .hero-tags { gap: 12px; } .hero-tags span { font-size: 12px; }
+    .chapter-title { font-size: 24px; } .feat-title { font-size: 20px; } .bento-num { font-size: 32px; } .bento-num.large { font-size: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="report-page">
+
+  <section class="hero">
+    <div class="hero-logo">P90</div>
+    <div class="hero-kicker">华为双十一焕新季 · 2026 年 10 月 28 日线上发布会</div>
+    <h1>华为双十一焕新季<br><span class="grad">Pura 90 Plus</span></h1>
+    <p class="hero-sub">何刚升任华为董事后的首场终端发布会，不是简单的促销节点，而是一次覆盖旗舰影像、普惠机型与全场景设备的「换新风」——Pura 90 Plus 把一英寸主摄带到新档位，畅享 100 系列把流畅耐用做成底线。</p>
+    <div class="hero-badge">已发布 · 10 月 28 日 · 多款 10 月 31 日 10:08 开售</div>
+    <div class="hero-tags">
+      <span>Pura 90 Plus · 一英寸主摄</span>
+      <span>麒麟 9025</span>
+      <span>畅享100 · 8800mAh</span>
+      <span>HarmonyOS 7</span>
+    </div>
+    <div class="hero-scroll">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </div>
+  </section>
+
+  <div class="bento">
+    <div class="bento-card col-6 hero-card">
+      <div class="bento-accent-line"></div>
+      <div class="bento-label">核心结论</div>
+      <div class="bento-headline">把「双十一」从<span class="grad">价格战</span>改造成换新效率</div>
+      <div class="bento-sub">华为没有把双十一做成单纯促销，而是用 Mate 90 十大黑科技 + Pura 90 Plus 影像 + 畅享 100 普惠 + FreeClip 2 / 路由 X2 Pro 全场景，重新组织成一次覆盖不同预算与家庭场景的换新窗口。</div>
+    </div>
+
+    <div class="bento-card col-2">
+      <div class="bento-label">Pura 90 Plus 起售</div>
+      <div class="bento-num">¥5499</div>
+      <div class="bento-val">12+256；1TB 顶配 6999 元</div>
+    </div>
+    <div class="bento-card col-2">
+      <div class="bento-label">主摄</div>
+      <div class="bento-num">1″</div>
+      <div class="bento-val">一英寸 RYYB · F1.6–F4.0 可变光圈</div>
+    </div>
+    <div class="bento-card col-2">
+      <div class="bento-num large">10·31</div>
+      <div class="bento-val">多款 10/31 10:08 开售 · 国补叠加</div>
+    </div>
+
+    <div class="bento-card col-3">
+      <div class="bento-label">核心芯片</div>
+      <div class="bento-num large">9025</div>
+      <div class="bento-val">麒麟 9025（Pura 90 Plus）· HarmonyOS 7</div>
+    </div>
+    <div class="bento-card col-3">
+      <div class="bento-label">Mate 90 黑科技</div>
+      <div class="bento-num large">10</div>
+      <div class="bento-val">钇晶宝石 / τ芯片 / 红枫原色 / 18EV / 四卡三待</div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 01: Pura 90 Plus 影像 -->
+  <div class="section-divider"></div>
+  <div class="chapter">
+    <div class="chapter-badge">
+      <span class="chapter-dot"></span>
+      <span class="chapter-num">01</span>
+      <span class="chapter-kicker">PURA 90 PLUS · CAMERA</span>
+    </div>
+    <h2 class="chapter-title">Pura 90 Plus：一英寸主摄，影像旗舰的新档位</h2>
+    <p class="chapter-intro">Pura 90 Plus 把一英寸 RYYB 主摄带到 5499 元起的档位，与 Pura 90 Pro（同价）形成「影像取向 vs 综合取向」的横向选择。它延续 Pura 系列的影像定位，强调主摄画质与外观表达。</p>
+  </div>
+
+  <div class="feat">
+    <div class="feat-meta">
+      <span class="feat-num">01</span>
+      <span class="feat-tag cam">一英寸主摄</span>
+      <span class="feat-tag cam">可变光圈</span>
+      <span class="feat-tag cam">红枫原色</span>
+    </div>
+    <h3 class="feat-title">一英寸 RYYB 主摄 + F1.6–F4.0 可变光圈</h3>
+    <div class="cols">
+      <figure class="fig">
+        <img src="../images/huawei1111-camera.svg" onclick="openLightbox(this.src)" alt="Pura 90 Plus 影像系统" loading="lazy">
+        <figcaption>5000万 一英寸 RYYB 主摄 · 4800万 微距潜望长焦 · 4000万 超广角</figcaption>
+      </figure>
+      <div>
+        <p>Pura 90 Plus 的影像配置：</p>
+        <ul>
+          <li><strong>5000 万像素一英寸 RYYB 超大底主摄</strong>，支持 F1.6–F4.0 物理可变光圈；</li>
+          <li><strong>4800 万像素超聚光微距潜望长焦</strong> + <strong>4000 万像素 RYYB 超感光超广角</strong>；</li>
+          <li>加入 <strong>红枫原色影像</strong> 与 <strong>XMAGE 智拍</strong>；</li>
+          <li>6.8″ 等深四曲屏，2848×1276，1–120Hz LTPO + 1440Hz 高频 PWM；</li>
+          <li>5700mAh + 100W 有线 + 80W 无线，双向北斗卫星消息。</li>
+        </ul>
+        <div class="note note-comment">
+          <span class="note-label">点评</span>
+          <div class="note-text">一英寸主摄 + 可变光圈是 Pura 90 Plus 的核心差异化——它和 Pura 90 Pro 同价，但用主摄画质 + 曲面握持 + 新配色切入「重影像」人群。对华为影像党，这是比单纯数字升级更明确的购买理由。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 02: 畅享100 系列 -->
+  <div class="section-divider"></div>
+  <div class="chapter">
+    <div class="chapter-badge">
+      <span class="chapter-dot" style="background: linear-gradient(135deg, var(--apple-teal), var(--apple-purple)); box-shadow: 0 0 16px rgba(155,92,255,0.3);"></span>
+      <span class="chapter-num">02</span>
+      <span class="chapter-kicker">ENJOY 100 · MASS MARKET</span>
+    </div>
+    <h2 class="chapter-title">畅享 100 系列：把流畅、耐用、防诈做成底线</h2>
+    <p class="chapter-intro">畅享 100 系列不追复杂堆料，而是把麒麟 8 系、HarmonyOS 7、系统级防诈、长续航与抗跌耐用作为共同基础，再按屏幕、影像、电池拉开层级——指向非常明确的大众日常需求。</p>
+  </div>
+
+  <div class="feat">
+    <div class="feat-meta">
+      <span class="feat-num">01</span>
+      <span class="feat-tag pro">8800mAh</span>
+      <span class="feat-tag pro">鸿蒙星盾防诈</span>
+    </div>
+    <h3 class="feat-title">巨鲸长续航 + 鸿蒙星盾防诈，1399 元起</h3>
+    <div class="cols">
+      <figure class="fig">
+        <img src="../images/huawei1111-enjoy.svg" onclick="openLightbox(this.src)" alt="畅享100 系列" loading="lazy">
+        <figcaption>畅享100 ProMax：8800mAh · 一键北斗 · 鸿蒙星盾防诈 · 双五星耐摔</figcaption>
+      </figure>
+      <div>
+        <p>三款机型，按层级拉开：</p>
+        <ul>
+          <li><strong>畅享 100 ProMax</strong>：8800mAh 巨鲸电池 + 40W 超级快充 Turbo，连续视频 29 小时，一键北斗、Wi-Fi 7、双五星耐摔玄甲机身、IP65、AI 双向通话降噪；</li>
+          <li><strong>畅享 100 Pro</strong>：麒麟 8020A、192g 轻薄、3200 万人像前摄、5000 万 RYYB 主摄；</li>
+          <li><strong>畅享 100 标准版</strong>：麒麟 8000S、6100mAh、1399 元起，弱网快回、Wi-Fi 7、鸿蒙星盾防诈；</li>
+          <li>全系预装 HarmonyOS 7，支持 <strong>鸿蒙星盾防诈</strong>（ProMax 含 AI 换脸检测 / AI 通话防诈 / 亲情防诈）。</li>
+        </ul>
+        <div class="note note-comment">
+          <span class="note-label">点评</span>
+          <div class="note-text">畅享 100 系列把「每天稳稳用」当成产品方法：长续航 + 防诈 + 耐摔，对长辈、学生与户外用户是高频可感知的价值，比单项跑分更实在。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 03: 全场景生态 -->
+  <div class="section-divider"></div>
+  <div class="chapter">
+    <div class="chapter-badge">
+      <span class="chapter-dot" style="background: linear-gradient(135deg, var(--apple-green), var(--apple-purple)); box-shadow: 0 0 16px rgba(46,194,138,0.3);"></span>
+      <span class="chapter-num">03</span>
+      <span class="chapter-kicker">HARMONYOS 7 · ECOSYSTEM</span>
+    </div>
+    <h2 class="chapter-title">HarmonyOS 7：把手机、耳机、家宽重新组织</h2>
+    <p class="chapter-intro">这场发布会真正的底层叙事，是 HarmonyOS 7 如何把应用、数据与服务稳定串联——Mate 90 的十大黑科技、Pura 90 Plus 的影像、畅享 100 的防诈，最终都要靠系统协同兑现。</p>
+  </div>
+
+  <div class="ai-box">
+    <div class="ai-badge">HarmonyOS 7 · 红枫原色 + XMAGE</div>
+    <div class="feat" style="margin:0;">
+      <div class="feat-meta">
+        <span class="feat-num">01</span>
+        <span class="feat-tag ai">红枫原色影像</span>
+        <span class="feat-tag ai">四卡三待</span>
+      </div>
+      <h3 class="feat-title">Mate 90 十大黑科技 + 全场景协同</h3>
+      <div class="cols">
+        <figure class="fig">
+          <img src="../images/huawei1111-hmos.svg" onclick="openLightbox(this.src)" alt="HarmonyOS 7 生态" loading="lazy">
+          <figcaption>钇晶宝石 / 第二代灵珑屏 / 第三代红枫原色 / 18EV 主摄 / 睿影Z10 / 四卡三待</figcaption>
+        </figure>
+        <div>
+          <p>何刚将 Mate 90 系列归纳为十大黑科技，并贯穿多产品线：</p>
+          <ul>
+            <li><strong>第三代红枫原色影像</strong> + F1.4–F4.0 连续可变光圈（ProMax 加 18EV 超高动态主摄、2 亿长焦）；</li>
+            <li><strong>华为睿影 Z10 模块相机</strong>：24–240mm 焦段，独立光学系统协同 ISP/NPU；</li>
+            <li><strong>四卡三待</strong> + 多设备互助通信共享（高铁站 / 演唱会弱网场景）；</li>
+            <li>截至 9/28，搭载 HarmonyOS 6/7 终端破 9000 万，可获取应用 / 服务超 45 万，开放 2100+ 能力与 500+ 生态 Skills。</li>
+          </ul>
+          <div class="note note-comment">
+            <span class="note-label">系统点评</span>
+            <div class="note-text">华为的打法是「技术沿不同产品线向下渗透」。对消费者，真正的价值不在参数堆叠，而在换机后应用是否齐全、耳机播报与文件分享是否顺畅、家庭网络是否稳——也就是 HarmonyOS 7 的协同兑现度。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="feat">
+    <div class="feat-meta">
+      <span class="feat-num">02</span>
+      <span class="feat-tag ultra">FreeClip 2</span>
+      <span class="feat-tag ultra">路由 X2 Pro</span>
+    </div>
+    <h3 class="feat-title">FreeClip 2 潮玩拼色 + 路由 X2 Pro 可换壳</h3>
+    <p>发布会把产品触点继续向穿戴与家庭网络延伸：</p>
+    <ul>
+      <li><strong>FreeClip 2 耳夹耳机潮玩拼色</strong>：红 / 黄 / 蓝三原色，云感 C 形桥 + 第三代音频芯片 + 小艺智慧播报，首发 1299 元；</li>
+      <li><strong>华为路由 X2 Pro</strong>：书本造型、磁吸可换壳、首款 AI Mesh 组网路由（导入户型图推荐摆放、网络热力图），Wi-Fi 7+、凌霄 SoC、星闪电竞专链，588 元起；</li>
+      <li>两者让「全场景」从口号变成可触摸的家居与穿戴单品。</li>
+    </ul>
+    <div class="note note-warning">
+      <span class="note-label">定位提醒</span>
+      <div class="note-text">FreeClip 2 与路由 X2 Pro 是发布会配角，并非本追踪器的手机主线；它们的价值在于补全华为全场景叙事，而非单独构成购买决策。</div>
+    </div>
+  </div>
+
+  <!-- GALLERY -->
+  <div class="section-divider"></div>
+  <div class="chapter">
+    <div class="chapter-badge">
+      <span class="chapter-dot" style="background: var(--grad-accent); box-shadow: 0 0 16px rgba(106,44,255,0.3);"></span>
+      <span class="chapter-num">04</span>
+      <span class="chapter-kicker">GALLERY</span>
+    </div>
+    <h2 class="chapter-title">产品图集</h2>
+  </div>
+
+  <div class="cols cols-2">
+    <figure class="fig">
+      <img src="../images/huawei1111-hero.svg" onclick="openLightbox(this.src)" alt="Pura 90 Plus 整机" loading="lazy">
+      <figcaption>Pura 90 Plus 主视觉（概念渲染）</figcaption>
+    </figure>
+    <figure class="fig">
+      <img src="../images/huawei1111-camera.svg" onclick="openLightbox(this.src)" alt="一英寸影像系统" loading="lazy">
+      <figcaption>一英寸 RYYB 主摄 + 红枫原色影像</figcaption>
+    </figure>
+    <figure class="fig">
+      <img src="../images/huawei1111-enjoy.svg" onclick="openLightbox(this.src)" alt="畅享100 系列" loading="lazy">
+      <figcaption>畅享100 系列 · 巨鲸电池 + 星盾防诈</figcaption>
+    </figure>
+    <figure class="fig">
+      <img src="../images/huawei1111-lineup.svg" onclick="openLightbox(this.src)" alt="配色矩阵" loading="lazy">
+      <figcaption>Pura 90 Plus 配色矩阵（晨曦金 / 霞光紫 / 曜石黑 / 雪域白）</figcaption>
+    </figure>
+  </div>
+
+  <!-- KEY TAKEAWAYS -->
+  <div class="section-divider"></div>
+  <div class="chapter">
+    <div class="chapter-badge">
+      <span class="chapter-dot" style="background: var(--grad-accent); box-shadow: 0 0 20px rgba(106,44,255,0.3);"></span>
+      <span class="chapter-num">05</span>
+      <span class="chapter-kicker">KEY TAKEAWAYS</span>
+    </div>
+    <h2 class="chapter-title">核心要点</h2>
+  </div>
+
+  <div class="takeaway">
+    <div class="takeaway-dot" style="background: var(--apple-blue); box-shadow: 0 0 16px rgba(196,22,28,0.3);"></div>
+    <div class="takeaway-content">
+      <h3>双十一被改造成「换新效率」</h3>
+      <p>华为用旗舰技术 + 普惠产品 + 全场景设备放进同一窗口，把促销节点变成覆盖不同预算的换新效率战，而非单纯降价。</p>
+    </div>
+  </div>
+  <div class="takeaway">
+    <div class="takeaway-dot" style="background: var(--apple-purple); box-shadow: 0 0 16px rgba(106,44,255,0.3);"></div>
+    <div class="takeaway-content">
+      <h3>Pura 90 Plus 给了影像党明确理由</h3>
+      <p>一英寸主摄 + 可变光圈 + 红枫原色，在 5499 元档与 Pura 90 Pro 形成「影像 vs 综合」的横向选择，比数字升级更好懂。</p>
+    </div>
+  </div>
+  <div class="takeaway">
+    <div class="takeaway-dot" style="background: var(--apple-teal); box-shadow: 0 0 16px rgba(155,92,255,0.3);"></div>
+    <div class="takeaway-content">
+      <h3>畅享 100 把「稳」做成底线</h3>
+      <p>长续航 + 防诈 + 耐摔 + 鸿蒙星盾，是大众日常最可感知的价值，对长辈与学生群体尤其实在。</p>
+    </div>
+  </div>
+  <div class="takeaway">
+    <div class="takeaway-dot" style="background: var(--apple-green); box-shadow: 0 0 16px rgba(46,194,138,0.3);"></div>
+    <div class="takeaway-content">
+      <h3>HarmonyOS 7 是真正的底座</h3>
+      <p>十大黑科技能否兑现，关键在系统能否把应用、数据、服务稳定串联。9000 万终端 + 45 万应用是规模，协同体验才是复购的关键。</p>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <p>手机发布会追踪器 · 华为双十一焕新季 深度分析<br>数据截至 2026年11月02日 · <a href="https://www.huawei.com/cn/" target="_blank">华为官网</a> · <a href="https://www.163.com/dy/article/LABFGIOF05569L3G.html" target="_blank">网易 发布报道</a></p>
+  </footer>
+
+</div>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('show')">
+  <img id="lightboxImg" src="" alt="查看大图">
+</div>
+
+<script>
+function openLightbox(src) {
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightbox').classList.add('show');
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('show');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samsung W27 发布会报告 · 手机发布会追踪器</title>
+<style>
+  :root {
+    --bg: #080c14;
+    --surface: #0c1422;
+    --card: #0f1828;
+    --card-hover: #14203a;
+    --border: #1c2a44;
+    --border-light: #2c3e5e;
+    --text: #eef2fa;
+    --text-secondary: #92a2bc;
+    --text-muted: #5a6c8a;
+    --white: #ffffff;
+
+    --apple-blue: #2f5bff;
+    --apple-purple: #c8a45a;
+    --apple-pink: #8fa8d8;
+    --apple-orange: #c8a45a;
+    --apple-green: #5ad1a0;
+    --apple-teal: #6ea0ff;
+
+    --grad-hero: linear-gradient(180deg, #080c14 0%, #0a1226 50%, #0c0a1a 100%);
+    --grad-accent: linear-gradient(135deg, #2f5bff 0%, #5a7bff 45%, #c8a45a 100%);
+    --grad-soft: linear-gradient(135deg, rgba(47,91,255,0.08) 0%, rgba(200,164,90,0.08) 50%, rgba(143,168,216,0.06) 100%);
+
+    --font-sans: 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+    --font-mono: 'SF Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.5; overflow-x: hidden; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-weight: 400; }
+
+  .report-page { max-width: 900px; margin: 0 auto; padding: 0 40px 120px; position: relative; }
+
+  .hero { position: relative; min-height: 88vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 80px 40px 60px; margin: 0 -40px; overflow: hidden; background: var(--grad-hero); }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(47,91,255,0.12) 0%, transparent 60%), radial-gradient(ellipse 45% 35% at 75% 50%, rgba(200,164,90,0.10) 0%, transparent 55%), radial-gradient(ellipse 40% 35% at 20% 45%, rgba(110,160,255,0.06) 0%, transparent 50%); z-index: 0; }
+  .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 300px; background: linear-gradient(to top, var(--bg) 0%, transparent 100%); z-index: 1; }
+  .hero > * { position: relative; z-index: 2; }
+
+  .hero-logo { width: 54px; height: 54px; margin-bottom: 36px; opacity: 0.96; display: flex; align-items: center; justify-content: center; border: 1.5px solid rgba(200,164,90,0.45); border-radius: 14px; color: var(--apple-purple); font-weight: 800; font-size: 18px; letter-spacing: 0.04em; box-shadow: 0 0 30px rgba(200,164,90,0.22); }
+  .hero-kicker { font-size: 16px; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.02em; margin-bottom: 16px; }
+  .hero h1 { font-size: clamp(44px, 7.5vw, 84px); font-weight: 800; line-height: 1.04; letter-spacing: -0.03em; color: var(--white); margin-bottom: 26px; }
+  .hero h1 .grad { background: var(--grad-accent); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero-sub { font-size: 19px; font-weight: 400; color: var(--text-secondary); line-height: 1.6; max-width: 620px; margin-bottom: 44px; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--white); background: rgba(47,91,255,0.07); border: 1px solid rgba(200,164,90,0.25); padding: 10px 24px; border-radius: 980px; margin-bottom: 30px; }
+  .hero-badge::before { content: ''; width: 8px; height: 8px; background: var(--apple-purple); border-radius: 50%; box-shadow: 0 0 12px rgba(200,164,90,0.6); }
+  .hero-tags { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+  .hero-tags span { font-size: 14px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
+  .hero-tags span::before { content: ''; width: 4px; height: 4px; background: var(--apple-purple); border-radius: 50%; opacity: 0.6; }
+  .hero-tags span:first-child::before { display: none; }
+  .hero-scroll { position: absolute; bottom: 48px; left: 50%; transform: translateX(-50%); z-index: 2; opacity: 0.4; animation: heroFloat 3s ease-in-out infinite; }
+  .hero-scroll svg { width: 20px; height: 20px; stroke: var(--text-muted); stroke-width: 1.5; }
+  @keyframes heroFloat { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(10px); } }
+
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin: 0 0 80px; }
+  .bento-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 32px 28px; transition: all 0.35s cubic-bezier(0.25,0,0,1); position: relative; }
+  .bento-card:hover { background: var(--card-hover); border-color: var(--border-light); transform: scale(1.01); }
+  .bento-card.col-2 { grid-column: span 2; }
+  .bento-card.col-3 { grid-column: span 3; }
+  .bento-card.col-6 { grid-column: span 6; }
+  .bento-card.hero-card { background: radial-gradient(ellipse 80% 40% at 70% 15%, rgba(47,91,255,0.08), transparent 55%), radial-gradient(ellipse 60% 30% at 30% 80%, rgba(200,164,90,0.08), transparent 50%), var(--card); border-color: var(--border-light); }
+  .bento-label { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--text-muted); text-transform: uppercase; margin-bottom: 14px; }
+  .bento-num { font-size: 40px; font-weight: 800; line-height: 1; letter-spacing: -0.025em; color: var(--white); margin-bottom: 10px; }
+  .bento-num.large { font-size: 56px; }
+  .bento-val { font-size: 14px; color: var(--text-secondary); line-height: 1.55; font-weight: 400; }
+  .bento-card.hero-card .bento-headline { font-size: 24px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; color: var(--white); margin-bottom: 10px; }
+  .bento-card.hero-card .bento-headline .grad { background: var(--grad-accent); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .bento-card.hero-card .bento-sub { font-size: 15px; color: var(--text-secondary); line-height: 1.65; max-width: 600px; }
+  .bento-accent-line { position: absolute; top: 0; left: 28px; right: 28px; height: 1px; background: var(--grad-accent); opacity: 0.3; }
+
+  .section-divider { height: 1px; background: var(--border); margin: 40px 0; position: relative; }
+  .section-divider::after { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 60px; height: 1px; background: var(--grad-accent); opacity: 0.5; }
+
+  .chapter { margin: 80px 0 32px; }
+  .chapter-badge { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+  .chapter-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--grad-accent); box-shadow: 0 0 16px rgba(200,164,90,0.4); }
+  .chapter-num { font-family: var(--font-mono); font-size: 13px; font-weight: 600; letter-spacing: 0.06em; color: var(--text-muted); }
+  .chapter-kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: var(--text-muted); text-transform: uppercase; }
+  .chapter-title { font-size: clamp(28px, 5vw, 42px); font-weight: 800; line-height: 1.1; letter-spacing: -0.025em; color: var(--white); margin: 0 0 20px; }
+  .chapter-intro { font-size: 17px; font-weight: 400; color: var(--text-secondary); line-height: 1.75; max-width: 680px; }
+  .chapter-intro strong { color: var(--text); font-weight: 600; }
+
+  .feat { margin: 48px 0; padding: 0; }
+  .feat-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+  .feat-num { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.04em; }
+  .feat-tag { font-size: 11px; font-weight: 600; letter-spacing: 0.03em; padding: 4px 12px; border-radius: 6px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); }
+  .feat-tag.pro { color: var(--apple-blue); border-color: rgba(47,91,255,0.25); }
+  .feat-tag.ultra { color: var(--apple-purple); border-color: rgba(200,164,90,0.25); }
+  .feat-tag.ai { color: var(--apple-pink); border-color: rgba(143,168,216,0.25); }
+  .feat-tag.chip { color: var(--apple-teal); border-color: rgba(110,160,255,0.25); }
+  .feat-tag.cam { color: var(--apple-orange); border-color: rgba(200,164,90,0.25); }
+  .feat-title { font-size: clamp(22px, 3.5vw, 30px); font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; color: var(--white); margin: 0 0 20px; }
+  .feat p { font-size: 16px; font-weight: 400; color: var(--text-secondary); line-height: 1.75; margin-bottom: 14px; }
+  .feat p strong { color: var(--text); font-weight: 600; }
+  .feat ul { padding-left: 18px; margin: 12px 0 18px; list-style: none; }
+  .feat li { font-size: 15px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 8px; padding-left: 14px; position: relative; }
+  .feat li::before { content: ''; position: absolute; left: 0; top: 10px; width: 4px; height: 4px; border-radius: 50%; background: var(--apple-purple); opacity: 0.6; }
+  .feat li strong { color: var(--text); font-weight: 600; }
+
+  .cols { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: 32px; align-items: start; margin: 24px 0; }
+  .cols-2 { grid-template-columns: 1fr 1fr; }
+
+  .fig { margin: 0; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--card); position: relative; transition: border-color 0.3s; }
+  .fig:hover { border-color: var(--border-light); }
+  .fig img { width: 100%; display: block; cursor: pointer; transition: transform 0.4s cubic-bezier(0.25,0,0,1); }
+  .fig img:hover { transform: scale(1.02); }
+  .fig figcaption { font-size: 13px; font-weight: 400; color: var(--text-muted); padding: 12px 16px; border-top: 1px solid var(--border); line-height: 1.5; background: var(--card); }
+  .fig-badge { position: absolute; top: 12px; left: 12px; z-index: 2; font-size: 11px; font-weight: 600; color: var(--white); background: rgba(0,0,0,0.7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 4px 12px; border-radius: 6px; letter-spacing: 0.02em; }
+
+  .ai-box { position: relative; border-radius: 16px; padding: 28px; margin: 20px 0; background: var(--card); border: 1px solid var(--border); overflow: hidden; }
+  .ai-box::before { content: ''; position: absolute; inset: 0; border-radius: 16px; padding: 1px; background: var(--grad-accent); opacity: 0.3; -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+  .ai-box .ai-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; color: var(--apple-purple); margin-bottom: 16px; }
+  .ai-box .ai-badge::before { content: ''; width: 6px; height: 6px; background: var(--grad-accent); border-radius: 50%; }
+
+  .note { border-radius: 14px; padding: 18px 22px; margin: 18px 0; }
+  .note-comment { background: rgba(47,91,255,0.05); border: 1px solid rgba(47,91,255,0.12); }
+  .note-warning { background: rgba(200,164,90,0.05); border: 1px solid rgba(200,164,90,0.12); }
+  .note-label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 8px; }
+  .note-comment .note-label { color: var(--apple-blue); }
+  .note-warning .note-label { color: var(--apple-purple); }
+  .note-text { font-size: 15px; font-weight: 400; color: var(--text-secondary); line-height: 1.7; }
+  .note-text strong { color: var(--text); font-weight: 600; }
+
+  .spec-table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 20px 0 28px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); font-size: 14px; }
+  .spec-table th { background: var(--card); text-align: left; padding: 12px 18px; font-weight: 600; font-size: 12px; color: var(--text-muted); letter-spacing: 0.04em; border-bottom: 1px solid var(--border); text-transform: uppercase; }
+  .spec-table td { padding: 12px 18px; border-bottom: 1px solid var(--border); color: var(--text-secondary); background: var(--surface); }
+  .spec-table tr:last-child td { border-bottom: none; }
+  .spec-table td strong { color: var(--text); font-weight: 600; }
+
+  .takeaway { display: flex; gap: 18px; align-items: flex-start; padding: 22px 0; border-bottom: 1px solid var(--border); }
+  .takeaway:last-child { border-bottom: none; }
+  .takeaway-dot { width: 12px; height: 12px; border-radius: 50%; margin-top: 6px; flex: none; box-shadow: 0 0 16px rgba(200,164,90,0.3); }
+  .takeaway-content h3 { font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 8px; letter-spacing: -0.01em; }
+  .takeaway-content p { font-size: 15px; color: var(--text-secondary); line-height: 1.7; }
+
+  .lightbox { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 2000; background: rgba(0,0,0,0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); display: none; align-items: center; justify-content: center; cursor: zoom-out; }
+  .lightbox.show { display: flex; }
+  .lightbox img { max-width: 92vw; max-height: 88vh; border-radius: 8px; object-fit: contain; box-shadow: 0 8px 40px rgba(0,0,0,0.5); }
+
+  .page-footer { text-align: center; padding: 60px 0 20px; border-top: 1px solid var(--border); margin-top: 80px; }
+  .page-footer a { color: var(--apple-blue); text-decoration: none; transition: opacity 0.2s; }
+  .page-footer a:hover { opacity: 0.7; }
+  .page-footer p { font-size: 13px; font-weight: 400; color: var(--text-muted); line-height: 1.6; }
+
+  @media (max-width: 768px) {
+    .report-page { padding: 0 20px 80px; }
+    .hero { min-height: 85vh; padding: 60px 20px 40px; margin: 0 -20px; }
+    .hero h1 { font-size: 40px; } .hero-sub { font-size: 16px; } .hero-logo { width: 42px; height: 42px; margin-bottom: 28px; }
+    .bento { grid-template-columns: 1fr 1fr; }
+    .bento-card.col-2 { grid-column: span 2; } .bento-card.col-3 { grid-column: span 3; } .bento-card.col-6 { grid-column: span 2; }
+    .bento-card.hero-card .bento-headline { font-size: 20px; } .chapter { margin: 56px 0 24px; } .chapter-title { font-size: 28px; }
+    .cols { grid-template-columns: 1fr; gap: 24px; } .cols-2 { grid-template-columns: 1fr; } .feat { margin: 36px 0; } .feat-title { font-size: 24px; }
+    .hero-scroll { bottom: 32px; }
+  }
+  @media (max-width: 480px) {
+    .bento { grid-template-columns: 1fr; }
+    .bento-card.col-2, .bento-card.col-3, .bento-card.col-6 { grid-column: auto; }
+    .hero h1 { font-size: 34px; } .hero-sub { font-size: 15px; } .hero-tags { gap: 12px; } .hero-tags span { font-size: 12px; }
+    .chapter-title { font-size: 24px; } .feat-title { font-size: 20px; } .bento-num { font-size: 32px; } .bento-num.large { font-size: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="report-page">
+
+  <section class="hero">
+    <div class="hero-logo">W27</div>
+    <div class="hero-kicker">三星 × 中国电信 · 心系天下第十九代 · 2026 年 10 月 29 日发布</div>
+    <h1>Samsung W27<br><span class="grad">心系天下</span></h1>
+    <p class="hero-sub">三星与中国电信携手第十九代的典藏折叠——把东方器物美学、One UI 9 的 Galaxy AI 商务套件与天通卫星通信揉进一台 215g 的轻薄折叠里。它卖的从来不是参数，是「身份 + 服务」。</p>
+    <div class="hero-badge">已发布 · 10 月 29 日 · 11 月 13 日全渠道开售</div>
+    <div class="hero-tags">
+      <span>外屏6.5″ / 内屏8.0″</span>
+      <span>215g · 展开 4.1mm</span>
+      <span>2亿像素三摄</span>
+      <span>天通卫星通信</span>
+    </div>
+    <div class="hero-scroll">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </div>
+  </section>
+
+  <div class="bento">
+    <div class="bento-card col-6 hero-card">
+      <div class="bento-accent-line"></div>
+      <div class="bento-label">核心结论</div>
+      <div class="bento-headline">折叠屏的<span class="grad">高端叙事</span>，正在从硬件转向「服务」</div>
+      <div class="bento-sub">W27 的差异化不在跑分，而在东方美学设计、One UI 9 的 Galaxy AI 商务套件（即时简报 / 智能收藏 / 即圈即搜）以及天通卫星通信权益——瞄准的是商务精英的「综合使用需求」，而非单纯堆料。</div>
+    </div>
+
+    <div class="bento-card col-2">
+      <div class="bento-label">起售价</div>
+      <div class="bento-num">¥18999</div>
+      <div class="bento-val">16+512；1TB 顶配 21999 元</div>
+    </div>
+    <div class="bento-card col-2">
+      <div class="bento-label">内屏</div>
+      <div class="bento-num">8.0″</div>
+      <div class="bento-val">第二代动态AMOLED · 3000nits · 120Hz</div>
+    </div>
+    <div class="bento-card col-2">
+      <div class="bento-num large">215g</div>
+      <div class="bento-val">折叠 8.9mm / 展开 4.1mm · 双层钛缓震</div>
+    </div>
+
+    <div class="bento-card col-3">
+      <div class="bento-label">影像</div>
+      <div class="bento-num large">2亿</div>
+      <div class="bento-val">主摄 + 5000万超广角 + 1000万3x长焦 · 8K30fps</div>
+    </div>
+    <div class="bento-card col-3">
+      <div class="bento-label">关键节点</div>
+      <div class="bento-num large">11·13</div>
+      <div class="bento-val">10/29 发布 · 当日开启预约 · 11/13 全渠道开售</div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 01: 设计与工艺 -->
+  <div class="section-divider"></div>
+  <div class="chapter">
+    <div class="chapter-badge">
+      <span class="chapter-dot"></span>
+      <span class="chapter-num">01</span>
+      <span class="chapter-kicker">DESIGN</span>
+    </div>
+    <h2 class="chapter-title">设计与工艺：东方器物美学 + 轻薄结构</h2>
+    <p class="chapter-intro">W27 的「心系天下」线，核心是把传统瓷釉文化转译成现代折叠工艺。它试图在轻薄手感与机身强度之间双向突破，并用金边、印章徽标强化典藏感。</p>
+  </div>
+
+  <div class="feat">
+    <div class="feat-meta">
+      <span class="feat-num">01</span>
+      <span class="feat-tag ultra">轻薄折叠</span>
+      <span class="feat-tag ultra">金边设计</span>
+    </div>
+    <h3 class="feat-title">215g 轻薄机身 + 双层钛缓震层</h3>
+    <div class="cols">
+      <figure class="fig">
+        <img src="../images/w27-fold.svg" onclick="openLightbox(this.src)" alt="W27 折叠形态" loading="lazy">
+        <figcaption>外屏6.5″ / 内屏8.0″ · 折叠8.9mm · 展开4.1mm · 215g</figcaption>
+      </figure>
+      <div>
+        <p>结构与工艺亮点：</p>
+        <ul>
+          <li><strong>整机 215g</strong>，折叠 8.9mm / 展开 4.1mm；</li>
+          <li><strong>双层钛缓震层技术</strong>：弱化折痕、强化屏幕支撑刚度；</li>
+          <li><strong>超薄精工装甲铰链</strong>：顺滑开合；</li>
+          <li><strong>康宁大猩猩玻璃陶瓷 3</strong> 外屏盖板与背板 + <strong>升级版装甲铝</strong> 边框；</li>
+          <li>配色取自东方瓷釉：<strong>霁湖蓝 / 霁霞红</strong>，辅以金色金属边框、雾金相机模组与背部金色「心系天下」印章徽标。</li>
+        </ul>
+        <div class="note note-comment">
+          <span class="note-label">点评</span>
+          <div class="note-text">215g + 展开 4.1mm 在折叠品类里属于轻薄第一梯队。金边与印章是「典藏感」的关键——这类设计溢价，买的就是商务社交场景的身份识别。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 02: 性能与影像 -->
+  <div class="section-divider"></div>
+  <div class="chapter">
+    <div class="chapter-badge">
+      <span class="chapter-dot" style="background: linear-gradient(135deg, var(--apple-teal), var(--apple-blue)); box-shadow: 0 0 16px rgba(110,160,255,0.3);"></span>
+      <span class="chapter-num">02</span>
+      <span class="chapter-kicker">PERFORMANCE · CAMERA</span>
+    </div>
+    <h2 class="chapter-title">性能与影像：旗舰硬件打底，2 亿像素压阵</h2>
+    <p class="chapter-intro">W27 基于 Galaxy Z Fold 8 系列，硬件是三星当下的旗舰组合。影像用 2 亿主摄领衔的三摄，覆盖风光、人像与专业视频创作。</p>
+  </div>
+
+  <div class="feat">
+    <div class="feat-meta">
+      <span class="feat-num">01</span>
+      <span class="feat-tag chip">骁龙8至尊版</span>
+      <span class="feat-tag chip">for Galaxy</span>
+    </div>
+    <h3 class="feat-title">第五代骁龙 8 至尊版（for Galaxy）</h3>
+    <div class="cols">
+      <figure class="fig">
+        <img src="../images/w27-chip.svg" onclick="openLightbox(this.src)" alt="骁龙8至尊版 for Galaxy" loading="lazy">
+        <figcaption>3nm 工艺 · CPU/GPU/NPU 综合提升 · 大面积石墨散热</figcaption>
+      </figure>
+      <div>
+        <p>性能配置：</p>
+        <ul>
+          <li><strong>第五代骁龙 8 至尊版（for Galaxy）</strong>：3nm 工艺，CPU / GPU / NPU 综合性能提升；</li>
+          <li>大面积石墨散热结构保障高负载稳定；</li>
+          <li><strong>5000mAh</strong> 典型值电池 + <strong>45W</strong> 有线加速充电（轻薄与续航的平衡）；</li>
+          <li>内外屏均 1000 万像素前置。</li>
+        </ul>
+        <div class="note note-warning">
+          <span class="note-label">续航取舍</span>
+          <div class="note-text">5000mAh + 45W 在折叠大屏里偏保守——大屏多任务 + 轻薄机身，续航要精打细算。对商务用户，快充与备用电源更现实。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="feat">
+    <div class="feat-meta">
+      <span class="feat-num">02</span>
+      <span class="feat-tag cam">2亿像素</span>
+      <span class="feat-tag cam">8K 视频</span>
+    </div>
+    <h3 class="feat-title">2 亿主摄 + 三摄系统 + 电影级 LUT</h3>
+    <div class="cols">
+      <figure class="fig">
+        <img src="../images/w27-camera.svg" onclick="openLightbox(this.src)" alt="W27 三摄系统" loading="lazy">
+        <span class="fig-badge">超视觉夜拍</span>
+        <figcaption>2亿主摄 + 5000万超广角 + 1000万3x长焦 · 8K30fps · 电影级LUT</figcaption>
+      </figure>
+      <div>
+        <p>影像系统：</p>
+        <ul>
+          <li><strong>2 亿像素主摄</strong> + <strong>5000 万像素超广角</strong> + <strong>1000 万像素 3x 光学长焦</strong>；</li>
+          <li>主摄与超广角支持 <strong>8K 30fps</strong> 视频录制；</li>
+          <li>内置 <strong>电影级 LUT 色彩工具</strong>，满足专业视频调色；</li>
+          <li>依托超视觉引擎与升级夜拍系统，弱光保留细节。</li>
+        </ul>
+        <div class="note note-comment">
+          <span class="note-label">点评</span>
+          <div class="note-text">2 亿主摄 + 电影级 LUT 是 W27 影像的硬实力，尤其适合商务人士拍产品、拍风光。但 45W 充电与 5000mAh 提醒你：它不是为全天候狂拍设计的。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 03: 商务 AI 与卫星 -->
+  <div class="section-divider"></div>
+  <div class="chapter">
+    <div class="chapter-badge">
+      <span class="chapter-dot" style="background: linear-gradient(135deg, var(--apple-orange), var(--apple-purple)); box-shadow: 0 0 16px rgba(200,164,90,0.3);"></span>
+      <span class="chapter-num">03</span>
+      <span class="chapter-kicker">GALAXY AI · SATELLITE</span>
+    </div>
+    <h2 class="chapter-title">商务 AI 与卫星：W27 真正的护城河</h2>
+    <p class="chapter-intro">如果说硬件是「应该有的」，那 Galaxy AI 商务套件与天通卫星通信就是 W27 区别于普通 Z Fold 8 的「定制价值」——前者提升效率，后者兜住安全。</p>
+  </div>
+
+  <div class="ai-box">
+    <div class="ai-badge">One UI 9 · Galaxy AI 商务套件</div>
+    <div class="feat" style="margin:0;">
+      <div class="feat-meta">
+        <span class="feat-num">01</span>
+        <span class="feat-tag ai">即时简报</span>
+        <span class="feat-tag ai">智能收藏</span>
+        <span class="feat-tag ai">即圈即搜</span>
+      </div>
+      <h3 class="feat-title">折叠大屏 × Galaxy AI 商务套件</h3>
+      <div class="cols">
+        <figure class="fig">
+          <img src="../images/w27-ai.svg" onclick="openLightbox(this.src)" alt="Galaxy AI 商务套件" loading="lazy">
+          <figcaption>多窗口分屏 / 跨应用拖拽 / 即时简报 / 智能收藏 / 即圈即搜</figcaption>
+        </figure>
+        <div>
+          <p>One UI 9 + Galaxy AI 围绕大屏商务场景：</p>
+          <ul>
+            <li><strong>多窗口分屏 + 跨应用内容拖放</strong>：大屏效率基石；</li>
+            <li><strong>即圈即搜 / 即时推荐</strong>：结合屏幕内容主动推送服务；</li>
+            <li><strong>即时简报（Now Brief）</strong>：汇总日程、天气等出行信息；</li>
+            <li><strong>智能收藏</strong>：归集跨平台资料，AI 自动摘要提炼分类；</li>
+            <li><strong>中国电信星辰 AI 助手</strong> 后续上线 Bixby：可生成深度研究报告、执行定时任务（W27 用户专属权益）；</li>
+            <li>端侧 AI 推理 + <strong>Knox 硬件安全</strong>，守护隐私。</li>
+          </ul>
+          <div class="note note-comment">
+            <span class="note-label">系统点评</span>
+            <div class="note-text">Galaxy AI 的「即圈即搜 + 即时简报 + 智能收藏」组合，在折叠大屏上确实有乘数效应。但星辰 AI 助手「后续上线」是已知的时间差——发售即买的用户，要等 Bixby 侧的权益落地。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="feat">
+    <div class="feat-meta">
+      <span class="feat-num">02</span>
+      <span class="feat-tag pro">天通卫星</span>
+      <span class="feat-tag pro">Knox 安全</span>
+    </div>
+    <h3 class="feat-title">天通卫星通信权益 + Knox 硬件安全</h3>
+    <p>W27 配套天通卫星通信，购机用户可申领一年卫星直连服务：</p>
+    <ul>
+      <li><strong>300 分钟卫星通话 + 100 条卫星短信</strong>，无地面网络也能通信；</li>
+      <li>Knox 硬件安全体系 + 端侧 AI 推理，守护个人数据隐私；</li>
+      <li>AI 数据可自主选择处理方式，商务敏感信息更可控。</li>
+    </ul>
+    <div class="note note-warning">
+      <span class="note-label">服务边界</span>
+      <div class="note-text">卫星权益是「一年」时限的赠权，而非永久能力。对经常进出无人区的商务用户是加分项，但需留意权益到期后的续费规则。</div>
+    </div>
+  </div>
+
+  <!-- GALLERY -->
+  <div class="section-divider"></div>
+  <div class="chapter">
+    <div class="chapter-badge">
+      <span class="chapter-dot" style="background: var(--grad-accent); box-shadow: 0 0 16px rgba(200,164,90,0.3);"></span>
+      <span class="chapter-num">04</span>
+      <span class="chapter-kicker">GALLERY</span>
+    </div>
+    <h2 class="chapter-title">产品图集</h2>
+  </div>
+
+  <div class="cols cols-2">
+    <figure class="fig">
+      <img src="../images/w27-hero.svg" onclick="openLightbox(this.src)" alt="Samsung W27 整机" loading="lazy">
+      <figcaption>Samsung W27 主视觉（概念渲染）</figcaption>
+    </figure>
+    <figure class="fig">
+      <img src="../images/w27-fold.svg" onclick="openLightbox(this.src)" alt="折叠形态" loading="lazy">
+      <figcaption>外屏 6.5″ ↔ 内屏 8.0″ 折叠形态</figcaption>
+    </figure>
+    <figure class="fig">
+      <img src="../images/w27-camera.svg" onclick="openLightbox(this.src)" alt="三摄系统" loading="lazy">
+      <figcaption>2 亿像素三摄系统</figcaption>
+    </figure>
+    <figure class="fig">
+      <img src="../images/w27-lineup.svg" onclick="openLightbox(this.src)" alt="配色矩阵" loading="lazy">
+      <figcaption>霁湖蓝 / 霁霞红 双色</figcaption>
+    </figure>
+  </div>
+
+  <!-- KEY TAKEAWAYS -->
+  <div class="section-divider"></div>
+  <div class="chapter">
+    <div class="chapter-badge">
+      <span class="chapter-dot" style="background: var(--grad-accent); box-shadow: 0 0 20px rgba(200,164,90,0.3);"></span>
+      <span class="chapter-num">05</span>
+      <span class="chapter-kicker">KEY TAKEAWAYS</span>
+    </div>
+    <h2 class="chapter-title">核心要点</h2>
+  </div>
+
+  <div class="takeaway">
+    <div class="takeaway-dot" style="background: var(--apple-blue); box-shadow: 0 0 16px rgba(47,91,255,0.3);"></div>
+    <div class="takeaway-content">
+      <h3>卖的是「身份 + 服务」，不是参数</h3>
+      <p>东方美学设计、金边印章、天通卫星权益、星辰 AI 专属——W27 的溢价来自商务精英的综合体验，而非跑分。买它图的是社交识别与安全保障。</p>
+    </div>
+  </div>
+  <div class="takeaway">
+    <div class="takeaway-dot" style="background: var(--apple-purple); box-shadow: 0 0 16px rgba(200,164,90,0.3);"></div>
+    <div class="takeaway-content">
+      <h3>轻薄与影像到位，续航偏保守</h3>
+      <p>215g / 展开 4.1mm 的轻薄，加上 2 亿三摄与电影级 LUT，硬件不虚；但 5000mAh + 45W 在折叠大屏里属于「够用但谈不上爽」，重度用户需自备快充习惯。</p>
+    </div>
+  </div>
+  <div class="takeaway">
+    <div class="takeaway-dot" style="background: var(--apple-teal); box-shadow: 0 0 16px rgba(110,160,255,0.3);"></div>
+    <div class="takeaway-content">
+      <h3>Galaxy AI 强，但权益有「时间差」</h3>
+      <p>即圈即搜 / 即时简报 / 智能收藏在大屏上体验出色；但星辰 AI 助手「后续上线」、卫星权益仅一年，首发用户要接受这些服务陆续到位。</p>
+    </div>
+  </div>
+  <div class="takeaway">
+    <div class="takeaway-dot" style="background: var(--apple-orange); box-shadow: 0 0 16px rgba(200,164,90,0.3);"></div>
+    <div class="takeaway-content">
+      <h3>价格万元级，定位小众</h3>
+      <p>18999 元起、顶配 21999 元。它从不打算走量，而是守住「超高端折叠」这一细分赛道的品牌锚点。</p>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <p>手机发布会追踪器 · Samsung W27 深度分析<br>数据截至 2026年11月02日 · <a href="https://www.samsung.com/cn/" target="_blank">三星官网</a> · <a href="https://zw.china.com.cn/2026-10/30/content_118754700.shtml" target="_blank">中国网 发布报道</a></p>
+  </footer>
+
+</div>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('show')">
+  <img id="lightboxImg" src="" alt="查看大图">
+</div>
+
+<script>
+function openLightbox(src) {
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightbox').classList.add('show');
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('show');
+});
+</script>
+</body>
+</html>

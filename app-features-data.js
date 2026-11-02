@@ -34,7 +34,10 @@ PHONES: [
   { id: 'oppofindx10',      name: 'Find X10',         brand: 'oppo',    os: 'ColorOS 17' },
   { id: 'mi18pro',          name: '小米 18 Pro',      brand: 'xiaomi',  os: 'HyperOS 3/4' },
   { id: 'honormagic9',      name: 'Magic9',           brand: 'honor',   os: 'MagicOS 11' },
-  { id: 'huaweimate90',     name: 'Mate 90',          brand: 'huawei',  os: 'HarmonyOS 7' }
+  { id: 'huaweimate90',     name: 'Mate 90',          brand: 'huawei',  os: 'HarmonyOS 7' },
+  { id: 'iqooneo12',        name: 'iQOO Neo 12',      brand: 'iqoo',    os: 'OriginOS 7' },
+  { id: 'samsungw27',       name: '三星 W27',          brand: 'samsung', os: 'One UI 9' },
+  { id: 'huawei-1111',      name: '华为双十一焕新',    brand: 'huawei',  os: 'HarmonyOS 7' }
 ],
 
 BRAND: {
@@ -1000,6 +1003,39 @@ FEATURES: [
   desc: 'iPhone Duo 的外屏 Duo Preview 给被拍者实时预览、Smart Take 端侧 AI 等所有人就绪后自动拍摄、Kid Cue 外屏播放动画引导儿童看镜头；半折可立起当支架免手持自拍。这些只有折叠形态才做得出来的交互，是 Duo 影像体验的核心差异点。',
   note: '折叠屏的影像价值不在像素，而在「形态独占玩法」。外屏预览/Smart Take/半折支架这类交互，普通直板机复制不了，正是 tOS 规划折叠时应优先复刻的方向——功能级、可感知、不靠参数堆砌。',
   source: { kind: 'launch', label: '发布会 · iPhone Duo', href: 'reports/iphoneduo.html', url: 'https://www.apple.com/iphone-duo/' }
+},
+
+/* ========== iQOO Neo 12（2026-10-28 发布）新增 ========== */
+
+{
+  name: '蓝心小VPro 系统级 Agent 首登 Neo 数字旗舰',
+  product: 'assistant',
+  phones: ['iqooneo12'],
+  desc: 'iQOO Neo 12 (10/28 发布) 出厂预装 OriginOS 7 + 蓝心大模型4.0，蓝心小VPro 系统级 Agent（任务拆解 + 跨应用自主执行，可调用 6000+ 原子能力）首次下放到 Neo 系列；配合寰宇电竞 Wi-Fi 三芯片保障游戏弱网下的语音与跨应用体验。',
+  note: '语音助手要学的不是「更多指令」，而是「能替我跨 App 把事干完」。Agent 化是方向，但成功率依赖端侧模型与原子能力覆盖；性能机散热/网络余量更大，更适合做「边玩边用助手」这类直板旗舰难落地的场景。',
+  source: { kind: 'launch', label: '发布会 · iQOO Neo 12', href: 'reports/iqooneo12.html', url: 'https://www.iqoo.com/' }
+},
+
+/* ========== 三星 W27（2026-10-29 发布）新增 ========== */
+
+{
+  name: 'Galaxy AI 商务套件：Now Brief + 智能收藏 + 即圈即搜',
+  product: 'assistant',
+  phones: ['samsungw27'],
+  desc: '三星心系天下 W27 (10/29 发布，11/13 开售) 出厂预装 One UI 9 + Galaxy AI 商务套件：Now Brief 生成式可编辑每日卡片、智能收藏（意图识别收藏/场景推荐）、即圈即搜（Circle to Search）深度整合；8.0″ 内屏、215g 轻量机身、2亿像素主摄、天通卫星通信，顶配 W27 Ultra 内置 S Pen。',
+  note: '商务套件的价值在「主动」——Now Brief 把分散信息聚成一张卡，比各 App 各自推送更省心；即圈即搜的全局圈选交互（长按 Home 圈选即搜）也值得抄。tOS 可借鉴「每日简报」而非堆通知的思路。',
+  source: { kind: 'launch', label: '发布会 · 三星 W27', href: 'reports/samsungw27.html', url: 'https://www.samsung.com/cn/' }
+},
+
+/* ========== 华为双十一焕新（2026-10-28）新增 ========== */
+
+{
+  name: '鸿蒙 7 小艺 + 实况窗：系统级智能体与统一动态信息',
+  product: 'assistant',
+  phones: ['huawei-1111'],
+  desc: '华为双十一焕新季 (10/28) 主力 Pura 90 Plus / 畅享100 系列出厂预装 HarmonyOS 7：小艺助手支持系统级任务理解与跨设备协同；实况窗（Live Window）统一呈现外卖/出行/计时等动态信息，胶囊形态常驻状态栏与锁屏。',
+  note: '鸿蒙的强项在「系统级 + 跨设备」——小艺能借分布式软总线调度附近设备能力，实况窗把多 App 动态收口到一处。tOS 若做助手，应优先打通「跨端调用 + 统一动态入口」，而不是只做单设备问答。',
+  source: { kind: 'launch', label: '发布会 · 华为双十一焕新', href: 'reports/huawei-1111.html', url: 'https://www.huawei.com/cn/' }
 }
 
 ]

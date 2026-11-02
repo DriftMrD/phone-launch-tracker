@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iQOO Neo 12 发布会报告 · 手机发布会追踪器</title>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #0d0d14;
+    --card: #111120;
+    --card-hover: #16162a;
+    --border: #1d1d33;
+    --border-light: #2c2c4a;
+    --text: #eaf6ff;
+    --text-secondary: #8aa0b8;
+    --text-muted: #5a6a82;
+    --white: #ffffff;
+
+    --apple-blue: #00f0ff;
+    --apple-purple: #7b2ff7;
+    --apple-pink: #a06bff;
+    --apple-orange: #ff7a18;
+    --apple-green: #00ffa3;
+    --apple-teal: #18e0ff;
+
+    --grad-hero: linear-gradient(180deg, #0a0a0f 0%, #0a0e1a 50%, #0d0a18 100%);
+    --grad-accent: linear-gradient(135deg, #00f0ff 0%, #7b2ff7 55%, #a06bff 100%);
+    --grad-soft: linear-gradient(135deg, rgba(0,240,255,0.08) 0%, rgba(123,47,247,0.08) 50%, rgba(160,107,255,0.06) 100%);
+
+    --font-sans: 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+    --font-mono: 'SF Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-weight: 400;
+  }
+
+  .report-page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 40px 120px;
+    position: relative;
+  }
+
+  .hero {
+    position: relative;
+    min-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 40px 60px;
+    margin: 0 -40px;
+    overflow: hidden;
+    background: var(--grad-hero);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 40%, rgba(0,240,255,0.10) 0%, transparent 60%),
+      radial-gradient(ellipse 45% 35% at 75% 50%, rgba(123,47,247,0.10) 0%, transparent 55%),
+      radial-gradient(ellipse 40% 35% at 20% 45%, rgba(160,107,255,0.06) 0%, transparent 50%);
+    z-index: 0;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 300px;
+    background: linear-gradient(to top, var(--bg) 0%, transparent 100%);
+    z-index: 1;
+  }
+  .hero > * { position: relative; z-index: 2; }
+
+  .hero-logo {
+    width: 54px; height: 54px; margin-bottom: 36px; opacity: 0.95;
+    display: flex; align-items: center; justify-content: center;
+    border: 1.5px solid rgba(0,240,255,0.4); border-radius: 14px;
+    color: var(--apple-blue); font-weight: 800; font-size: 22px; letter-spacing: 0.05em;
+    box-shadow: 0 0 30px rgba(0,240,255,0.25);
+  }
+  .hero-kicker {
+    font-size: 16px; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.02em; margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(44px, 7.5vw, 84px); font-weight: 800; line-height: 1.04; letter-spacing: -0.03em; color: var(--white); margin-bottom: 26px;
+  }
+  .hero h1 .grad {
+    background: var(--grad-accent); -webkit-background-clip: text; background-clip: text; color: transparent;
+    text-shadow: 0 0 40px rgba(0,240,255,0.25);
+  }
+  .hero-sub {
+    font-size: 19px; font-weight: 400; color: var(--text-secondary); line-height: 1.6; max-width: 620px; margin-bottom: 44px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--white);
+    background: rgba(0,240,255,0.06); border: 1px solid rgba(0,240,255,0.2); padding: 10px 24px; border-radius: 980px; margin-bottom: 30px;
+  }
+  .hero-badge::before { content: ''; width: 8px; height: 8px; background: var(--apple-blue); border-radius: 50%; box-shadow: 0 0 12px rgba(0,240,255,0.6); }
+  .hero-tags { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+  .hero-tags span { font-size: 14px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
+  .hero-tags span::before { content: ''; width: 4px; height: 4px; background: var(--apple-blue); border-radius: 50%; opacity: 0.6; }
+  .hero-tags span:first-child::before { display: none; }
+  .hero-scroll {
+    position: absolute; bottom: 48px; left: 50%; transform: translateX(-50%); z-index: 2; opacity: 0.4; animation: heroFloat 3s ease-in-out infinite;
+  }
+  .hero-scroll svg { width: 20px; height: 20px; stroke: var(--text-muted); stroke-width: 1.5; }
+  @keyframes heroFloat { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(10px); } }
+
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin: 0 0 80px; }
+  .bento-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 32px 28px; transition: all 0.35s cubic-bezier(0.25,0,0,1); position: relative; }
+  .bento-card:hover { background: var(--card-hover); border-color: var(--border-light); transform: scale(1.01); }
+  .bento-card.col-2 { grid-column: span 2; }
+  .bento-card.col-3 { grid-column: span 3; }
+  .bento-card.col-6 { grid-column: span 6; }
+  .bento-card.hero-card {
+    background: radial-gradient(ellipse 80% 40% at 70% 15%, rgba(0,240,255,0.07), transparent 55%), radial-gradient(ellipse 60% 30% at 30% 80%, rgba(123,47,247,0.07), transparent 50%), var(--card);
+    border-color: var(--border-light);
+  }
+  .bento-label { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--text-muted); text-transform: uppercase; margin-bottom: 14px; }
+  .bento-num { font-size: 40px; font-weight: 800; line-height: 1; letter-spacing: -0.025em; color: var(--white); margin-bottom: 10px; }
+  .bento-num.large { font-size: 56px; }
+  .bento-val { font-size: 14px; color: var(--text-secondary); line-height: 1.55; font-weight: 400; }
+  .bento-card.hero-card .bento-headline { font-size: 24px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; color: var(--white); margin-bottom: 10px; }
+  .bento-card.hero-card .bento-headline .grad { background: var(--grad-accent); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .bento-card.hero-card .bento-sub { font-size: 15px; color: var(--text-secondary); line-height: 1.65; max-width: 600px; }
+  .bento-accent-line { position: absolute; top: 0; left: 28px; right: 28px; height: 1px; background: var(--grad-accent); opacity: 0.3; }
+
+  .section-divider { height: 1px; background: var(--border); margin: 40px 0; position: relative; }
+  .section-divider::after { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 60px; height: 1px; background: var(--grad-accent); opacity: 0.5; }
+
+  .chapter { margin: 80px 0 32px; }
+  .chapter-badge { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+  .chapter-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--grad-accent); box-shadow: 0 0 16px rgba(0,240,255,0.4); }
+  .chapter-num { font-family: var(--font-mono); font-size: 13px; font-weight: 600; letter-spacing: 0.06em; color: var(--text-muted); }
+  .chapter-kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: var(--text-muted); text-transform: uppercase; }
+  .chapter-title { font-size: clamp(28px, 5vw, 42px); font-weight: 800; line-height: 1.1; letter-spacing: -0.025em; color: var(--white); margin: 0 0 20px; }
+  .chapter-intro { font-size: 17px; font-weight: 400; color: var(--text-secondary); line-height: 1.75; max-width: 680px; }
+  .chapter-intro strong { color: var(--text); font-weight: 600; }
+
+  .feat { margin: 48px 0; padding: 0; }
+  .feat-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+  .feat-num { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.04em; }
+  .feat-tag { font-size: 11px; font-weight: 600; letter-spacing: 0.03em; padding: 4px 12px; border-radius: 6px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); }
+  .feat-tag.pro { color: var(--apple-blue); border-color: rgba(0,240,255,0.2); }
+  .feat-tag.ultra { color: var(--apple-purple); border-color: rgba(123,47,247,0.2); }
+  .feat-tag.ai { color: var(--apple-pink); border-color: rgba(160,107,255,0.2); }
+  .feat-tag.chip { color: var(--apple-teal); border-color: rgba(24,224,255,0.2); }
+  .feat-tag.cam { color: var(--apple-orange); border-color: rgba(255,122,24,0.2); }
+  .feat-title { font-size: clamp(22px, 3.5vw, 30px); font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; color: var(--white); margin: 0 0 20px; }
+  .feat p { font-size: 16px; font-weight: 400; color: var(--text-secondary); line-height: 1.75; margin-bottom: 14px; }
+  .feat p strong { color: var(--text); font-weight: 600; }
+  .feat ul { padding-left: 18px; margin: 12px 0 18px; list-style: none; }
+  .feat li { font-size: 15px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 8px; padding-left: 14px; position: relative; }
+  .feat li::before { content: ''; position: absolute; left: 0; top: 10px; width: 4px; height: 4px; border-radius: 50%; background: var(--apple-blue); opacity: 0.6; }
+  .feat li strong { color: var(--text); font-weight: 600; }
+
+  .cols { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: 32px; align-items: start; margin: 24px 0; }
+  .cols-2 { grid-template-columns: 1fr 1fr; }
+
+  .fig { margin: 0; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--card); position: relative; transition: border-color 0.3s; }
+  .fig:hover { border-color: var(--border-light); }
+  .fig img { width: 100%; display: block; cursor: pointer; transition: transform 0.4s cubic-bezier(0.25,0,0,1); }
+  .fig img:hover { transform: scale(1.02); }
+  .fig figcaption { font-size: 13px; font-weight: 400; color: var(--text-muted); padding: 12px 16px; border-top: 1px solid var(--border); line-height: 1.5; background: var(--card); }
+  .fig-badge { position: absolute; top: 12px; left: 12px; z-index: 2; font-size: 11px; font-weight: 600; color: var(--white); background: rgba(0,0,0,0.7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 4px 12px; border-radius: 6px; letter-spacing: 0.02em; }
+
+  .ai-box { position: relative; border-radius: 16px; padding: 28px; margin: 20px 0; background: var(--card); border: 1px solid var(--border); overflow: hidden; }
+  .ai-box::before { content: ''; position: absolute; inset: 0; border-radius: 16px; padding: 1px; background: var(--grad-accent); opacity: 0.3; -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+  .ai-box .ai-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; color: var(--apple-blue); margin-bottom: 16px; }
+  .ai-box .ai-badge::before { content: ''; width: 6px; height: 6px; background: var(--grad-accent); border-radius: 50%; }
+
+  .note { border-radius: 14px; padding: 18px 22px; margin: 18px 0; }
+  .note-comment { background: rgba(0,240,255,0.04); border: 1px solid rgba(0,240,255,0.1); }
+  .note-warning { background: rgba(255,122,24,0.04); border: 1px solid rgba(255,122,24,0.1); }
+  .note-label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 8px; }
+  .note-comment .note-label { color: var(--apple-blue); }
+  .note-warning .note-label { color: var(--apple-orange); }
+  .note-text { font-size: 15px; font-weight: 400; color: var(--text-secondary); line-height: 1.7; }
+  .note-text strong { color: var(--text); font-weight: 600; }
+
+  .spec-table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 20px 0 28px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); font-size: 14px; }
+  .spec-table th { background: var(--card); text-align: left; padding: 12px 18px; font-weight: 600; font-size: 12px; color: var(--text-muted); letter-spacing: 0.04em; border-bottom: 1px solid var(--border); text-transform: uppercase; }
+  .spec-table td { padding: 12px 18px; border-bottom: 1px solid var(--border); color: var(--text-secondary); background: var(--surface); }
+  .spec-table tr:last-child td { border-bottom: none; }
+  .spec-table td strong { color: var(--text); font-weight: 600; }
+
+  .takeaway { display: flex; gap: 18px; align-items: flex-start; padding: 22px 0; border-bottom: 1px solid var(--border); }
+  .takeaway:last-child { border-bottom: none; }
+  .takeaway-dot { width: 12px; height: 12px; border-radius: 50%; margin-top: 6px; flex: none; box-shadow: 0 0 16px rgba(0,240,255,0.3); }
+  .takeaway-content h3 { font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 8px; letter-spacing: -0.01em; }
+  .takeaway-content p { font-size: 15px; color: var(--text-secondary); line-height: 1.7; }
+
+  .lightbox { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 2000; background: rgba(0,0,0,0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); display: none; align-items: center; justify-content: center; cursor: zoom-out; }
+  .lightbox.show { display: flex; }
+  .lightbox img { max-width: 92vw; max-height: 88vh; border-radius: 8px; object-fit: contain; box-shadow: 0 8px 40px rgba(0,0,0,0.5); }
+
+  .page-footer { text-align: center; padding: 60px 0 20px; border-top: 1px solid var(--border); margin-top: 80px; }
+  .page-footer a { color: var(--apple-blue); text-decoration: none; transition: opacity 0.2s; }
+  .page-footer a:hover { opacity: 0.7; }
+  .page-footer p { font-size: 13px; font-weight: 400; color: var(--text-muted); line-height: 1.6; }
+
+  @media (max-width: 768px) {
+    .report-page { padding: 0 20px 80px; }
+    .hero { min-height: 85vh; padding: 60px 20px 40px; margin: 0 -20px; }
+    .hero h1 { font-size: 40px; } .hero-sub { font-size: 16px; } .hero-logo { width: 42px; height: 42px; margin-bottom: 28px; }
+    .bento { grid-template-columns: 1fr 1fr; }
+    .bento-card.col-2 { grid-column: span 2; } .bento-card.col-3 { grid-column: span 3; } .bento-card.col-6 { grid-column: span 2; }
+    .bento-card.hero-card .bento-headline { font-size: 20px; } .chapter { margin: 56px 0 24px; } .chapter-title { font-size: 28px; }
+    .cols { grid-template-columns: 1fr; gap: 24px; } .cols-2 { grid-template-columns: 1fr; } .feat { margin: 36px 0; } .feat-title { font-size: 24px; }
+    .hero-scroll { bottom: 32px; }
+  }
+  @media (max-width: 480px) {
+    .bento { grid-template-columns: 1fr; }
+    .bento-card.col-2, .bento-card.col-3, .bento-card.col-6 { grid-column: auto; }
+    .hero h1 { font-size: 34px; } .hero-sub { font-size: 15px; } .hero-tags { gap: 12px; } .hero-tags span { font-size: 12px; }
+    .chapter-title { font-size: 24px; } .feat-title { font-size: 20px; } .bento-num { font-size: 32px; } .bento-num.large { font-size: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="report-page">
+
+  <section class="hero">
+    <div class="hero-logo">iQ</div>
+    <div class="hero-kicker">线上发布 · 2026 年 10 月 28 日 · 全渠道开售</div>
+    <h1>iQOO Neo 12<br><span class="grad">Ultra 级性能统治力</span></h1>
+    <p class="hero-sub">iQOO 与清华大学、维信诺三方联手打造的「天空之镜」国产发光材料，配上主动风冷散热与 9000mAh 蓝海电池——一台把「2K 超高刷」和「超长续航」第一次同时做扎实的性能旗舰。</p>
+    <div class="hero-badge">已发布 · 10 月 28 日 · 国补到手 3149 元起</div>
+    <div class="hero-tags">
+      <span>骁龙8至尊版 + 电竞芯片 Q3</span>
+      <span>2K 185Hz 超冠屏</span>
+      <span>9000mAh + 100W</span>
+      <span>冰穹风冷主动散热</span>
+    </div>
+    <div class="hero-scroll">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </div>
+  </section>
+
+  <div class="bento">
+    <div class="bento-card col-6 hero-card">
+      <div class="bento-accent-line"></div>
+      <div class="bento-label">核心结论</div>
+      <div class="bento-headline">把「2K 185Hz」做成了<span class="grad">日常可用</span>的性能基准</div>
+      <div class="bento-sub">「天空之镜」材料让 Neo 12 的 2K 185Hz 超冠屏发光效率较 Neo 11 跨代提升 18%、驱动芯片功耗降 30%，终结「2K 屏更耗电」的固有认知；再叠加自研电竞芯片 Q3 的 2K 原画超分与 185FPS 无损超帧，这是今年最硬核的「性能向」答卷。</div>
+    </div>
+
+    <div class="bento-card col-2">
+      <div class="bento-label">国补到手价</div>
+      <div class="bento-num">¥3149</div>
+      <div class="bento-val">12+256 起；16+1TB 顶配 5149 元</div>
+    </div>
+    <div class="bento-card col-2">
+      <div class="bento-label">屏幕</div>
+      <div class="bento-num">185Hz</div>
+      <div class="bento-val">2K 超冠屏 · 2200nits · 圆偏振光2.0</div>
+    </div>
+    <div class="bento-card col-2">
+      <div class="bento-num large">9000</div>
+      <div class="bento-val">mAh 蓝海电池 · 100W 闪充 · 单电芯</div>
+    </div>
+
+    <div class="bento-card col-3">
+      <div class="bento-label">核心芯片</div>
+      <div class="bento-num large">双芯</div>
+      <div class="bento-val">骁龙8至尊版 + 自研电竞芯片 Q3（渲染/光追/AI 三核）</div>
+    </div>
+    <div class="bento-card col-3">
+      <div class="bento-label">散热</div>
+      <div class="bento-num large">7.2℃</div>
+      <div class="bento-val">冰穹风冷主动散热 · 8200mm² 3D VC · 重载降 7.2℃</div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 01: 性能与散热 -->
+  <div class="section-divider"></div>
+  <div class="chapter">
+    <div class="chapter-badge">
+      <span class="chapter-dot"></span>
+      <span class="chapter-num">01</span>
+      <span class="chapter-kicker">PERFORMANCE</span>
+    </div>
+    <h2 class="chapter-title">性能与散热：双架构，第一次把风冷做进量产机</h2>
+    <p class="chapter-intro">Neo 12 的核心叙事是「Ultra 级性能统治力」——第五代骁龙 8 至尊版打底，自研电竞芯片 Q3 负责超分超帧与光追，再靠一套主动风冷把温度压住。这是目前少有的把「内置风扇」作为主卖点的主流机型。</p>
+  </div>
+
+  <div class="feat">
+    <div class="feat-meta">
+      <span class="feat-num">01</span>
+      <span class="feat-tag chip">骁龙8至尊版</span>
+      <span class="feat-tag chip">电竞芯片 Q3</span>
+    </div>
+    <h3 class="feat-title">第五代骁龙 8 至尊版 + 自研 Q3 双芯</h3>
+    <div class="cols">
+      <figure class="fig">
+        <img src="../images/neo12-chip.svg" onclick="openLightbox(this.src)" alt="骁龙8至尊版 + 电竞芯片 Q3" loading="lazy">
+        <figcaption>双芯架构：骁龙8至尊版负责通用算力，Q3 负责 2K 超分 / 185FPS 超帧 / 光线追踪</figcaption>
+      </figure>
+      <div>
+        <p>iQOO 为 Neo 12 配备了「双架构」：</p>
+        <ul>
+          <li><strong>第五代骁龙 8 至尊版</strong>（Snapdragon 8 Elite Gen 5）：3nm 工艺，CPU 峰值 4.6GHz，Adreno 840 GPU；</li>
+          <li><strong>自研电竞芯片 Q3</strong>：渲染 / 光追 / AI 三核，支持 QNSS 超级渲染引擎，实现 2K 原画超分 + 185FPS 无损超帧；</li>
+          <li><strong>Monster 超核引擎</strong>：与 iQOO 16 同款调度方案；</li>
+          <li><strong>超感触控芯片 + Q-flex 操控</strong>：最高 5000Hz 瞬时触控采样率、500Hz 多指采样。</li>
+        </ul>
+        <div class="note note-comment">
+          <span class="note-label">点评</span>
+          <div class="note-text">「双芯」叙事已经不新鲜，但 Q3 这次明确把光追 + 2K 超分 + 超帧三件事并发做下来，配合 185Hz 屏才有意义——单有高刷屏没有算力，帧率就是纸上谈兵。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="feat">
+    <div class="feat-meta">
+      <span class="feat-num">02</span>
+      <span class="feat-tag ultra">主动散热</span>
+      <span class="feat-tag ultra">风冷</span>
+    </div>
+    <h3 class="feat-title">冰穹风冷主动散热：内置离心风扇</h3>
+    <div class="cols">
+      <figure class="fig">
+        <img src="../images/neo12-cooling.svg" onclick="openLightbox(this.src)" alt="冰穹风冷主动散热" loading="lazy">
+        <span class="fig-badge">降温 7.2℃</span>
+        <figcaption>主动散热风扇 + 8200mm² 3D 冰穹 VC 均热板，三档可调</figcaption>
+      </figure>
+      <div>
+        <p>Neo 12 延续并升级了 iQOO 的主动散热路线：</p>
+        <ul>
+          <li><strong>内置微型离心风扇</strong>：支持按场景三档调节，高负载后自动降温；</li>
+          <li><strong>8200mm² 3D 冰穹 VC 均热板</strong>：iQOO 实测重载 1 小时，开风扇机身最高温度降低 7.2℃；</li>
+          <li><strong>导热鳍片 + VC 均热板 + 主动进出风口</strong>：构成完整风道；</li>
+          <li>与 iQOO 15 Ultra 同规格的 59 叶片散热风扇。</li>
+        </ul>
+        <div class="note note-warning">
+          <span class="note-label">取舍</span>
+          <div class="note-text">主动风扇意味着进风口、防尘与噪音的平衡。官方称噪音可控，但长期积灰与风扇寿命仍是未知数——这是「为性能牺牲一体性」的典型代价，重度手游玩家值得，轻度用户未必需要。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 02: 屏幕与续航 -->
+  <div class="section-divider"></div>
+  <div class="chapter">
+    <div class="chapter-badge">
+      <span class="chapter-dot" style="background: linear-gradient(135deg, var(--apple-teal), var(--apple-blue)); box-shadow: 0 0 16px rgba(24,224,255,0.3);"></span>
+      <span class="chapter-num">02</span>
+      <span class="chapter-kicker">DISPLAY · BATTERY</span>
+    </div>
+    <h2 class="chapter-title">屏幕与续航：2K 185Hz 与 9000mAh 第一次并存</h2>
+    <p class="chapter-intro">Neo 12 最被反复强调的卖点，是「天空之镜」材料让 2K 185Hz 超冠屏终于变得省电；而 9000mAh 单电芯大电池则直接把续航焦虑按在地上。两者结合，是这款机型的差异化底座。</p>
+  </div>
+
+  <div class="feat">
+    <div class="feat-meta">
+      <span class="feat-num">01</span>
+      <span class="feat-tag pro">2K 185Hz</span>
+      <span class="feat-tag pro">天空之镜</span>
+    </div>
+    <h3 class="feat-title">「天空之镜」2K 185Hz 超冠屏</h3>
+    <div class="cols">
+      <figure class="fig">
+        <img src="../images/neo12-screen.svg" onclick="openLightbox(this.src)" alt="2K 185Hz 超冠屏" loading="lazy">
+        <figcaption>维信诺 pTSF 定制材料 · 2200nits · 圆偏振光2.0 · 1nit 睡眠屏</figcaption>
+      </figure>
+      <div>
+        <p>iQOO 携手清华大学、维信诺，基于定制化 pTSF 技术打造「天空之镜」发光材料：</p>
+        <ul>
+          <li><strong>2K 185Hz 超冠屏</strong>：行业独家首发，全屏峰值亮度 2200nits；</li>
+          <li>发光效率较 Neo 11 <strong>跨代提升 18%</strong>，驱动芯片功耗 <strong>降低 30%</strong>；</li>
+          <li><strong>圆偏振光 2.0</strong> + 最低 1nit 睡眠屏 + 游戏眩光防护；</li>
+          <li>定制 2K 185Hz 高性能驱动芯片，五重高画质调校逐块校准。</li>
+        </ul>
+        <div class="note note-comment">
+          <span class="note-label">点评</span>
+          <div class="note-text">这是「国产屏」叙事里少有的硬指标突破——不是只堆参数，而是把驱动功耗一起压下来。对普通用户的意义是：终于可以放心开 2K + 高刷，不用天天焦虑掉电。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="feat">
+    <div class="feat-meta">
+      <span class="feat-num">02</span>
+      <span class="feat-tag cam">9000mAh</span>
+      <span class="feat-tag cam">100W</span>
+    </div>
+    <h3 class="feat-title">9000mAh 蓝海电池 + 100W 闪充</h3>
+    <div class="cols">
+      <figure class="fig">
+        <img src="../images/neo12-battery.svg" onclick="openLightbox(this.src)" alt="9000mAh 蓝海电池" loading="lazy">
+        <figcaption>单电芯设计 · 第五代硅负极 · 能量密度 916Wh/L</figcaption>
+      </figure>
+      <div>
+        <p>在性能旗舰里塞进 9000mAh，是 Neo 12 续航叙事的底气：</p>
+        <ul>
+          <li><strong>9000mAh 蓝海大电池</strong>：单电芯设计，第五代硅负极，能量密度 916Wh/L；</li>
+          <li><strong>100W VFCP 闪充</strong>：兼容 90W/80W/66W 及 PD/PPS；</li>
+          <li>理论待机最长 29.6 天，理论 4G 通话最长 29.7 小时；</li>
+          <li>支持 OTG 反向充电。</li>
+        </ul>
+        <div class="note note-comment">
+          <span class="note-label">点评</span>
+          <div class="note-text">9000mAh + 单电芯 + 高能量密度，意味着整机厚度控制仍在线。对游戏党来说，「满帧跑一天」比任何跑分都实在。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 03: 影像与系统 -->
+  <div class="section-divider"></div>
+  <div class="chapter">
+    <div class="chapter-badge">
+      <span class="chapter-dot" style="background: linear-gradient(135deg, var(--apple-orange), var(--apple-pink)); box-shadow: 0 0 16px rgba(255,122,24,0.3);"></span>
+      <span class="chapter-num">03</span>
+      <span class="chapter-kicker">CAMERA · OS</span>
+    </div>
+    <h2 class="chapter-title">影像与系统：够用的主摄，完整的 OriginOS 7</h2>
+    <p class="chapter-intro">影像不是 Neo 12 的主战场——5000 万索尼大底主摄 + 超广角的组合偏实用主义，没有长焦。系统层面则吃到了 OriginOS 7 与蓝心大模型 4.0，是这一代 vivo 系的统一底座。</p>
+  </div>
+
+  <div class="feat">
+    <div class="feat-meta">
+      <span class="feat-num">01</span>
+      <span class="feat-tag cam">50MP 主摄</span>
+      <span class="feat-tag cam">无长焦</span>
+    </div>
+    <h3 class="feat-title">5000 万索尼大底主摄（OIS）</h3>
+    <div class="cols">
+      <figure class="fig">
+        <img src="../images/neo12-hero.svg" onclick="openLightbox(this.src)" alt="iQOO Neo 12 整机" loading="lazy">
+        <figcaption>横置镜头模组 + 金属中框 + AG 磨砂后盖；争锋 / 疾影黑 / 霜刃蓝</figcaption>
+      </figure>
+      <div>
+        <p>影像配置务实：</p>
+        <ul>
+          <li><strong>5000 万像素索尼 LYT-700V 主摄</strong>（1/1.56″）带 OIS，支持超微距；</li>
+          <li><strong>800 万像素超广角</strong>，无独立长焦镜头；</li>
+          <li>前置 1600 万像素；</li>
+          <li>3D 超声波屏下指纹（识别快、湿手可用）。</li>
+        </ul>
+        <div class="note note-warning">
+          <span class="note-label">影像取舍</span>
+          <div class="note-text">没有长焦是性能向机型的常见取舍。如果你经常拍远处或人像虚化，这台不是首选；但主摄素质 + OIS 足以覆盖日常与游戏直播录屏。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ai-box">
+    <div class="ai-badge">OriginOS 7 · 蓝心大模型 4.0</div>
+    <div class="feat" style="margin:0;">
+      <div class="feat-meta">
+        <span class="feat-num">02</span>
+        <span class="feat-tag ai">小 V 助手</span>
+        <span class="feat-tag ai">蓝心大模型 4.0</span>
+      </div>
+      <h3 class="feat-title">出厂预载 OriginOS 7 + 蓝心大模型 4.0</h3>
+      <div class="cols">
+        <figure class="fig">
+          <img src="../images/neo12-lineup.svg" onclick="openLightbox(this.src)" alt="OriginOS 7 与蓝心大模型" loading="lazy">
+          <figcaption>小 V 助手支持语音 / 视觉 / 文档多模态理解，与 iQOO 16 / vivo X500 同代</figcaption>
+        </figure>
+        <div>
+          <p>Neo 12 出厂即 OriginOS 7，核心是蓝心大模型 4.0 驱动的小 V 助手：</p>
+          <ul>
+            <li><strong>小 V 助手</strong>：语音、视觉、文档多模态理解；</li>
+            <li>与 vivo X500 同代系统能力（蓝心大模型 4.0 已落地）；</li>
+            <li>下一代能力（录音高亮关键段、说话人观点抽取）随 OriginOS 7 后续推送；</li>
+            <li>国内首发为主，海外参数与 AI 能力待官方公布。</li>
+          </ul>
+          <div class="note note-comment">
+            <span class="note-label">系统点评</span>
+            <div class="note-text">蓝心大模型 4.0 在 X500 上已经把「端侧理解」做成了卖点。Neo 12 没有理由减配——对性能党来说，AI 调度温控、游戏语音助手是顺手可用的增量。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY -->
+  <div class="section-divider"></div>
+  <div class="chapter">
+    <div class="chapter-badge">
+      <span class="chapter-dot" style="background: var(--grad-accent); box-shadow: 0 0 16px rgba(0,240,255,0.3);"></span>
+      <span class="chapter-num">04</span>
+      <span class="chapter-kicker">GALLERY</span>
+    </div>
+    <h2 class="chapter-title">产品图集</h2>
+  </div>
+
+  <div class="cols cols-2">
+    <figure class="fig">
+      <img src="../images/neo12-hero.svg" onclick="openLightbox(this.src)" alt="iQOO Neo 12 整机" loading="lazy">
+      <figcaption>iQOO Neo 12 主视觉（概念渲染）</figcaption>
+    </figure>
+    <figure class="fig">
+      <img src="../images/neo12-screen.svg" onclick="openLightbox(this.src)" alt="2K 185Hz 超冠屏" loading="lazy">
+      <figcaption>「天空之镜」2K 185Hz 超冠屏</figcaption>
+    </figure>
+    <figure class="fig">
+      <img src="../images/neo12-cooling.svg" onclick="openLightbox(this.src)" alt="冰穹风冷散热" loading="lazy">
+      <figcaption>冰穹风冷主动散热系统</figcaption>
+    </figure>
+    <figure class="fig">
+      <img src="../images/neo12-lineup.svg" onclick="openLightbox(this.src)" alt="配色矩阵" loading="lazy">
+      <figcaption>争锋 / 疾影黑 / 霜刃蓝 三款配色</figcaption>
+    </figure>
+  </div>
+
+  <!-- KEY TAKEAWAYS -->
+  <div class="section-divider"></div>
+  <div class="chapter">
+    <div class="chapter-badge">
+      <span class="chapter-dot" style="background: var(--grad-accent); box-shadow: 0 0 20px rgba(0,240,255,0.3);"></span>
+      <span class="chapter-num">05</span>
+      <span class="chapter-kicker">KEY TAKEAWAYS</span>
+    </div>
+    <h2 class="chapter-title">核心要点</h2>
+  </div>
+
+  <div class="takeaway">
+    <div class="takeaway-dot" style="background: var(--apple-blue); box-shadow: 0 0 16px rgba(0,240,255,0.3);"></div>
+    <div class="takeaway-content">
+      <h3>屏幕与续航，是真正的护城河</h3>
+      <p>「天空之镜」把 2K 185Hz 的功耗压下来，9000mAh 把续航焦虑压下来——这两项叠加，比跑分更能定义一台「日常好用」的性能机。</p>
+    </div>
+  </div>
+  <div class="takeaway">
+    <div class="takeaway-dot" style="background: var(--apple-purple); box-shadow: 0 0 16px rgba(123,47,247,0.3);"></div>
+    <div class="takeaway-content">
+      <h3>主动风冷 + 双芯，为重度玩家而生</h3>
+      <p>内置风扇 + 8200mm² VC + Q3 超分超帧，是硬核手游党的甜点；但风扇的防尘、噪音与长期寿命，是轻度用户需要权衡的代价。</p>
+    </div>
+  </div>
+  <div class="takeaway">
+    <div class="takeaway-dot" style="background: var(--apple-orange); box-shadow: 0 0 16px rgba(255,122,24,0.3);"></div>
+    <div class="takeaway-content">
+      <h3>影像务实，没有长焦</h3>
+      <p>5000 万索尼主摄 + OIS 够用，但无长焦、无潜望。买它冲性能与屏幕，别冲影像。</p>
+    </div>
+  </div>
+  <div class="takeaway">
+    <div class="takeaway-dot" style="background: var(--apple-teal); box-shadow: 0 0 16px rgba(24,224,255,0.3);"></div>
+    <div class="takeaway-content">
+      <h3>价格到位，国补更香</h3>
+      <p>国补到手 3149 元起、顶配 5149——在「双芯 + 2K 185Hz + 9000mAh」的规格里，是这个档位少有的「不挤牙膏」。</p>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <p>手机发布会追踪器 · iQOO Neo 12 深度分析<br>数据截至 2026年11月02日 · <a href="https://www.vivo.com/vivo/param/iqooneo12" target="_blank">vivo 官网参数</a> · <a href="https://www.iqoo.com/" target="_blank">iQOO 官网</a></p>
+  </footer>
+
+</div>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('show')">
+  <img id="lightboxImg" src="" alt="查看大图">
+</div>
+
+<script>
+function openLightbox(src) {
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightbox').classList.add('show');
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('show');
+});
+</script>
+</body>
+</html>

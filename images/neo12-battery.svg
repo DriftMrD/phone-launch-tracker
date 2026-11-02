@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0a0a0f"/><stop offset="100%" stop-color="#0e0a1a"/></linearGradient>
+<radialGradient id="g" cx="50%" cy="38%" r="62%"><stop offset="0%" stop-color="#00f0ff" stop-opacity="0.22"/><stop offset="60%" stop-color="#00f0ff" stop-opacity="0.04"/><stop offset="100%" stop-color="#00f0ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#7b2ff7"/></linearGradient>
+</defs>
+<rect width="1000" height="640" fill="url(#bg)"/>
+<rect width="1000" height="640" fill="url(#g)"/>
+<g>
+<rect x="370" y="110" width="260" height="380" rx="34" fill="none" stroke="url(#ac)" stroke-width="4"/>
+<rect x="628" y="250" width="26" height="100" rx="8" fill="url(#ac)"/>
+<rect x="392" y="132" width="216" height="336" rx="20" fill="#06060a"/>
+<rect x="392" y="192" width="216" height="276" rx="20" fill="url(#ac)" opacity="0.9"/>
+<text x="500" y="308" text-anchor="middle" font-family="Inter, sans-serif" font-size="54" font-weight="800" fill="#0a0a0f">9000</text>
+</g>
+<text x="40" y="606" font-family="Inter, PingFang SC, sans-serif" font-size="22" font-weight="700" fill="#9fe9ff" opacity="0.85">9000mAh 蓝海电池</text>
+</svg>

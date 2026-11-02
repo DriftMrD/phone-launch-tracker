@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0a0a0f"/><stop offset="100%" stop-color="#0e0a1a"/></linearGradient>
+<radialGradient id="g" cx="50%" cy="38%" r="62%"><stop offset="0%" stop-color="#00f0ff" stop-opacity="0.22"/><stop offset="60%" stop-color="#00f0ff" stop-opacity="0.04"/><stop offset="100%" stop-color="#00f0ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#7b2ff7"/></linearGradient>
+</defs>
+<rect width="1000" height="640" fill="url(#bg)"/>
+<rect width="1000" height="640" fill="url(#g)"/>
+<g>
+<rect x="320" y="175" width="360" height="250" rx="20" fill="#0c0c12" stroke="url(#ac)" stroke-width="3"/>
+<rect x="344" y="205" width="312" height="4" rx="2" fill="#00f0ff" opacity="0.25"/><rect x="344" y="221" width="312" height="4" rx="2" fill="#00f0ff" opacity="0.50"/><rect x="344" y="237" width="312" height="4" rx="2" fill="#00f0ff" opacity="0.75"/><rect x="344" y="253" width="312" height="4" rx="2" fill="#00f0ff" opacity="0.25"/><rect x="344" y="269" width="312" height="4" rx="2" fill="#00f0ff" opacity="0.50"/><rect x="344" y="285" width="312" height="4" rx="2" fill="#00f0ff" opacity="0.75"/><rect x="344" y="301" width="312" height="4" rx="2" fill="#00f0ff" opacity="0.25"/><rect x="344" y="317" width="312" height="4" rx="2" fill="#00f0ff" opacity="0.50"/><rect x="344" y="333" width="312" height="4" rx="2" fill="#00f0ff" opacity="0.75"/><rect x="344" y="349" width="312" height="4" rx="2" fill="#00f0ff" opacity="0.25"/><rect x="344" y="365" width="312" height="4" rx="2" fill="#00f0ff" opacity="0.50"/>
+<text x="500" y="372" text-anchor="middle" font-family="Inter, sans-serif" font-size="40" font-weight="800" fill="#00f0ff">185Hz</text>
+</g>
+<text x="40" y="606" font-family="Inter, PingFang SC, sans-serif" font-size="22" font-weight="700" fill="#9fe9ff" opacity="0.85">2K 185Hz 超冠屏</text>
+</svg>
