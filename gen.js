@@ -383,7 +383,11 @@ const entries = [
       '【HyperOS 4】可自定义大文件夹+堆叠桌面小部件+锁屏通知更简洁布局',
       '【HyperOS 4】Mimo 端侧大模型+超级小爱智能体：旗舰机离线运行文档总结/多语种实时翻译/AI修图/长文本创作/跨应用连续任务',
       '【HyperOS 4】跨设备协同2.0：手机-平板-汽车-米家无缝互联，无感流转（手机复制文字直接粘贴车机/平板）',
-      '【HyperOS 4】REDMI K100 Pro/Pro Max 出厂预装澎湃OS 4 稳定版，Beta 第三批 9/17 开放、正式版首批支持'
+      '【HyperOS 4】REDMI K100 Pro/Pro Max 出厂预装澎湃OS 4 稳定版，Beta 第三批 9/17 开放、正式版首批支持',
+      '【11月全球版】录音机时间轴大纲 + 标记要点 AI 摘要 + 播放跳过静音段：长录音从「回放一遍」变成「直达重点」',
+      '【11月全球版】记事本录音实时转写 + 会议/访谈/课堂模板摘要，可导入音频与图片自动生成 AI 笔记',
+      '【11月全球版】相册扫描/滑动速度官方称最高 +90%；相机新增拍摄地点推荐与一键导航到拍摄点',
+      '【11月全球版】Xiaomi Smart Hub 卡片化控制：常用设备置顶、一键切换家庭，人×车×家跨端收口'
     ],
     cons: [
       '海外深度反馈少：不如三星/苹果社区活跃',
@@ -401,13 +405,16 @@ const entries = [
       { ver:'系统应用 9/16 批量刷新 + 密码 App', date:'2026-09-16', note:'🎉 9月16日应用商店同批更新一批系统应用：小米换机 Mi Mover 4.6.1.7（38.71MB）、家人守护 Family Guard 3.14.09.04.00（48.71MB）、HyperOS 录屏 4.16.2.8.1、HyperOS 壁纸、HyperOS 媒体查看器、耳机/音质组件 com.miui.misound 等；澎湃 OS 3.0 版本更新中新增独立「密码」App 并打通苹果设备做跨端密码管理，与高级数据保护（数据出端即加密）、双重认证登录同批上线；跨苹果互联支持 iPhone 通知同步、微信/QQ 镜像回复、文件照片视频互传与云相册同步，Mac 可开三个手机应用窗、iPad 跑 HyperOS 桌面。注：以上为国内渠道口径，海外 HyperOS 3 Global 首波 8 款机型 9/24 起随 15T 系列推送，Mi Mover 等系统 App 的海外版本号未见公开 Release Notes，未编造' },
       { ver:'HyperOS 3 录音机 AI 摘要 + HyperIsland', date:'2026-10', note:'📦 海外 ROM（OS3.0.301.0.WPLCNXM，Android 16）应用层更新：录音机新增「生成摘要后可向小爱追问录音内容」、修复长录音偶发失败与重复记录；文件管理器/取件码支持 HyperIsland（灵动岛实时进度）；相机新增 Mi-LOG 到 Rec.709 LUT 一键下载 + 专业模式预设批量导入导出；日历修复日期显示异常；相册一键投稿徕卡全球影像大赛、搜索动画优化；密码 App 跨设备端到端加密自动填充；小米互联新增 AirPods 支持（弹窗/电量/空间音频/降噪切换/查找）与 iPhone 互传录音笔记。注：此为 POCO/Redmi 海外机型口径，小米数字旗舰 HyperOS 3 具体版本号未见公开，未编造' },
       { ver:'HyperOS 3 全球稳定版首推 (15T/15T Pro EEA)', date:'2026-10-15', note:'🎉 HyperOS 3 全球稳定版 10/15 启动，首波 Xiaomi 15T(OS3.0.3.0.WOEEUXM)/15T Pro(OS3.0.4.0.WOSEUXM) 欧洲 EEA 先行（西班牙首发），含十月安全补丁；随后 Xiaomi 15/15 Ultra、Redmi Note 14、POCO F7/X7、Pad 7 系列分批；Android 16 基底，主打 Hyper Island、性能(App 启动快约21%/掉帧降约19%)、超级小爱/Circle to Search。注：此为海外 Global 口径，国内小米数字旗舰已上 HyperOS 4，HyperOS 3 海外具体版本号仍以各区域 OTA 为准，未编造' },
-      { ver:'HyperOS 4 十月安全补丁 (小米17系列)', date:'2026-10-17', note:'🔒 小米 17/17 Pro/Pro Max/Ultra 等获 HyperOS 4 十月安全更新(OS4.0.2.0，25 项 Google 修复含 7 项严重 + 18 项高)；同期 Redmi K100 系列、POCO F8/F9 系列国内 HyperOS 4 安全补丁。属纯安全更新，无新功能' }
+      { ver:'HyperOS 4 十月安全补丁 (小米17系列)', date:'2026-10-17', note:'🔒 小米 17/17 Pro/Pro Max/Ultra 等获 HyperOS 4 十月安全更新(OS4.0.2.0，25 项 Google 修复含 7 项严重 + 18 项高)；同期 Redmi K100 系列、POCO F8/F9 系列国内 HyperOS 4 安全补丁。属纯安全更新，无新功能' },
+      { ver:'HyperOS 4 全球推送计划 (30+ 机型)', date:'2026-11-17', note:'🌍 小米公布 HyperOS 4 全球分批推送计划，11 月起覆盖 30+ 款手机/平板（含小米 17 系列、Redmi Note 14、POCO F7/X7、Pad 6S Pro 12.4、REDMI Pad 2 等），预计 12 月底完成。设计侧：Soft Light Glass 半透明玻璃 UI + 动态光效、锁屏时钟样式/尺寸/位置/字体/材质自定义、通知堆叠、桌面文件夹拖拽缩放、系统 App 自适应浮动布局。性能侧：HyperCore 引擎降低指令负载、内存预加载与存储预取减少冷启动卡顿。海外版实测系统 App：① 录音机新增时间轴大纲（快速跳转到重点段落）+ 标记要点 AI 摘要 + 播放自动跳过静音段 + 会议/通用模板 ② 记事本支持录音实时转写与自动摘要（会议/访谈/课堂/通用模板），可导入本地音频与图片自动生成 AI 笔记 ③ 相册图片扫描/滑动速度官方称提升最高 90%、地图显示与保存图片失败修复 ④ 相机新增拍摄地点推荐（识别附近位置一键导航到拍摄点）、斜边测量精度优化、修复预览图标异常 ⑤ 录音机修复部分场景转写失败 ⑥ Xiaomi Smart Hub 卡片化控制，可置顶常用设备、一键切换家庭。版本号参考：Xiaomi 18 Pro EEA OS4.0.7.0.XFREUXM（17.0，11.8GB）、俄罗斯版 OS4.0.1.0.XFRRUXM；Xiaomi Pad 8 Pro 中国版 OS4.0.6.0.XPYCNXM（11/12，Android 17，十月安全补丁）。注：海外深度吐槽样本仍不足，国内渠道版本号与海外不混用，未编造' }
     ],
     links: [
       { label:'NokiaMob 清单', url:'https://nokiamob.net/2025/09/24/hyperos-3-global-released-new-ui-ai-tools-and-cross-device-features/' },
       { label:'官方 HyperOS 3', url:'https://www.mi.com/global/hyperos/' },
       { label:'HyperOS 4 官宣海报', url:'https://www.toutiao.com/a7668699772672328215' },
-      { label:'Rust 重写核心详解', url:'https://gadgets360.com/mobiles/news/xiaomi-hyperos-4-beta-timeline-leak-features-expected-11872760' }
+      { label:'Rust 重写核心详解', url:'https://gadgets360.com/mobiles/news/xiaomi-hyperos-4-beta-timeline-leak-features-expected-11872760' },
+      { label:'HyperOS 4 全球推送计划 (91Mobiles)', url:'https://www.91mobiles.com/hub/xiaomi-hyperos-4-schedule-released-globally/' },
+      { label:'HyperOS 4 系统 App 更新记录 (MIUIUpdatesTracker)', url:'https://www.tgoop.com/MIUIUpdatesTracker/48506' }
     ]
   },
   {
@@ -675,7 +682,12 @@ const entries = [
       '【Beta 5 新增】Visual Intelligence 扩展：餐食照片→营养成分、传单→多个日历事件、收据→分账、名片→联系人',
       '【Beta 5 新增】性能 80+ 项改进：App 启动快 30%、AirDrop 快 80%、动画/键盘/主屏/App 资源库加载优化，覆盖 iPhone 11+',
       '【Beta 7】Siri AI 候补名单机制：初期权限受限，按服务器状况分批开放（Beta 7 已含相关代码）',
-      '【Beta 7】临近 RC 最后打磨：以 Bug 修复与稳定性优化为主，无肉眼新功能（Siri 响应/灵动岛加载/照片共享相册筛选/续航信号触控优化）'
+      '【Beta 7】临近 RC 最后打磨：以 Bug 修复与稳定性优化为主，无肉眼新功能（Siri 响应/灵动岛加载/照片共享相册筛选/续航信号触控优化）',
+      '【27.2 新增】照片 SynthID 隐形水印：Clean Up/Extend/Spatial Reframing 等生成式编辑与 Image Playground/Image Wand 会嵌入不可见标记，普通裁剪/调曝光/滤镜不打标',
+      '【27.2 新增】共享相簿可编辑说明与评论、避免重复添加、相簿过期前提醒参与者保存',
+      '【27.2 新增】播客主页拆成「新单集」「继续播放」两栏；视频 App 每位家庭成员独立资料与推荐',
+      '【27.2 新增】FaceTime 可邀请手语翻译与实时字幕人员；iPhone 新增 Multiview 最多四路直播同看',
+      '【27.2 新增】自拍年龄验证：多角度面部采集，本地+私有云完成，核验后自拍立即删除不留存'
     ],
     cons: [
       'Siri AI EU 不上线：因监管原因欧洲首发无此功能',
@@ -697,14 +709,18 @@ const entries = [
       { ver:'正式版 (27.0)', date:'2026-09-14', note:'🎉 iOS 27 正式版（27.0）9月14日（周一）10:00 AM PT 全量免费推送，支持 iPhone 11 及后续所有机型 + iPhone SE(2代起)；RC 已于9月9日随 iPhone 发布后放出。落地功能：Siri AI 独立 App(iCloud 跨设备续接) + 相机 Siri 模式(对准即搜) + Liquid Glass 透明度滑块(超清↔全着色) + 照片 Spatial Reframing/Extend/Clean Up 增强 + AirPods 自定义 EQ + Safari 标签页主题分组 + Notify Me 页面变更追踪 + 屏幕使用时间重设计(Time Allowances/Ask to Browse/Ask to Communicate) + 健康围绝经期通知；性能：App 启动快30%、照片加载快70%、AirDrop 快80%。⚠️ Siri AI 英文先发，中国大陆与欧盟暂不提供；Messages Suggestions 与 Passwords 弱密码自动更新标注为「后续软件更新」补上' },
       { ver:'27.0.1', date:'2026-09-28', note:'🛠️ 首个修复版 27.0.1 发布：修复 Face ID 认证失败后意外重启、iPhone 18 Pro 2x 相机特定光线/光圈下的色彩伪影、通知中心与控制中心同时打开导致的触控冻结；无公开 CVE（定位为纯 Bug 修复）。此外预防性处理 iPhone 18 Pro Max（AT&T）蜂窝断连问题（掉 SOS、无法恢复），受影响机型需更换。下一大版本 iOS 27.1 预计 10/19–20 随 iPhone Duo（10/23 发售）推送，承载折叠形态适配（7.6″内屏左右分屏）与 Siri AI 新增法/日/韩/葡/西五种语言' },
       { ver:'27.1 (build 24A94425)', date:'2026-10-12', note:'🎉 iOS 27.1 于 10/12 抢先向 iPhone Duo 推送（构建 24A94425，替换预装 24A94232），为 10/23 开售做准备；其他 iPhone 走 iOS 27.2 节奏。折叠专属能力：内屏 7.6″ Split View 双开并排 App、开合/姿态自适应布局(Adaptive layouts)、重设计 Dynamic Island(折叠界面适配)、Call Context 来电信息组件、StandBy 适配折叠姿态；Siri AI 法/日/韩/葡/西五语种随 Duo 同步上线。⚠️ 修正：上期「27.1 预计 10/19–20 随 Duo」有误——实际 10/12 已发 Duo 专属版' },
-      { ver:'27.1 正式随 Duo 开售', date:'2026-10-23', note:'🎉 iPhone Duo 10/23 正式开售，预装即 iOS 27.1（构建 24A94425，已替换 24A94232）；70+ 国家首批发售，10/30 再加 28 国。Duo 专属能力：内屏 7.6″ Split View 双开、开合/姿态自适应布局、侧边 Dynamic Island、Call Context 来电信息、StandBy 双屏、Siri AI 法/日/韩/葡/西五语种随 Duo 上线。安全内容同 27.0.2、无新 CVE；其他 iPhone 走 iOS 27.2 节奏' }
+      { ver:'27.1 正式随 Duo 开售', date:'2026-10-23', note:'🎉 iPhone Duo 10/23 正式开售，预装即 iOS 27.1（构建 24A94425，已替换 24A94232）；70+ 国家首批发售，10/30 再加 28 国。Duo 专属能力：内屏 7.6″ Split View 双开、开合/姿态自适应布局、侧边 Dynamic Island、Call Context 来电信息、StandBy 双屏、Siri AI 法/日/韩/葡/西五语种随 Duo 上线。安全内容同 27.0.2、无新 CVE；其他 iPhone 走 iOS 27.2 节奏' },
+      { ver:'27.2 正式版', date:'2026-11-05', note:'🎉 iOS 27.2 面向全部支持 iOS 27 的 iPhone 推送，核心是一次大规模安全加固（媒体统计 160+ 漏洞修复，含 Apple Intelligence 敏感数据远程读取、Hide My Email 真实邮箱泄露、WebKit 三十余项、内核约 15 项；6 个 CVE 来自 Duo 首发当天被越狱的 Calif 团队）。功能级变化：① 照片/Image Playground 加入 SynthID 隐形水印（仅 Clean Up / Extend / Spatial Reframing / Image Playground / Image Wand 五项生成式工具，普通裁剪/滤镜不打标；可用 synthid.com 查验，无法区分「整张生成」与「只修一处」）② 共享相簿新增编辑说明与评论、避免重复添加、过期前提醒 ③ 播客主页拆成「新单集」「继续播放」两栏 ④ 游戏 App 好友标签显示背景信息与最近游戏 ⑤ 视频 App 支持每位家庭成员独立资料与推荐 ⑥ FaceTime 可邀请手语翻译与实时字幕人员 ⑦ iPhone 新增 Multiview（最多四路直播同看）⑧ 自拍年龄验证（多角度面部采集、本地+私有云判断，核验后即删）⑨ Siri AI 新增法/日/韩/葡/西五语种，中国大陆与欧盟仍无法用全套能力。注：27.2 之前创建/编辑的旧照片不会被补标水印' },
+      { ver:'27.2.1', date:'2026-11', note:'🛠️ Apple 支持页已列出 iOS 27.2.1，定位为针对 iPhone 的错误修复与安全性更新（未单独展开CVE细节），建议停留在 27.2 的用户跟进；官方安全通告统一指向 support.apple.com/100100' }
     ],
     links: [
       { label:'PhoneArena 全文', url:'https://www.phonearena.com/ios-27-release-date-features-news-compatible-iphones' },
       { label:'Apple iOS 27 官方', url:'https://www.apple.com/os/ios/' },
       { label:'EU 限制报道', url:'https://www.phonearena.com/news/apple-says-siri-ai-will-be-delayed-in-the-european-union-because-of-regulations_id180959' },
       { label:'MacRumors iOS 27 追踪', url:'https://www.macrumors.com/roundup/ios-27' },
-      { label:'锁屏四项自定义', url:'https://www.163.com/dy/article/L3O5VC9A0553TAZH.html' }
+      { label:'锁屏四项自定义', url:'https://www.163.com/dy/article/L3O5VC9A0553TAZH.html' },
+      { label:'Apple 支持 · iOS 27 更新', url:'https://support.apple.com/zh-cn/149076' },
+      { label:'9to5Mac 转录 · 27.2 SynthID', url:'https://www.newmobilelife.com/2026/11/06/ios-27-2-synthid-watermark' }
     ]
   },
   {
@@ -776,6 +792,74 @@ const entries = [
       { label:'NokiaMob HyperOS 3', url:'https://nokiamob.net/2025/09/24/hyperos-3-global-released-new-ui-ai-tools-and-cross-device-features/' },
       { label:'Xiaomi HyperOS 3 官方', url:'https://hyperos.mi.com/' }
     ]
+  },
+  {
+    id: 'samsung-gallery', status: 'released', brand: 'samsung',
+    title: '三星相册 · Google 存储同步 / 释放空间（One UI 9）',
+    appType: '相册 · 云端同步', aiNote: 'AI 截图分类 / 关键词搜索 / AI 对象移除',
+    date: '2026-11-10 分批启用',
+    verdict: 'mixed', label: '实用但受配额限制',
+    gist: '相册可直接同步到 Google 存储，跨 Galaxy 设备访问；「释放空间」移除原图仅留缩略图。15GB 与 Gmail/Drive/Photos 共用，是主要限制',
+    tags: [{t:'相册',c:'tag-app'},{t:'云同步',c:'tag-app'},{t:'Google 存储',c:'tag-ai'},{t:'月更追踪',c:'tag-month'}],
+    pros: [
+      'Galaxy Gallery 与 Google 存储直接同步：已登录三星账户+Google 账户即可在相册内开启，无需单独建云账户',
+      '跨设备访问：同一账户体系下手机拍照、平板相册查看，换机后登录同账户即可看到照片视频预览，需原图可点选下载',
+      '「释放空间」：同步后从设备移除原图、保留相册内缩略图，为大容量照片视频腾出本机空间',
+      '【One UI 9】AI 截图分类：相册 Screenshots 中把截图按二维码/收据/登机牌归类并支持关键词搜索，找凭证不用翻聊天记录',
+      '【One UI 9】AI 对象移除升级：自动识别画面中不需要的元素一键去除；文档扫描可校正弯曲折痕、去手指阴影、补偿眩光摩尔纹'
+    ],
+    cons: [
+      '15GB 与 Gmail/Google Drive/Google Photos 共用，不额外增加配额，重度用户很快见底',
+      '「释放空间」后原图不在本机：查看原图依赖网络下载，离线场景受限',
+      '功能分批启用：仅部分 One UI 9 Galaxy 设备可用，因市场与机型而异（官方明确）',
+      'AI 截图分类靠本地识别仍可能出错，重要凭证建议自行核对',
+      '海外深度吐槽样本有限：Samsung EU/US Community 未见针对本次同步功能的大规模功能级反馈（信息缺口，不编造）'
+    ],
+    quotes: [],
+    monthly: [
+      { ver:'Gallery Sync + 释放空间', date:'2026-11-10', note:'三星与 Google 合作，为部分 One UI 9 Galaxy 设备推出 Gallery 与 Google 存储同步，可跨设备访问照片视频；新增「释放空间」移除本机原图保留缩略图。15GB 免费空间与 Gmail/Drive/Photos 共用，分阶段扩大支持范围。来源：三星新闻稿（Gatebase/Gateinfo 转述）' }
+    ],
+    links: [
+      { label:'三星新闻稿转述 (Gatebase)', url:'https://www.gatebase.cloud/zh/news/detail/samsung-gallery-adds-google-storage-sync-for-access-across-galaxy-devices-25546618' },
+      { label:'Samsung 官方', url:'https://www.samsung.com/' },
+      { label:'Engadget One UI 9 报道转述', url:'https://ua.news/cn/dovkolo-svitu/samsung-poshiriuie-one-ui-9-na-bilshe-pristroyiv-iz-novimi-shi-funktsiiami-engadget' }
+    ]
+  },
+  {
+    id: 'oppo-coloros17', status: 'released', brand: 'oppo',
+    title: 'ColorOS 17 · 流体设计 / AI 修图师 / AI 笔记 / 小布建议',
+    appType: '系统级 · 相册/笔记/助手', aiNote: 'AI 修图师 / AI 笔记 / 小布建议 700+ 场景',
+    date: '2026-11-05 正式版推送 → 11-16 Reno17 首发',
+    verdict: 'mixed', label: '功能丰富 / 地区差异',
+    gist: '后台保活 +55.6%、相册滑动 +50%；AI 修图师一句话修图、AI 笔记自动纪要、小布建议覆盖 700+ 生活场景；但全球版 AI 清单与国内不一致',
+    tags: [{t:'系统级',c:'tag-app'},{t:'AI修图',c:'tag-ai'},{t:'AI笔记',c:'tag-ai'},{t:'流体设计',c:'tag-app'},{t:'月更追踪',c:'tag-month'}],
+    pros: [
+      '流体设计：凝光视效让图标过渡/通知栏展开/锁屏到桌面切换有连贯光影，柔性触控带来按压回弹反馈；极光渲染引擎合并渲染流程，动画丰富同时控制资源消耗',
+      '潮汐引擎智能调度：后台应用保活率 +55.6%、应用启动稳定性 +35%、相册滑动加载 +50%（官方实验室数据）',
+      'AI 修图师：一句话复刻参考图风格或消除背景路人，保留 2K 画质与 HDR，不会过度磨皮；相册内直接完成不用跳第三方',
+      '一站式 AI 笔记：支持写作/录音/拍照扫描/视频链接导入，生成结构化速览图并导出多种格式；录音自动转文字生成会议纪要',
+      '小布建议主动化：自动识别日程/电影票/取件码/外卖码整理成待办提醒，覆盖 700+ 细分生活场景；一键闪记新增取件码/联系人/抢票时间',
+      '小窗自由缩放：可拖四角任意缩放，贴边后折叠成小气泡不遮挡主屏；侧边手势可自定义打开指定 App/扫一扫/录音',
+      '一次性权限授权 + 权限替身扩展：陌生 App 只给单次权限退出即收回；替身数据从通讯录/相册扩展到短信与日程',
+      '相册本地 AI 整理：识别人物/地点/票据文档自动归类，本地关键词搜索不上云，兼顾便利与隐私'
+    ],
+    cons: [
+      '全球版与国内版 AI 功能清单不完全一致：海外社区已反馈部分 AI 能力在特定地区/机型可用性有差异，国行介绍不可直接套用',
+      '刚升级完头 2–3 天可能发热耗电：系统重建应用索引与编译，官方说明属正常现象',
+      '老机型影像算法未同步：ColorOS 17 相机算法优化针对首批新机适配，后期老机型升级不会获得完整相机算法',
+      '升级包较大：建议预留 10GB 以上空闲存储并保持电量 50% 以上，中低端老机型建议多等几天'
+    ],
+    quotes: [],
+    monthly: [
+      { ver:'ColorOS 17 正式版推送', date:'2026-11-05', note:'🎉 ColorOS 17 正式版 11/5 起分批推送，14 款老机型进入升级名单；11/17 首批 8 款 OPPO/一加设备升级。核心：流体设计（凝光视效/柔性触控/极光渲染引擎）、潮汐引擎（保活 +55.6%、启动稳定性 +35%、相册滑动 +50%）、AI 修图师、一站式 AI 笔记、小布建议 700+ 场景、AI 一键闪记、关怀模式重设计、智能读屏适配第三方 App' },
+      { ver:'Reno17 系列首发搭载', date:'2026-11-16', note:'🎉 OPPO Reno17 系列（11/16 成都发布）出厂搭载 ColorOS 17，全焦段 4K 超清 6 秒长实况 + 实况调色盘 + 实况随心贴 + 主流平台原生超清直发；Natural Color / Natural Tone 3.0 保人像肤色。海外版 AI 可用性差异如实标注' }
+    ],
+    links: [
+      { label:'ColorOS 官网', url:'https://www.coloros.com/' },
+      { label:'OPPO 社区', url:'https://community.oppo.com/circle/1155364131311190017' },
+      { label:'新浪 · ColorOS 17 正式发布', url:'https://www.sina.cn/news/detail/5363070467576981.html' },
+      { label:'IT168 · Reno17 发布会回顾', url:'https://mobile.it168.com/a2026/1116/6957/000006957937.shtml' }
+    ]
   }
 ];
 
@@ -798,8 +882,11 @@ const DATE_MAP = {
   'honor-yoyo': '2026-08',
   'vivo-originos': '2026-09',
   'samsung-oneui9-beta': '2026-08',
-  'apple-ios27': '2026-09',
-  'google-android17': '2026-08'
+  'apple-ios27': '2026-11',
+  'google-android17': '2026-08',
+  'samsung-gallery': '2026-11',
+  'oppo-coloros17': '2026-11',
+  'xiaomi-hyperos3': '2026-11'
 };
 entries.forEach(e => { e.sortDate = DATE_MAP[e.id] || '2025-01'; });
 

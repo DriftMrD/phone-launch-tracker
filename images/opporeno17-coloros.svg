@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+<defs><linearGradient id="oppoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a9c2d"/><stop offset="1" stop-color="#7fffd4"/></linearGradient><linearGradient id="oppoDark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1210"/><stop offset="1" stop-color="#13251d"/></linearGradient></defs>
+<rect width="1200" height="700" fill="#0b1210"/>
+
+<rect x="180" y="140" width="380" height="240" rx="28" fill="#101d18" stroke="#1a9c2d" stroke-width="2" transform="rotate(-6 370 260)"/>
+<rect x="380" y="230" width="380" height="240" rx="28" fill="#12261d" stroke="#7fffd4" stroke-width="2" transform="rotate(6 570 350)"/>
+<rect x="500" y="330" width="340" height="230" rx="28" fill="url(#oppoDark)" stroke="#1a9c2d" stroke-width="3"/>
+<text x="670" y="450" font-size="46" fill="#eaffef" font-weight="700" text-anchor="middle" font-family="Arial, sans-serif" opacity="1">ColorOS 17</text>
+<text x="600" y="650" font-size="30" fill="#7fffd4" font-weight="500" text-anchor="middle" font-family="Arial, sans-serif" opacity="1">流体设计 · 潮汐引擎（保活 +55.6%）· 极光渲染引擎</text>
+
+</svg>

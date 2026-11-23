@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+<defs><linearGradient id="miG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6900"/><stop offset="1" stop-color="#ff5722"/></linearGradient></defs>
+<rect width="1200" height="700" fill="#201714"/>
+
+<rect x="330" y="110" width="540" height="480" rx="56" fill="#1a1614" stroke="#ff6900" stroke-width="3"/>
+<circle cx="600" cy="350" r="180" fill="none" stroke="#ff5722" stroke-width="3"/>
+<rect x="520" y="270" width="160" height="160" rx="24" fill="#2a1a14" stroke="#ff6900" stroke-width="2"/>
+<text x="600" y="350" font-size="34" fill="#ff9a5c" font-weight="700" text-anchor="middle" font-family="Arial, sans-serif" opacity="1">副屏</text>
+<text x="600" y="650" font-size="32" fill="#ff9a5c" font-weight="500" text-anchor="middle" font-family="Arial, sans-serif" opacity="1">后置副屏首次出海 · 隐私显示屏</text>
+
+</svg>

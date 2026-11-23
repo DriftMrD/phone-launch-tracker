@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小米 18 Pro 系列巴黎全球发布会报告 · 手机发布会追踪器</title>
+<style>
+  :root {
+    --bg: #1a1614;
+    --surface: #201a16;
+    --card: #251c18;
+    --card-hover: #2e221c;
+    --border: #3a2a20;
+    --border-light: #5a3a24;
+    --text: #fff3e8;
+    --text-secondary: #d3b8a6;
+    --text-muted: #9c7d6c;
+    --mi-orange: #ff6900;
+    --mi-red: #ff5722;
+    --leica-red: #c4161c;
+    --warm: #ffb27a;
+    --grad-accent: linear-gradient(135deg, #ff6900 0%, #ff5722 55%, #c4161c 100%);
+    --font-sans: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+    --font-serif: Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    font-family:var(--font-sans); background:var(--bg); color:var(--text);
+    line-height:1.75; overflow-x:hidden; -webkit-font-smoothing:antialiased;
+  }
+  .report-page { max-width:900px; margin:0 auto; padding:0 40px 110px; position:relative; }
+
+  /* ===== HERO ===== */
+  .hero {
+    position:relative; min-height:84vh; display:flex; flex-direction:column;
+    justify-content:center; align-items:center; text-align:center;
+    padding:80px 40px 70px; margin:0 -40px; overflow:hidden;
+    background:
+      radial-gradient(ellipse 65% 50% at 50% 38%, rgba(255,105,0,.15) 0%, transparent 62%),
+      radial-gradient(ellipse 40% 35% at 75% 55%, rgba(196,22,28,.10) 0%, transparent 60%),
+      linear-gradient(180deg,#1a1614 0%,#231812 52%,#1a1614 100%);
+  }
+  .hero::after { content:''; position:absolute; bottom:0; left:0; right:0; height:260px; background:linear-gradient(to top,var(--bg),transparent); z-index:1; }
+  .hero > * { position:relative; z-index:2; }
+  .hero-eyebrow {
+    font-size:13px; letter-spacing:.24em; text-transform:uppercase; color:var(--warm);
+    border:1px solid var(--border-light); border-radius:100px; padding:9px 22px;
+    margin-bottom:38px; background:rgba(255,105,0,.08);
+  }
+  .hero-title {
+    font-family:var(--font-serif); font-size:clamp(46px,7.5vw,86px); line-height:1.08;
+    letter-spacing:-.02em; margin-bottom:24px;
+    background:linear-gradient(135deg,#fff3e8 0%,#ffb27a 45%,#ff6900 100%);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .hero-sub { font-size:clamp(16px,2.2vw,21px); color:var(--text-secondary); max-width:680px; margin:0 auto 42px; }
+  .chips { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; max-width:780px; }
+  .chip { font-size:13px; padding:9px 17px; border-radius:9px; background:rgba(255,105,0,.10); border:1px solid var(--border-light); color:var(--warm); }
+  .chip b { color:var(--mi-orange); font-weight:700; }
+  .hero-hint { margin-top:56px; font-size:12px; letter-spacing:.16em; color:var(--text-muted); }
+
+  /* ===== BENTO ===== */
+  .bento { display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:14px; margin:0 0 82px; }
+  .bento-main {
+    grid-column:1 / -1; padding:32px 34px; border-radius:20px;
+    background:linear-gradient(135deg,rgba(255,105,0,.16),rgba(196,22,28,.05));
+    border:1px solid var(--border-light);
+  }
+  .bento-main .b-kicker { font-size:12px; letter-spacing:.18em; color:var(--mi-orange); text-transform:uppercase; }
+  .bento-main h2 { font-family:var(--font-serif); font-size:29px; margin:12px 0 10px; font-weight:600; }
+  .bento-main p { color:var(--text-secondary); font-size:15px; }
+  .bento-cell { padding:24px; border-radius:16px; background:var(--card); border:1px solid var(--border); transition:.25s; }
+  .bento-cell:hover { background:var(--card-hover); border-color:var(--border-light); transform:translateY(-3px); }
+  .bento-cell .num { font-family:var(--font-serif); font-size:34px; color:var(--mi-orange); line-height:1; }
+  .bento-cell .lbl { font-size:13px; color:var(--text-secondary); margin-top:10px; }
+
+  /* ===== CHAPTER ===== */
+  .chapter { margin:0 0 92px; }
+  .chapter-badge { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+  .chapter-dot { width:9px; height:9px; border-radius:50%; background:var(--grad-accent); box-shadow:0 0 18px rgba(255,105,0,.5); }
+  .chapter-num { font-family:var(--font-serif); font-size:20px; color:var(--mi-orange); }
+  .chapter-kicker { font-size:11px; letter-spacing:.2em; color:var(--text-muted); text-transform:uppercase; }
+  .chapter-title { font-family:var(--font-serif); font-size:clamp(32px,5vw,46px); font-weight:600; line-height:1.2; margin-bottom:18px; letter-spacing:-.01em; }
+  .chapter-lead { font-size:16px; color:var(--text-secondary); max-width:760px; margin-bottom:34px; }
+
+  /* ===== FEAT ===== */
+  .feat { display:grid; grid-template-columns:52px 1fr; gap:20px; padding:26px 0; border-top:1px solid var(--border); }
+  .feat:last-child { border-bottom:1px solid var(--border); }
+  .feat-no { font-family:var(--font-serif); font-size:26px; color:var(--mi-orange); opacity:.75; }
+  .feat-tag { display:inline-block; font-size:11px; letter-spacing:.1em; color:var(--bg); background:var(--mi-orange); padding:3px 10px; border-radius:5px; margin-bottom:9px; font-weight:700; }
+  .feat-tag.alt { background:var(--leica-red); color:#fff; }
+  .feat h3 { font-family:var(--font-serif); font-size:23px; font-weight:600; margin-bottom:10px; }
+  .feat p { color:var(--text-secondary); font-size:15px; }
+
+  /* ===== FIGURES ===== */
+  .r-fig { margin:30px 0; }
+  .r-fig img { width:100%; border-radius:16px; border:1px solid var(--border); cursor:zoom-in; display:block; transition:.25s; }
+  .r-fig img:hover { border-color:var(--border-light); }
+  .r-fig figcaption { font-size:12px; color:var(--text-muted); margin-top:11px; text-align:center; }
+  .r-cols { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:30px 0; }
+  .r-cols figure { margin:0; }
+  .r-cols img { width:100%; border-radius:14px; border:1px solid var(--border); cursor:zoom-in; display:block; }
+  .r-cols figcaption { font-size:12px; color:var(--text-muted); margin-top:9px; text-align:center; }
+
+  /* ===== NOTES ===== */
+  .note-c, .note-a { padding:24px 28px; border-radius:14px; margin:26px 0; font-size:15px; }
+  .note-c { background:rgba(255,105,0,.08); border:1px solid var(--border-light); border-left:3px solid var(--mi-orange); }
+  .note-a { background:rgba(196,22,28,.06); border:1px solid #4a2020; border-left:3px solid var(--leica-red); }
+  .note-c b, .note-a b { display:block; margin-bottom:8px; font-size:13px; letter-spacing:.08em; color:var(--mi-orange); }
+  .note-a b { color:#ff8a8a; }
+  .note-c p, .note-a p { color:var(--text-secondary); }
+
+  /* ===== TAKEAWAYS ===== */
+  .takeaway { display:grid; grid-template-columns:12px 1fr; gap:18px; padding:18px 0; border-bottom:1px solid var(--border); }
+  .takeaway:last-of-type { border-bottom:none; }
+  .takeaway-dot { width:10px; height:10px; border-radius:50%; margin-top:9px; background:var(--mi-orange); }
+  .takeaway h3 { font-family:var(--font-serif); font-size:20px; font-weight:600; margin-bottom:6px; }
+  .takeaway p { color:var(--text-secondary); font-size:15px; }
+
+  .page-footer { margin-top:80px; padding-top:28px; border-top:1px solid var(--border); text-align:center; font-size:13px; color:var(--text-muted); line-height:2; }
+  .page-footer a { color:var(--warm); text-decoration:none; }
+  .page-footer a:hover { text-decoration:underline; }
+
+  /* ===== LIGHTBOX ===== */
+  .lightbox { position:fixed; inset:0; z-index:9999; background:rgba(15,10,7,.93); display:none; align-items:center; justify-content:center; cursor:zoom-out; backdrop-filter:blur(10px); }
+  .lightbox.show { display:flex; }
+  .lightbox img { max-width:92vw; max-height:88vh; border-radius:10px; }
+
+  @media (max-width: 720px) {
+    .report-page { padding:0 20px 80px; }
+    .hero { min-height:76vh; padding:64px 20px 56px; margin:0 -20px; }
+    .chips { gap:7px; }
+    .chip { font-size:11px; padding:7px 12px; }
+    .bento { grid-template-columns:1fr 1fr; gap:10px; }
+    .bento-main { grid-column:1 / -1; padding:24px; }
+    .bento-cell { padding:18px; }
+    .bento-cell .num { font-size:26px; }
+    .feat { grid-template-columns:34px 1fr; gap:12px; }
+    .feat h3 { font-size:19px; }
+    .r-cols { grid-template-columns:1fr; }
+    .chapter { margin-bottom:70px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="report-page">
+
+  <section class="hero">
+    <div class="hero-eyebrow">2026.11.17 · 法国 · 巴黎 · 小米 18 Pro 系列全球发布会</div>
+    <h1 class="hero-title">巴黎，<br>双 Pro 旗舰第一次一起出海</h1>
+    <p class="hero-sub">去年只有标准版走向全球，这次 Pro 与 Pro Max 同台登场：后置副屏、2nm 骁龙、徕卡双 2 亿一起打包——但全球版电池，比国行小了一圈。</p>
+    <div class="chips">
+      <span class="chip">📅 <b>11/17</b> 18:30（巴黎）</span>
+      <span class="chip">🌍 <b>Pro + Pro Max</b> 首次同时出海</span>
+      <span class="chip">⚡ <b>2nm</b> 骁龙 8 Elite Gen 6</span>
+      <span class="chip">📷 徕卡<b>双 2 亿</b>影像</span>
+      <span class="chip">🔋 全球版 <b>6000 / 7050</b> mAh</span>
+      <span class="chip">🎨 Cosmic Blue / White / <b>Velvet Red</b></span>
+    </div>
+    <div class="hero-hint">SCROLL TO EXPLORE ↓</div>
+  </section>
+
+  <section class="bento">
+    <div class="bento-main">
+      <div class="b-kicker">核心结论 / EXECUTIVE SUMMARY</div>
+      <h2>全球版补齐「旗舰形态」，但在电池上做了取舍</h2>
+      <p>小米把去年只留给中国市场的 Pro 系列副屏、隐私显示、双 2 亿徕卡整套搬到巴黎，意味着国际旗舰的产品定义第一次与国行对齐。代价是全球版电池容量下调：Pro 从国行 7000mAh 降到 6000mAh，Pro Max 从 8500mAh 降到 7050mAh。快充与核心规格保留，但「全球版=国行完整版」的预期需要修正。</p>
+    </div>
+    <div class="bento-cell"><div class="num">−1000</div><div class="lbl">Pro 全球版电池较国行减少（mAh）</div></div>
+    <div class="bento-cell"><div class="num">−1450</div><div class="lbl">Pro Max 全球版电池较国行减少（mAh）</div></div>
+    <div class="bento-cell"><div class="num">2nm</div><div class="lbl">骁龙 8 Elite Gen 6 制程</div></div>
+    <div class="bento-cell"><div class="num">200MP×2</div><div class="lbl">徕卡联合调校双主摄</div></div>
+  </section>
+
+  <!-- CH01 -->
+  <div class="chapter">
+    <div class="chapter-badge"><span class="chapter-dot"></span><span class="chapter-num">01</span><span class="chapter-kicker">GLOBAL LAUNCH · 巴黎首秀</span></div>
+    <h2 class="chapter-title">从「只出海标准版」到「双 Pro 同台」</h2>
+    <p class="chapter-lead">去年小米全球只推标准版 Xiaomi 17，Pro 系列留在中国。11 月 17 日的巴黎发布会改了策略：Pro 与 Pro Max 一起面向国际市场，标准版反而延后。</p>
+
+    <div class="feat">
+      <div class="feat-no">01</div>
+      <div>
+        <span class="feat-tag">发布策略</span>
+        <h3>双 Pro 打头阵，标准版缺席</h3>
+        <p>小米在官方 X 账号确认发布会于 11 月 17 日在巴黎举行，全球直播走 YouTube 与 X。Pro 与 Pro Max 双旗舰同台，Cosmic Blue、White、Velvet Red 三色；标准版小米 18 不在这次活动中，据报将在更晚的日期单独推出——与苹果把标准版 iPhone 18 推迟到后续档期的做法相似。</p>
+      </div>
+    </div>
+    <div class="feat">
+      <div class="feat-no">02</div>
+      <div>
+        <span class="feat-tag alt">市场</span>
+        <h3>印度市场预计 12 月跟进</h3>
+        <p>供应链与认证数据库显示两款机型已在全球认证库现身，印度有望在 12 月迎来本地发布，意味着 Pro 系列时隔三年重返印度高端市场。对全球用户而言，这比「只有中国有」的旗舰定义更实际；但电池缩水也提醒我们：全球版不完全等于国行版。</p>
+      </div>
+    </div>
+
+    <figure class="r-fig">
+      <img src="../images/mi18global-paris.svg" alt="巴黎全球发布会示意" onclick="openLightbox(this.src)">
+      <figcaption>图：巴黎全球发布会（本地矢量重绘）</figcaption>
+    </figure>
+  </div>
+
+  <!-- CH02 -->
+  <div class="chapter">
+    <div class="chapter-badge"><span class="chapter-dot"></span><span class="chapter-num">02</span><span class="chapter-kicker">HARDWARE · 副屏出海</span></div>
+    <h2 class="chapter-title">那块背面的屏，终于走出了国门</h2>
+    <p class="chapter-lead">小米 17 Pro / Pro Max 的后置副屏此前一直是中国市场专属。巴黎这次，副屏硬件第一次出现在全球机型上。</p>
+
+    <div class="feat">
+      <div class="feat-no">03</div>
+      <div>
+        <span class="feat-tag">形态</span>
+        <h3>后置副屏 + 隐私显示屏：两种「第二块屏」的用法</h3>
+        <p>官方在发布物料中明确背面面板设计经过更新，副屏能力保留；同时加入隐私显示技术，配 OLED LTPO 面板（最高 120Hz）。副屏解决的是「自拍用主摄」「不翻转就看到通知」这类具体场景，隐私屏解决的则是公共场合的信息泄露——两个功能都不靠参数堆砌，而是形态带来的独占交互。</p>
+      </div>
+    </div>
+
+    <figure class="r-fig">
+      <img src="../images/mi18global-rear.svg" alt="后置副屏与隐私显示屏示意" onclick="openLightbox(this.src)">
+      <figcaption>图：后置副屏首次出海（本地矢量重绘）</figcaption>
+    </figure>
+
+    <div class="note-c">
+      <b>值得借鉴 / PRODUCT VIEW</b>
+      <p>副屏的价值要落在「主屏做不到的事」上：后置自拍取景、外卖进度常显、免翻转看通知，都是高频且独占的场景。如果只做成「再放一个时钟」，用户新鲜两天就会关掉。隐私屏则是低成本高感知的功能，值得在自有产品的通知展示层前置考虑。</p>
+    </div>
+  </div>
+
+  <!-- CH03 -->
+  <div class="chapter">
+    <div class="chapter-badge"><span class="chapter-dot"></span><span class="chapter-num">03</span><span class="chapter-kicker">CAMERA · 徕卡双 2 亿</span></div>
+    <h2 class="chapter-title">徕卡标不是重点，双 2 亿的焦段分工才是</h2>
+    <p class="chapter-lead">影像侧延续与徕卡的联合调校，双 2 亿像素主摄系统覆盖主要焦段；真正的升级在 2nm 平台带来的 ISP 与算力余量。</p>
+
+    <div class="feat">
+      <div class="feat-no">04</div>
+      <div>
+        <span class="feat-tag alt">影像</span>
+        <h3>双 200MP + 骁龙 8 Elite Gen 6（2nm）</h3>
+        <p>高通 2nm 旗舰平台提供影像算力与能效基础，双 2 亿像素徕卡镜头在解析力与裁切空间上留足余量。对全球用户来说，比「徕卡联名」更实际的是：高像素在主摄与长焦两端同时铺开，切焦段时不再出现明显画质落差。</p>
+      </div>
+    </div>
+
+    <figure class="r-fig">
+      <img src="../images/mi18global-leica.svg" alt="徕卡双 2 亿影像系统示意" onclick="openLightbox(this.src)">
+      <figcaption>图：徕卡联合调校双 2 亿影像系统（本地矢量重绘）</figcaption>
+    </figure>
+  </div>
+
+  <!-- CH04 -->
+  <div class="chapter">
+    <div class="chapter-badge"><span class="chapter-dot"></span><span class="chapter-num">04</span><span class="chapter-kicker">TRADE-OFF · 电池取舍</span></div>
+    <h2 class="chapter-title">全球版少了一块电池：这不是小事</h2>
+    <p class="chapter-lead">大电池是国行 Pro 系列的卖点之一，全球版在这一点上明显后退，需要在购买决策里如实计入。</p>
+
+    <div class="feat">
+      <div class="feat-no">05</div>
+      <div>
+        <span class="feat-tag alt">取舍</span>
+        <h3>Pro 6000mAh（−1000）/ Pro Max 7050mAh（−1450）</h3>
+        <p>据全球认证与媒体报道，国际版硅碳电池容量低于国行：Pro 从 7000mAh 降到 6000mAh，Pro Max 从 8500mAh 降到 7050mAh。快充速度与核心旗舰规格保留，但重度用户需要把「续航缩水」列为明确代价，而不是被双 Pro 的规格表掩盖。</p>
+      </div>
+    </div>
+
+    <div class="r-cols">
+      <figure><img src="../images/mi18global-battery.svg" alt="国行与全球版电池对比" onclick="openLightbox(this.src)"><figcaption>电池容量对比</figcaption></figure>
+      <figure><img src="../images/mi18global-hero.svg" alt="小米 18 Pro 全球版主视觉" onclick="openLightbox(this.src)"><figcaption>全球版主视觉</figcaption></figure>
+    </div>
+
+    <div class="note-a">
+      <b>需要留意 / CAUTION</b>
+      <p>关于全球版的具体定价、上市地区与电池差异，部分信息来自认证数据库与媒体转述（非小米官方逐条发布页），最终以当地官方销售页为准。本站在海外系统 App 深度反馈上仍有缺口：小米/荣耀/vivo/OPPO 的海外吐槽样本远少于三星/苹果，相关判断不做编造。</p>
+    </div>
+  </div>
+
+  <!-- CH05 -->
+  <div class="chapter">
+    <div class="chapter-badge"><span class="chapter-dot"></span><span class="chapter-num">05</span><span class="chapter-kicker">SOFTWARE · HyperOS 4 全球推送</span></div>
+    <h2 class="chapter-title">硬件之外：11 月起，HyperOS 4 开始全球铺开</h2>
+    <p class="chapter-lead">与发布会同步推进的是软件：HyperOS 4 全球推送 11 月启动，覆盖 30 余款机型，重点在系统应用而非只有视觉改版。</p>
+
+    <div class="feat">
+      <div class="feat-no">06</div>
+      <div>
+        <span class="feat-tag">系统应用</span>
+        <h3>录音机大纲摘要 / 记事本 AI 纪要 / 相册扫描提速 90%</h3>
+        <p>HyperOS 4 的录音机新增时间轴大纲、关键要点 AI 摘要与静音段自动跳过；记事本支持录音实时转写与会议/访谈/课堂模板化摘要，还可导入音频与图片自动成笔记。相册扫描与滑动速度官方称最高提升 90%，相机 HDR 处理与冷启动也更快。小米 18 Pro EEA 海外版已见 OS4.0.7.0.XFREUXM 稳定版推送记录，国内机型版本号不同，不作混用。</p>
+      </div>
+    </div>
+
+    <figure class="r-fig">
+      <img src="../images/mi18global-hyperos.svg" alt="HyperOS 4 全球推送示意" onclick="openLightbox(this.src)">
+      <figcaption>图：HyperOS 4 全球推送与系统应用升级（本地矢量重绘）</figcaption>
+    </figure>
+  </div>
+
+  <!-- CH06 -->
+  <div class="chapter">
+    <div class="chapter-badge"><span class="chapter-dot"></span><span class="chapter-num">06</span><span class="chapter-kicker">KEY TAKEAWAYS · 核心要点</span></div>
+    <h2 class="chapter-title">一句话结论</h2>
+    <div class="takeaway">
+      <div class="takeaway-dot"></div>
+      <div><h3>双 Pro 出海，产品定义对齐国行</h3><p>副屏、隐私显示、双 2 亿徕卡、2nm 平台整套搬到巴黎——国际市场第一次拿到完整的 Pro 系列体验。</p></div>
+    </div>
+    <div class="takeaway">
+      <div class="takeaway-dot" style="background:#ff5722"></div>
+      <div><h3>电池缩水是真实代价</h3><p>Pro −1000mAh、Pro Max −1450mAh，不能只看「双 Pro 同台」的兴奋；重度用户要把续航放进决策。</p></div>
+    </div>
+    <div class="takeaway">
+      <div class="takeaway-dot" style="background:#ffb27a"></div>
+      <div><h3>软件比视觉更值得关注</h3><p>HyperOS 4 的录音/笔记/相册升级是能直接感知的功能级改进，比液态玻璃皮肤更影响日常使用。</p></div>
+    </div>
+    <div class="takeaway">
+      <div class="takeaway-dot" style="background:#c4161c"></div>
+      <div><h3>海外信息有缺口</h3><p>具体定价、地区与电池差异部分来自认证与媒体转述；海外系统 App 深度吐槽样本不足，本站如实标注、不编造。</p></div>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <p>手机发布会追踪器 · 小米 18 Pro 系列全球发布深度分析<br>
+    数据截至 2026 年 11 月 23 日 · 来源：<a href="https://www.mi.com/global/" target="_blank">小米全球官网</a> ·
+    <a href="https://www.gsmoutlook.com/?p=5325" target="_blank">GSMOutlook</a> ·
+    <a href="https://www.91mobiles.com/hub/xiaomi-hyperos-4-schedule-released-globally/" target="_blank">91Mobiles · HyperOS 4 全球推送</a></p>
+  </footer>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('show')">
+  <img id="lightboxImg" src="" alt="查看大图">
+</div>
+<script>
+function openLightbox(src){document.getElementById('lightboxImg').src=src;document.getElementById('lightbox').classList.add('show');}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('lightbox').classList.remove('show');});
+</script>
+</body>
+</html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPPO Reno17 系列发布会报告 · 手机发布会追踪器</title>
+<style>
+  :root {
+    --bg: #0b1210;
+    --surface: #0e1915;
+    --card: #101d18;
+    --card-hover: #14251e;
+    --border: #1c3328;
+    --border-light: #2b5541;
+    --text: #eaffef;
+    --text-secondary: #a3c9b4;
+    --text-muted: #6d9a83;
+    --oppo-green: #1a9c2d;
+    --mint: #7fffd4;
+    --mint-soft: #9fe6c4;
+    --gold: #d4c27a;
+    --grad-accent: linear-gradient(135deg, #1a9c2d 0%, #7fffd4 100%);
+    --font-sans: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+    --font-serif: Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .report-page { max-width:900px; margin:0 auto; padding:0 40px 110px; position:relative; }
+
+  /* ===== HERO ===== */
+  .hero {
+    position:relative; min-height:86vh; display:flex; flex-direction:column;
+    justify-content:center; align-items:center; text-align:center;
+    padding:80px 40px 70px; margin:0 -40px; overflow:hidden;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 35%, rgba(26,156,45,.14) 0%, transparent 62%),
+      radial-gradient(ellipse 45% 40% at 78% 58%, rgba(127,255,212,.09) 0%, transparent 60%),
+      linear-gradient(180deg, #0b1210 0%, #0d1b15 52%, #0b1210 100%);
+  }
+  .hero::after {
+    content:''; position:absolute; bottom:0; left:0; right:0; height:260px;
+    background:linear-gradient(to top, var(--bg), transparent); z-index:1;
+  }
+  .hero > * { position:relative; z-index:2; }
+  .hero-eyebrow {
+    font-size:13px; letter-spacing:.24em; text-transform:uppercase;
+    color:var(--mint); border:1px solid var(--border-light); border-radius:100px;
+    padding:9px 22px; margin-bottom:38px; background:rgba(26,156,45,.08);
+  }
+  .hero-title {
+    font-family:var(--font-serif); font-size:clamp(46px,7.5vw,86px); line-height:1.08;
+    letter-spacing:-.02em; margin-bottom:24px;
+    background:linear-gradient(135deg,#eaffef 0%,#7fffd4 48%,#1a9c2d 100%);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .hero-sub { font-size:clamp(16px,2.2vw,21px); color:var(--text-secondary); max-width:660px; margin:0 auto 42px; }
+  .chips { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; max-width:760px; }
+  .chip {
+    font-size:13px; padding:9px 17px; border-radius:9px;
+    background:rgba(26,156,45,.10); border:1px solid var(--border-light); color:var(--mint-soft);
+  }
+  .chip b { color:var(--mint); font-weight:700; }
+  .hero-hint { margin-top:56px; font-size:12px; letter-spacing:.16em; color:var(--text-muted); }
+
+  /* ===== BENTO ===== */
+  .bento { display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:14px; margin:0 0 82px; }
+  .bento-main {
+    grid-column:1 / -1; padding:32px 34px; border-radius:20px;
+    background:linear-gradient(135deg,rgba(26,156,45,.16),rgba(127,255,212,.05));
+    border:1px solid var(--border-light);
+  }
+  .bento-main .b-kicker { font-size:12px; letter-spacing:.18em; color:var(--mint); text-transform:uppercase; }
+  .bento-main h2 { font-family:var(--font-serif); font-size:29px; margin:12px 0 10px; font-weight:600; }
+  .bento-main p { color:var(--text-secondary); font-size:15px; }
+  .bento-cell {
+    padding:24px; border-radius:16px; background:var(--card);
+    border:1px solid var(--border); transition:.25s;
+  }
+  .bento-cell:hover { background:var(--card-hover); border-color:var(--border-light); transform:translateY(-3px); }
+  .bento-cell .num { font-family:var(--font-serif); font-size:36px; color:var(--mint); line-height:1; }
+  .bento-cell .lbl { font-size:13px; color:var(--text-secondary); margin-top:10px; }
+
+  /* ===== CHAPTER ===== */
+  .chapter { margin:0 0 92px; }
+  .chapter-badge { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+  .chapter-dot { width:9px; height:9px; border-radius:50%; background:var(--grad-accent); box-shadow:0 0 18px rgba(127,255,212,.5); }
+  .chapter-num { font-family:var(--font-serif); font-size:20px; color:var(--mint); }
+  .chapter-kicker { font-size:11px; letter-spacing:.2em; color:var(--text-muted); text-transform:uppercase; }
+  .chapter-title { font-family:var(--font-serif); font-size:clamp(32px,5vw,46px); font-weight:600; line-height:1.2; margin-bottom:18px; letter-spacing:-.01em; }
+  .chapter-lead { font-size:16px; color:var(--text-secondary); max-width:760px; margin-bottom:34px; }
+
+  /* ===== FEAT ===== */
+  .feat {
+    display:grid; grid-template-columns:52px 1fr; gap:20px;
+    padding:26px 0; border-top:1px solid var(--border);
+  }
+  .feat:last-child { border-bottom:1px solid var(--border); }
+  .feat-no { font-family:var(--font-serif); font-size:26px; color:var(--mint); opacity:.75; }
+  .feat-tag { display:inline-block; font-size:11px; letter-spacing:.1em; color:var(--bg); background:var(--mint); padding:3px 10px; border-radius:5px; margin-bottom:9px; font-weight:700; }
+  .feat-tag.alt { background:var(--oppo-green); color:#fff; }
+  .feat h3 { font-family:var(--font-serif); font-size:23px; font-weight:600; margin-bottom:10px; }
+  .feat p { color:var(--text-secondary); font-size:15px; }
+
+  /* ===== FIGURES ===== */
+  .r-fig { margin:30px 0; }
+  .r-fig img {
+    width:100%; border-radius:16px; border:1px solid var(--border);
+    cursor:zoom-in; display:block; transition:.25s;
+  }
+  .r-fig img:hover { border-color:var(--border-light); }
+  .r-fig figcaption { font-size:12px; color:var(--text-muted); margin-top:11px; text-align:center; letter-spacing:.03em; }
+  .r-cols { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:30px 0; }
+  .r-cols figure { margin:0; }
+  .r-cols img { width:100%; border-radius:14px; border:1px solid var(--border); cursor:zoom-in; display:block; }
+  .r-cols figcaption { font-size:12px; color:var(--text-muted); margin-top:9px; text-align:center; }
+
+  /* ===== NOTES ===== */
+  .note-c, .note-a {
+    padding:24px 28px; border-radius:14px; margin:26px 0; font-size:15px;
+  }
+  .note-c { background:rgba(26,156,45,.09); border:1px solid var(--border-light); border-left:3px solid var(--mint); }
+  .note-a { background:rgba(212,194,122,.06); border:1px solid #3a3524; border-left:3px solid var(--gold); }
+  .note-c b, .note-a b { display:block; margin-bottom:8px; font-size:13px; letter-spacing:.08em; color:var(--mint); }
+  .note-a b { color:var(--gold); }
+  .note-c p, .note-a p { color:var(--text-secondary); }
+
+  /* ===== TAKEAWAYS ===== */
+  .takeaway { display:grid; grid-template-columns:12px 1fr; gap:18px; padding:18px 0; border-bottom:1px solid var(--border); }
+  .takeaway:last-of-type { border-bottom:none; }
+  .takeaway-dot { width:10px; height:10px; border-radius:50%; margin-top:9px; background:var(--mint); }
+  .takeaway h3 { font-family:var(--font-serif); font-size:20px; font-weight:600; margin-bottom:6px; }
+  .takeaway p { color:var(--text-secondary); font-size:15px; }
+
+  .page-footer {
+    margin-top:80px; padding-top:28px; border-top:1px solid var(--border);
+    text-align:center; font-size:13px; color:var(--text-muted); line-height:2;
+  }
+  .page-footer a { color:var(--mint-soft); text-decoration:none; }
+  .page-footer a:hover { text-decoration:underline; }
+
+  /* ===== LIGHTBOX ===== */
+  .lightbox {
+    position:fixed; inset:0; z-index:9999; background:rgba(4,10,7,.93);
+    display:none; align-items:center; justify-content:center; cursor:zoom-out; backdrop-filter:blur(10px);
+  }
+  .lightbox.show { display:flex; }
+  .lightbox img { max-width:92vw; max-height:88vh; border-radius:10px; }
+
+  @media (max-width: 720px) {
+    .report-page { padding:0 20px 80px; }
+    .hero { min-height:78vh; padding:64px 20px 56px; margin:0 -20px; }
+    .chips { gap:7px; }
+    .chip { font-size:11px; padding:7px 12px; }
+    .bento { grid-template-columns:1fr 1fr; gap:10px; }
+    .bento-main { grid-column:1 / -1; padding:24px; }
+    .bento-cell { padding:18px; }
+    .bento-cell .num { font-size:28px; }
+    .feat { grid-template-columns:34px 1fr; gap:12px; }
+    .feat h3 { font-size:19px; }
+    .r-cols { grid-template-columns:1fr; }
+    .chapter { margin-bottom:70px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="report-page">
+
+  <section class="hero">
+    <div class="hero-eyebrow">2026.11.16 · 中国 · 成都 · OPPO Reno17 系列暨移动智能生态新品发布会</div>
+    <h1 class="hero-title">Reno17 系列<br>把实况，做成一条创作链路</h1>
+    <p class="hero-sub">梦核潮流美学、四颗主摄级镜头、4K 超清 6 秒长实况——这一代 Reno 不拼传感器尺寸，而是把年轻人「拍了什么、怎么调、怎么发」的完整链路打通。</p>
+    <div class="chips">
+      <span class="chip">📅 <b>11/16</b> 发布 · <b>11/20</b> 开售</span>
+      <span class="chip">📱 <b>6.56″ / 6.32″</b> 小直屏</span>
+      <span class="chip">📷 全焦段<b>四主摄</b> · Pro <b>2 亿</b>主摄</span>
+      <span class="chip">🎬 <b>4K 6 秒</b>长实况</span>
+      <span class="chip">🤖 <b>ColorOS 17</b> 流体设计</span>
+      <span class="chip">💰 <b>¥3599</b> 起 / Pro <b>¥4199</b> 起</span>
+    </div>
+    <div class="hero-hint">SCROLL TO EXPLORE ↓</div>
+  </section>
+
+  <section class="bento">
+    <div class="bento-main">
+      <div class="b-kicker">核心结论 / EXECUTIVE SUMMARY</div>
+      <h2>实况影像从「静态照片的附属」升级为独立创作品类</h2>
+      <p>OPPO 的判断很明确：打动人的不是一张完美精修的静态照片，而是一瞬间连贯的动态情绪。3 秒太短，刚起势就结束；6 秒能容纳「摘苹果后被同伴偷走」「生日欢呼后抹奶油」这类有前因后果的小情节。硬件（四主摄）、算法（Natural Tone 3.0 保肤色）、分发（原生超清直发社媒）三端同时到位，才是这次升级的真正内容。</p>
+    </div>
+    <div class="bento-cell"><div class="num">6s</div><div class="lbl">全焦段 4K 超清长实况时长（上代 3 秒）</div></div>
+    <div class="bento-cell"><div class="num">4×50MP</div><div class="lbl">四颗主摄级镜头；Pro 主摄升至 2 亿像素</div></div>
+    <div class="bento-cell"><div class="num">+55.6%</div><div class="lbl">ColorOS 17 潮汐引擎后台应用保活率提升</div></div>
+    <div class="bento-cell"><div class="num">+50%</div><div class="lbl">相册滑动加载速度提升（官方实验室数据）</div></div>
+  </section>
+
+  <!-- CH01 -->
+  <div class="chapter">
+    <div class="chapter-badge"><span class="chapter-dot"></span><span class="chapter-num">01</span><span class="chapter-kicker">DESIGN · 梦核潮流美学</span></div>
+    <h2 class="chapter-title">背板上的猫，会随光「探头」</h2>
+    <p class="chapter-lead">从 Reno13 蝶翼、Reno14 人鱼姬、Reno15 星光蝴蝶结到 Reno16 梦核星球，Reno 每一代都要有一张能被认出来的外观牌。这一代是「奇遇喵」。</p>
+
+    <div class="feat">
+      <div class="feat-no">01</div>
+      <div>
+        <span class="feat-tag">工艺</span>
+        <h3>3D 冰透悬浮工艺 2.0：百万微透镜 + 图案化镀膜</h3>
+        <p>奇遇喵配色把清透蓝色、立体 3D 喵喵图案与细腻星闪一起压进高亮冰透玻璃背板。轻轻转动手机，3D 喵喵会随视角左右探头，轮廓、光晕与悬浮层次逐渐显现——不是「印死在玻璃上」的图案，而是与光影、握持角度共生的视觉表达。专属星瞳镜组用胶印与纹理镀膜叠加出猫眼般的通透渐变。</p>
+      </div>
+    </div>
+    <div class="feat">
+      <div class="feat-no">02</div>
+      <div>
+        <span class="feat-tag alt">手感</span>
+        <h3>小直屏 + 晶盾玻璃：好看之外，也要扛得住日常</h3>
+        <p>Reno17 为 6.56 英寸、Reno17 Pro 为 6.32 英寸，全系精致小直屏，兼顾单手握持。冰月白用珍珠砂 AG 玻璃，初雪白用高亮冰透玻璃，可可棕走低饱和哑光路线；全系 OPPO 晶盾玻璃，覆盖 IP66 / IP68 / IP69 / IP69K 防尘防水，把「颜值机」常见的耐用性短板补齐。</p>
+      </div>
+    </div>
+
+    <figure class="r-fig">
+      <img src="../images/opporeno17-design.svg" alt="奇遇喵配色与 3D 冰透悬浮工艺示意" onclick="openLightbox(this.src)">
+      <figcaption>图：奇遇喵配色视觉示意 · 3D 冰透悬浮工艺 2.0（本地矢量重绘）</figcaption>
+    </figure>
+  </div>
+
+  <!-- CH02 -->
+  <div class="chapter">
+    <div class="chapter-badge"><span class="chapter-dot"></span><span class="chapter-num">02</span><span class="chapter-kicker">IMAGING · 实况影像链路</span></div>
+    <h2 class="chapter-title">6 秒长实况：把「转折点」拍进去</h2>
+    <p class="chapter-lead">演唱会、聚会和旅行记录里，最动人的往往是动作发生之后的那一秒。OPPO 把实况从 3 秒拉到 6 秒，并用一整套调色与分发工具把它变成完整创作链路。</p>
+
+    <div class="feat">
+      <div class="feat-no">03</div>
+      <div>
+        <span class="feat-tag">影像</span>
+        <h3>全焦段超清四主摄：从自拍、合影到人像与远景</h3>
+        <p>Reno17 搭载 5000 万像素四主摄，Reno17 Pro 升级为 2 亿像素主摄；主摄、超广角与潜望长焦全焦段统一支撑实况拍摄。四颗「主摄级」镜头意味着切焦段时不会出现明显的画质断崖，这对实况视频比静态照片更重要——实况一旦开始录制，用户不会中途切换画质预期。</p>
+      </div>
+    </div>
+    <div class="feat">
+      <div class="feat-no">04</div>
+      <div>
+        <span class="feat-tag alt">算法</span>
+        <h3>实况调色盘 + Natural Tone 3.0：氛围可以多变，肤色始终自然</h3>
+        <p>过去实况调色常为了氛围感牺牲人像肤色，OPPO 用 Natural Color 色彩还原引擎与 Natural Tone 3.0 真实感引擎解决这个痛点：滤镜换了，人脸依然是通透的自然色。对爱拍人像的年轻用户，这比「滤镜数量多」更实际。</p>
+      </div>
+    </div>
+    <div class="feat">
+      <div class="feat-no">05</div>
+      <div>
+        <span class="feat-tag">分享</span>
+        <h3>原生超清实况分发：拍完、调色、直发不压缩</h3>
+        <p>Reno17 打通主流社交平台的实况分发，原生超清实况可直接分享，不经过二次压缩。创作到分享的闭环是连贯的——这是 OPPO 把实况称作「独立完整创作链路」而非「动态预览」的关键一环，也是国内社交生态里少数真正影响成片效果的功能。</p>
+      </div>
+    </div>
+
+    <div class="r-cols">
+      <figure><img src="../images/opporeno17-camera.svg" alt="全焦段四主摄示意" onclick="openLightbox(this.src)"><figcaption>四主摄焦段覆盖</figcaption></figure>
+      <figure><img src="../images/opporeno17-live.svg" alt="6 秒长实况时间轴示意" onclick="openLightbox(this.src)"><figcaption>3 秒 → 6 秒长实况</figcaption></figure>
+    </div>
+
+    <div class="note-c">
+      <b>值得借鉴 / PRODUCT VIEW</b>
+      <p>实况功能的价值不在「多 3 秒」，而在把拍摄—调色—分发做成闭环。自有产品若做 Live Photo，优先级应是：跨焦段一致性 → 肤色保真 → 平台原生直发。只把时长拉长而不解决分享压缩，用户依然会退回静态照片。</p>
+    </div>
+  </div>
+
+  <!-- CH03 -->
+  <div class="chapter">
+    <div class="chapter-badge"><span class="chapter-dot"></span><span class="chapter-num">03</span><span class="chapter-kicker">SYSTEM · ColorOS 17</span></div>
+    <h2 class="chapter-title">流体设计：流畅度要「看得见」，也要摸得到</h2>
+    <p class="chapter-lead">ColorOS 17 以全新流体设计焕新视觉与交互，配合潮汐引擎、极光引擎，把「流畅」从跑分转成高频场景里可感知的变化。</p>
+
+    <div class="feat">
+      <div class="feat-no">06</div>
+      <div>
+        <span class="feat-tag alt">系统</span>
+        <h3>凝光视效 + 柔性触控 + 极光渲染引擎</h3>
+        <p>图标过渡、通知栏展开、锁屏到桌面切换都有连贯光影动画，界面通透但文字图标依然清楚；按钮、卡片、工具栏按下时有压缩回弹的「受力感」，不改变原有操作逻辑。极光引擎把原先分散的渲染流程合并，减少冗余操作——官方强调「动画丰富的同时控制资源消耗」，避免好看却掉电的老问题。</p>
+      </div>
+    </div>
+
+    <figure class="r-fig">
+      <img src="../images/opporeno17-coloros.svg" alt="ColorOS 17 流体设计示意" onclick="openLightbox(this.src)">
+      <figcaption>图：流体设计 · 潮汐引擎 · 极光引擎（本地矢量重绘）</figcaption>
+    </figure>
+
+    <div class="note-a">
+      <b>需要留意 / CAUTION</b>
+      <p>海外社区已有人反馈：ColorOS 全球版与国内版 AI 功能清单并不完全一致，部分 AI 能力在特定地区/机型上可用性有差异。国行发布会的 AI 介绍不能直接套用到海外设备；升级大版本后头一两天后台重新编译导致轻微发热耗电属正常，不建议据此判定「翻车」。</p>
+    </div>
+  </div>
+
+  <!-- CH04 -->
+  <div class="chapter">
+    <div class="chapter-badge"><span class="chapter-dot"></span><span class="chapter-num">04</span><span class="chapter-kicker">ECOSYSTEM · 全场景新品</span></div>
+    <h2 class="chapter-title">手机之外的三块拼图</h2>
+    <p class="chapter-lead">这场发布会不只讲手机：Watch 5、Pad Air6、Enco Clip2 粉黛海分别落在运动健康、无纸化学习与潮流佩戴三个场景。</p>
+
+    <div class="feat">
+      <div class="feat-no">07</div>
+      <div>
+        <span class="feat-tag">生态</span>
+        <h3>Watch 5 小方表 / Pad Air6 学习平板 / Enco Clip2 粉黛海</h3>
+        <p>Watch 5 采用方形表盘设计主打轻薄，Pad Air6 聚焦无纸化学习场景，Enco Clip2 在发布会当日率先上市新配色。价格上，Reno17 标准版 3599 元起（国补后 3099 起），Pro 版 4199 元起（国补后 3699 起），11 月 20 日全渠道开售。</p>
+      </div>
+    </div>
+
+    <figure class="r-fig">
+      <img src="../images/opporeno17-eco.svg" alt="Watch 5 / Pad Air6 / Enco Clip2 生态产品示意" onclick="openLightbox(this.src)">
+      <figcaption>图：同场发布的三款生态产品（本地矢量重绘）</figcaption>
+    </figure>
+  </div>
+
+  <!-- CH05 -->
+  <div class="chapter">
+    <div class="chapter-badge"><span class="chapter-dot"></span><span class="chapter-num">05</span><span class="chapter-kicker">KEY TAKEAWAYS · 核心要点</span></div>
+    <h2 class="chapter-title">一句话结论</h2>
+    <div class="takeaway">
+      <div class="takeaway-dot" style="background:#7fffd4"></div>
+      <div><h3>实况是主线，不是附属</h3><p>6 秒时长、四主摄焦段一致性、肤色保真、平台原生直发——四项一起做，才让实况从「预览」变成能独立使用的创作链路。</p></div>
+    </div>
+    <div class="takeaway">
+      <div class="takeaway-dot" style="background:#1a9c2d"></div>
+      <div><h3>外观仍是 Reno 的辨识度资产</h3><p>奇遇喵 + 3D 冰透悬浮工艺 2.0 让背板随视角变化，是「潮流美学」从口号落到工艺的具体例子；小直屏与 IP69K 则把实用底线守住。</p></div>
+    </div>
+    <div class="takeaway">
+      <div class="takeaway-dot" style="background:#9fe6c4"></div>
+      <div><h3>ColorOS 17 的流畅是可感知的</h3><p>保活 +55.6%、相册加载 +50% 是高频场景数字，比综合跑分更能解释「为什么这次觉得跟手」。</p></div>
+    </div>
+    <div class="takeaway">
+      <div class="takeaway-dot" style="background:#d4c27a"></div>
+      <div><h3>海外版本差异要打问号</h3><p>全球版 AI 清单与国行不完全一致，海外用户别照搬国行功能介绍；这部分信息缺口我们如实标注，不做推测。</p></div>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <p>手机发布会追踪器 · OPPO Reno17 系列深度分析<br>
+    数据截至 2026 年 11 月 23 日 · 来源：<a href="https://www.oppo.com/cn/" target="_blank">OPPO 官网</a> ·
+    <a href="https://mobile.it168.com/a2026/1116/6957/000006957937.shtml" target="_blank">IT168 发布会回顾</a> ·
+    <a href="https://finance.sina.com.cn/jjxw/2026-11-16/doc-iniyxynv2231488.shtml" target="_blank">新浪财经</a></p>
+  </footer>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('show')">
+  <img id="lightboxImg" src="" alt="查看大图">
+</div>
+<script>
+function openLightbox(src){document.getElementById('lightboxImg').src=src;document.getElementById('lightbox').classList.add('show');}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('lightbox').classList.remove('show');});
+</script>
+</body>
+</html>

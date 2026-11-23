@@ -37,7 +37,9 @@ PHONES: [
   { id: 'huaweimate90',     name: 'Mate 90',          brand: 'huawei',  os: 'HarmonyOS 7' },
   { id: 'iqooneo12',        name: 'iQOO Neo 12',      brand: 'iqoo',    os: 'OriginOS 7' },
   { id: 'samsungw27',       name: '三星 W27',          brand: 'samsung', os: 'One UI 9' },
-  { id: 'huawei-1111',      name: '华为双十一焕新',    brand: 'huawei',  os: 'HarmonyOS 7' }
+  { id: 'huawei-1111',      name: '华为双十一焕新',    brand: 'huawei',  os: 'HarmonyOS 7' },
+  { id: 'opporeno17',       name: 'Reno17',            brand: 'oppo',    os: 'ColorOS 17' },
+  { id: 'mi18proglobal',    name: '小米 18 Pro 全球版', brand: 'xiaomi',  os: 'HyperOS 4' }
 ],
 
 BRAND: {
@@ -1036,6 +1038,151 @@ FEATURES: [
   desc: '华为双十一焕新季 (10/28) 主力 Pura 90 Plus / 畅享100 系列出厂预装 HarmonyOS 7：小艺助手支持系统级任务理解与跨设备协同；实况窗（Live Window）统一呈现外卖/出行/计时等动态信息，胶囊形态常驻状态栏与锁屏。',
   note: '鸿蒙的强项在「系统级 + 跨设备」——小艺能借分布式软总线调度附近设备能力，实况窗把多 App 动态收口到一处。tOS 若做助手，应优先打通「跨端调用 + 统一动态入口」，而不是只做单设备问答。',
   source: { kind: 'launch', label: '发布会 · 华为双十一焕新', href: 'reports/huawei-1111.html', url: 'https://www.huawei.com/cn/' }
+},
+
+/* ========== OPPO Reno17 系列（2026-11-16 发布）新增 ========== */
+
+{
+  name: '全焦段 4K 超清 6 秒长实况',
+  product: 'gallery',
+  phones: ['opporeno17'],
+  desc: 'Reno17 系列把实况照片从 3 秒延长到 4K 超清 6 秒，主摄/超广角/潜望全焦段统一支持；6 秒能容纳「有前因后果的小情节」，配合实况随心贴可在拍摄后追加贴纸与文字。',
+  note: '实况升级的方向不是单纯拉长秒数，而是让「一瞬间的动态情绪」有完整叙事空间。做这个功能要同步解决跨焦段一致性（切焦段不掉画质）和社媒超清直发，否则用户拍完仍会退回静态照。',
+  source: { kind: 'launch', label: '发布会 · Reno17', href: 'reports/opporeno17.html', url: 'https://mobile.it168.com/a2026/1116/6957/000006957937.shtml' }
+},
+{
+  name: '实况调色盘 + Natural Tone 3.0 肤色保真',
+  product: 'gallery',
+  phones: ['opporeno17'],
+  desc: '实况调色盘提供一套独立于静态照片的调色链路，用 Natural Color 色彩还原引擎与 Natural Tone 3.0 真实感引擎，让滤镜氛围变化时不牺牲人像肤色自然通透；拍完可原生超清直发主流社交平台，不经二次压缩。',
+  note: '这是「氛围感 vs 真实肤色」这个老矛盾的工程化解法：先锁肤色区域再调氛围。自有产品若做视频/实况调色，应把人像保护做成默认能力，而不是让用户手动蒙版；另外「直发不压缩」在微信等平台尤其影响成片观感。',
+  source: { kind: 'launch', label: '发布会 · Reno17', href: 'reports/opporeno17.html', url: 'https://finance.sina.cn/tech/2026-11-20/detail-inizkqhz5533257.d.html' }
+},
+{
+  name: '奇遇喵 3D 冰透悬浮工艺 2.0 主题',
+  product: 'theme',
+  phones: ['opporeno17'],
+  desc: 'Reno17「奇遇喵」配色用百万颗微透镜加图案化镀膜，让背板上的 3D 喵喵随视角左右探头、轮廓与悬浮层次随光影变化；配套专属星瞳镜组与猫眼渐变。',
+  note: '主题商城不只卖壁纸，硬件工艺本身也能成为主题内容——随视角变化的效果若能在锁屏/壁纸层做数字孪生，是主题付费的新入口。但要注意这类效果高度依赖硬件，移植到老机型会落差明显。',
+  source: { kind: 'launch', label: '发布会 · Reno17', href: 'reports/opporeno17.html', url: 'https://www.oppo.com/cn/' }
+},
+
+/* ========== 小米 18 Pro 巴黎全球发布（2026-11-17）新增 ========== */
+
+{
+  name: '后置副屏首次出海：不翻转即看通知 / 后置自拍取景',
+  product: 'labs',
+  phones: ['mi18proglobal'],
+  desc: '小米 18 Pro 系列在 11/17 巴黎全球发布会上首次把后置副屏带到国际市场（上代 17 Pro 副屏仅限中国）；副屏可用于后置主摄自拍取景、免翻转查看通知与实时信息，背面面板设计同步更新。',
+  note: '副屏要立住，必须找到主屏做不到的独占场景——后置自拍取景、外卖进度常显、通知速览都是高频刚需。如果只当第二个时钟用，用户新鲜两天就关掉。做形态创新时先列「独占场景清单」再决定硬件。',
+  source: { kind: 'launch', label: '发布会 · 小米 18 Pro 全球', href: 'reports/mi18proglobal.html', url: 'https://www.techturco.com/en/phones/turkey-launch-date-announced-for-xiaomi-18-pro-and-104113' }
+},
+{
+  name: '隐私显示屏：公共场合的信息遮蔽',
+  product: 'labs',
+  phones: ['mi18proglobal'],
+  desc: '小米 18 Pro 全球版加入隐私显示技术，配合 OLED LTPO 120Hz 面板，可在公共场合限制侧向视角的信息可见性，减少旁人窥屏风险。',
+  note: '隐私屏是「低成本、高可感知」的功能：不改变交互逻辑，只在显示层做视角控制。自有产品若在通知、密码输入、支付码场景做定向遮蔽，用户价值直接且容易演示；要注意左右视角与亮度损失需实测调校。',
+  source: { kind: 'launch', label: '发布会 · 小米 18 Pro 全球', href: 'reports/mi18proglobal.html', url: 'https://www.gsmoutlook.com/?p=5325' }
+},
+
+/* ========== 系统更新 · 2026-11 新增 ========== */
+
+{
+  name: 'iOS 27.2 照片 SynthID 隐形水印',
+  product: 'gallery',
+  brands: ['apple'],
+  desc: 'iOS/iPadOS/macOS/visionOS 27.2 起，照片 App 的 Clean Up（清理）、Extend（扩展）、Spatial Reframing（空间重构）以及 Image Playground、Image Wand 这五项生成式工具编辑或生成的图像，会嵌入肉眼不可见的 SynthID 水印；普通裁剪、旋转、调曝光、滤镜不生成新画面，不在标记范围。可用 synthid.com 查验，27.2 之前的旧图不会被补标。',
+  note: '边界划得很讲究：不是「修过的图」都打标，而是「被生成式 AI 改过画面」的才打标——抹掉一个路人就进另一类别。自有产品若做 AI 修图，值得跟进行业水印标准以便溯源；同时要在 UI 里说明覆盖范围，避免用户误以为所有编辑都被标记。',
+  source: { kind: 'update', label: '系统更新 · iOS 27.2', href: 'updates/apple-ios27.html', url: 'https://support.apple.com/zh-cn/149076' }
+},
+{
+  name: 'iOS 27.2 共享相簿：说明 / 评论 / 防重复 / 过期提醒',
+  product: 'gallery',
+  brands: ['apple'],
+  desc: 'iOS 27.2 的「照片」共享相簿新增编辑说明与评论、避免重复添加照片，并可在相簿过期前显示提醒，让参与者及时保存重要照片和视频。',
+  note: '共享相簿的痛点从来不是「能不能建」，而是「照片散、重复多、过期没通知」。这四项都是小改动但对家庭/旅行共享场景很实在——自有产品做共享相册时，应把去重、到期提醒、评论放在功能清单前列，而不是先堆 AI 特效。',
+  source: { kind: 'update', label: '系统更新 · iOS 27.2', href: 'updates/apple-ios27.html', url: 'https://support.apple.com/zh-cn/149076' }
+},
+{
+  name: 'iOS 27.2 Siri AI 新增五语种（中/欧仍受限）',
+  product: 'assistant',
+  brands: ['apple'],
+  desc: 'iOS 27.2 为 Siri AI 新增法语、日语、韩语、葡萄牙语、西班牙语支持；但中国大陆与欧盟地区仍无法使用全套 AI 能力。',
+  note: '语言扩张看得到，但地区合规是硬约束：中国大陆与欧盟拿不到全套能力，说明 AI 助手的可用性地图比语言列表更值得关注。自有产品出海时，应先按地区拆功能矩阵，别把「已支持某语言」等同于「该地区全功能可用」。',
+  source: { kind: 'update', label: '系统更新 · iOS 27.2', href: 'updates/apple-ios27.html', url: 'https://cj.sina.cn/articles/view/3173100602/bd21ac3a00101jqzc' }
+},
+{
+  name: 'iOS 27.2 自拍年龄验证',
+  product: 'labs',
+  brands: ['apple'],
+  desc: 'iOS 27.2 新增自拍年龄验证选项：无需身份证或信用卡，通过多角度面部采集，在本地加私有云完成年龄判断，采集的自拍在核验完成后立即删除不留存。',
+  note: '用「一次性生物特征 + 本地优先 + 核验即删」替代证件验证，是隐私设计上的聪明取舍。做这类功能要把数据生命周期写进产品说明：采集了什么、存多久、何时删，比算法准确率更能建立信任。',
+  source: { kind: 'update', label: '系统更新 · iOS 27.2', href: 'updates/apple-ios27.html', url: 'https://cj.sina.cn/articles/view/3173100602/bd21ac3a00101jqzc' }
+},
+{
+  name: 'HyperOS 4 录音机时间轴大纲 + 静音跳过',
+  product: 'recorder',
+  brands: ['xiaomi'],
+  desc: 'HyperOS 4 全球版录音机新增时间轴大纲（快速跳转到重点段落）、标记要点 AI 摘要、会议/通用模板，以及播放时自动跳过静音段；修复部分场景转写失败。EEA 版本参考 OS4.0.7.0.XFREUXM。',
+  note: '录音机最有价值的不是「转成文字」，而是「让我不用听完整段」——时间轴大纲 + 静音跳过直接命中这个需求。做录音应用应把「定位重点」当作一级功能，转写只是其底座；长会议的静音段占比往往很高，跳过能显著缩短回听时间。',
+  source: { kind: 'update', label: '系统更新 · HyperOS 4', href: 'updates/xiaomi-hyperos3.html', url: 'https://www.tgoop.com/MIUIUpdatesTracker/48506' }
+},
+{
+  name: 'HyperOS 4 记事本录音实时转写 + 模板化摘要',
+  product: 'notes',
+  brands: ['xiaomi'],
+  desc: 'HyperOS 4 全球版记事本支持录音实时转写与自动摘要，提供会议、访谈、课堂、通用模板生成结构化笔记；可导入本地音频与图片，自动把内容整理成 AI 笔记。',
+  note: '把「录音—转写—结构化」放进记事本而不是独立录音 App，减少了用户在不同应用间搬运内容的成本。模板化（会议/访谈/课堂）是关键：同样的转写引擎，套不同模板才输出可直接使用的结果，这点比「支持多少语言」更影响留存。',
+  source: { kind: 'update', label: '系统更新 · HyperOS 4', href: 'updates/xiaomi-hyperos3.html', url: 'https://www.91mobiles.com/hub/xiaomi-hyperos-4-schedule-released-globally/' }
+},
+{
+  name: 'HyperOS 4 相册扫描/滑动提速与拍摄地点推荐',
+  product: 'gallery',
+  brands: ['xiaomi'],
+  desc: 'HyperOS 4 相册图片扫描与滑动速度官方称最高提升 90%，修复地图显示错误与保存图片失败；相机新增拍摄地点推荐（识别附近位置并一键导航到拍摄点）、斜边测量精度优化。',
+  note: '大图库的「秒开、秒滑」是相册最容易被低估的体验指标——用户未必说得出来，但卡顿一次就想换 App。拍摄地点推荐则是把「出片位置」变成可复用的创作资产，适合在自有相机的地点页做成可收藏、可导航的清单。',
+  source: { kind: 'update', label: '系统更新 · HyperOS 4', href: 'updates/xiaomi-gallery.html', url: 'https://www.91mobiles.com/hub/xiaomi-hyperos-4-schedule-released-globally/' }
+},
+{
+  name: '三星相册 Google 存储同步 + 释放空间',
+  product: 'gallery',
+  brands: ['samsung'],
+  desc: '11/10 起三星为部分 One UI 9 设备开放 Gallery 与 Google 存储同步：同一三星账户 + Google 账户即可跨 Galaxy 手机/平板访问照片视频；「释放空间」在同步后移除本机原图、保留相册缩略图。15GB 免费空间与 Gmail/Drive/Photos 共用，按市场与机型分批启用。',
+  note: '「同步后删原图」是个风险与收益并存的设计：省空间很实在，但用户必须清楚「本机已无原图、看原图要联网」。做这类功能要在确认弹窗里明确后果并保留一键回下载入口，否则断网时用户会以为照片丢了。',
+  source: { kind: 'update', label: '系统更新 · 三星相册', href: 'updates/samsung-gallery.html', url: 'https://www.gatebase.cloud/zh/news/detail/samsung-gallery-adds-google-storage-sync-for-access-across-galaxy-devices-25546618' }
+},
+{
+  name: 'One UI 9 相册 AI 截图分类与关键词搜索',
+  product: 'gallery',
+  brands: ['samsung'],
+  desc: 'One UI 9 相册在 Screenshots 中把截图按二维码、收据、登机牌等可点击类别自动归类，并支持关键词搜索；状态栏新增蓝色隐私指示器提示正在共享位置的 App，点按直达权限管理。',
+  note: '相册里的「凭证类截图」是高频刚需但长期被当作普通图片堆着。按二维码/收据/登机牌自动分类，把相册变成轻量信息库——自有产品可考虑先做「支付码/取件码/票据」三类，识别准确率和离线可用性是成败关键。',
+  source: { kind: 'update', label: '系统更新 · One UI 9', href: 'updates/samsung-oneui9-beta.html', url: 'https://ua.news/cn/dovkolo-svitu/samsung-poshiriuie-one-ui-9-na-bilshe-pristroyiv-iz-novimi-shi-funktsiiami-engadget' }
+},
+{
+  name: 'ColorOS 17 AI 修图师：一句话修图',
+  product: 'gallery',
+  brands: ['oppo'],
+  desc: 'ColorOS 17 相册内置 AI 修图师，输入一句话即可复刻参考图风格或消除背景路人，保留 2K 画质与 HDR，不会过度磨皮；用自研达芬奇视觉理解大模型，无需跳转第三方修图 App。',
+  note: '「一句话修图」的价值在降低操作门槛，但要守住两条底线：不牺牲画质（2K/HDR 保留）和不把人修失真（避免磨皮糊五官）。自有产品做对话式修图，建议把「改了什么」以可撤销的步骤呈现，让用户能回退而不是只能重来。',
+  source: { kind: 'update', label: '系统更新 · ColorOS 17', href: 'updates/oppo-coloros17.html', url: 'https://www.sina.cn/news/detail/5363070467576981.html' }
+},
+{
+  name: 'ColorOS 17 一站式 AI 笔记与 AI 闪记',
+  product: 'notes',
+  brands: ['oppo'],
+  desc: 'ColorOS 17 的 AI 笔记支持写作、录音、拍照扫描、视频链接导入，能生成结构化速览图并导出多种格式；一键闪记新增取件码、联系人信息与演唱会抢票时间（取餐码功能累计使用超 10 亿次），小布建议覆盖 700+ 生活场景做主动提醒。',
+  note: 'AI 笔记真正的差异化是「收集—整理—导出」闭环，而不是单条记录多好看。一键闪记把取餐码/取件码这类「用完就找不到的信息」做成系统级入口，是使用频次极高的小功能——自有产品做备忘录时，这类高频碎片信息值得单独开一类。',
+  source: { kind: 'update', label: '系统更新 · ColorOS 17', href: 'updates/oppo-coloros17.html', url: 'https://www.toutiao.com/a7705014241836859940' }
+},
+{
+  name: 'ColorOS 17 小窗自由缩放 + 一次性权限授权',
+  product: 'labs',
+  brands: ['oppo'],
+  desc: 'ColorOS 17 小窗模式支持拖拽四角任意缩放、贴边后折叠成小气泡不遮挡主屏，侧边手势可自定义打开指定 App/扫一扫/录音；权限新增「一次性授权」（退出 App 后自动收回），隐私替身从通讯录/相册扩展到短信与日程。',
+  note: '小窗自由缩放解决的是「边看边聊」场景里尺寸不合适的老问题，贴边气泡是让小窗真正「不打扰」的关键。一次性授权则是权限管理里少见的实用增量——对陌生 App 只给一次权限，比复杂的权限说明更能保护用户。',
+  source: { kind: 'update', label: '系统更新 · ColorOS 17', href: 'updates/oppo-coloros17.html', url: 'https://m.toutiao.com/article/7708430119357923883' }
 }
 
 ]

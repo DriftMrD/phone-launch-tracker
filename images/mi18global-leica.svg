@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+<defs><linearGradient id="miG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6900"/><stop offset="1" stop-color="#ff5722"/></linearGradient><linearGradient id="leica" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4161c"/><stop offset="1" stop-color="#ff3b30"/></linearGradient></defs>
+<rect width="1200" height="700" fill="#1a1614"/>
+
+<circle cx="470" cy="350" r="170" fill="#201714" stroke="url(#miG)" stroke-width="4"/>
+<circle cx="470" cy="350" r="100" fill="#0d0b0a" stroke="#c4161c" stroke-width="3"/>
+<circle cx="470" cy="350" r="44" fill="url(#leica)" opacity="0.85"/>
+<circle cx="730" cy="350" r="170" fill="#201714" stroke="url(#miG)" stroke-width="4"/>
+<circle cx="730" cy="350" r="100" fill="#0d0b0a" stroke="#c4161c" stroke-width="3"/>
+<circle cx="730" cy="350" r="44" fill="url(#leica)" opacity="0.85"/>
+<text x="600" y="640" font-size="34" fill="#ff9a5c" font-weight="500" text-anchor="middle" font-family="Arial, sans-serif" opacity="1">徕卡联合调校 · 双 2 亿像素影像系统</text>
+
+</svg>

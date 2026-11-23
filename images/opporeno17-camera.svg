@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+<defs><linearGradient id="oppoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a9c2d"/><stop offset="1" stop-color="#7fffd4"/></linearGradient><linearGradient id="oppoDark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1210"/><stop offset="1" stop-color="#13251d"/></linearGradient></defs>
+<rect width="1200" height="700" fill="#0b1210"/>
+
+<circle cx="600" cy="350" r="240" fill="#101d18" stroke="#1a9c2d" stroke-width="2"/>
+<circle cx="600" cy="350" r="170" fill="none" stroke="#7fffd4" stroke-width="1" opacity="0.3"/>
+[(460, 250, '50MP'), (740, 250, '50MP'), (460, 450, '50MP'), (740, 450, '50MP')]
+<text x="600" y="665" font-size="32" fill="#7fffd4" font-weight="500" text-anchor="middle" font-family="Arial, sans-serif" opacity="1">全焦段超清四主摄 · Pro 版 2 亿像素主摄</text>
+</svg>
