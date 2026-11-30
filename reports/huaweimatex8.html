@@ -1,425 +1,1044 @@
 <!DOCTYPE html>
+<!-- insight-report -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>华为 Mate X8 大折叠发布会报告 · 手机发布会追踪器</title>
+<title>华为 Mate X8 及全场景发布会报告 · 竞品洞察</title>
 <style>
-  :root {
-    --bg: #0a0612;
-    --surface: #0e0819;
-    --card: #120a1f;
-    --card-hover: #1a0e2b;
-    --border: #241338;
-    --border-light: #432563;
-    --text: #f3ecf7;
-    --text-secondary: #b7a6cb;
-    --text-muted: #8878a1;
-    --red: #c4161c;
-    --purple: #7b2ff7;
-    --gold: #d4a853;
-    --star: #c9b6ff;
-    --grad-accent: linear-gradient(135deg, #c4161c 0%, #7b2ff7 55%, #d4a853 120%);
-    --font-sans: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
-    --font-serif: Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
-  }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: var(--font-sans);
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.75;
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-  }
-  .report-page { max-width:900px; margin:0 auto; padding:0 40px 110px; position:relative; }
+/* ══════════════════════════════════════════════
+   设计系统 · 取自 HarmonyOS 7 官网实测令牌
+   品牌绿 #CF0A2C / 毛玻璃 blur(20px) / 圆角 20-24px / 胶囊 100px
+   ══════════════════════════════════════════════ */
+:root{
+  --ink:#000000E6; --ink-2:#0009; --ink-3:#86868B; --ink-4:#B9B9BE;
+  --bg:#FFFFFF; --bg-soft:#F7F6F3; --bg-deep:#000000;
+  --line:rgba(0,0,0,.08); --line-2:rgba(0,0,0,.14);
+  --green:#CF0A2C; --green-mid:#A30824; --green-deep:#7A0619;
+  --green-tint:rgba(207,10,44,.09); --green-tint-2:rgba(207,10,44,.15);
+  /* 纯正橙：用于「延伸思考」图标与其圆点。绿色直接用标题栏高亮那支 --green(#CF0A2C) */
+  --orange:#FF7A00; --orange-tint:rgba(255,122,0,.16);
+  /* 圆点/图标底色：实色降到 80% 不透明度，压一压过亮 */
+  --green-soft:rgba(207,10,44,.75); --orange-soft:rgba(255,122,0,.7);
+  --r-l:24px; --r-m:20px; --r-s:14px; --r-pill:100px;
+  --shadow:0 1px 2px rgba(0,0,0,.04), 0 12px 40px -18px rgba(0,0,0,.22);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;scroll-padding-top:96px;}
+body{
+  font-family:"HarmonyOS Sans SC","HarmonyOS Sans",-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.85;
+  -webkit-font-smoothing:antialiased;font-size:16px;letter-spacing:.005em;
+}
+::selection{background:var(--green);color:#fff;}
+img,video{display:block;max-width:100%;}
+.wrap{max-width:1120px;margin:0 auto;padding:0 40px;}
+@media(max-width:640px){.wrap{padding:0 22px;}}
 
-  /* ===== HERO ===== */
-  .hero {
-    position:relative; min-height:86vh; display:flex; flex-direction:column;
-    justify-content:center; align-items:center; text-align:center;
-    padding:80px 40px 70px; margin:0 -40px; overflow:hidden;
-    background:
-      radial-gradient(1px 1px at 12% 18%, rgba(201,182,255,.85), transparent),
-      radial-gradient(1px 1px at 24% 62%, rgba(212,168,83,.7), transparent),
-      radial-gradient(1px 1px at 38% 12%, rgba(201,182,255,.6), transparent),
-      radial-gradient(1px 1px at 63% 24%, rgba(255,255,255,.55), transparent),
-      radial-gradient(1px 1px at 78% 68%, rgba(201,182,255,.75), transparent),
-      radial-gradient(1px 1px at 88% 30%, rgba(212,168,83,.6), transparent),
-      radial-gradient(1px 1px at 7% 80%, rgba(201,182,255,.5), transparent),
-      radial-gradient(ellipse 72% 56% at 50% 34%, rgba(123,47,247,.19) 0%, transparent 62%),
-      radial-gradient(ellipse 50% 42% at 84% 60%, rgba(196,22,28,.15) 0%, transparent 60%),
-      radial-gradient(ellipse 40% 32% at 16% 72%, rgba(212,168,83,.08) 0%, transparent 60%),
-      linear-gradient(180deg, #0a0612 0%, #120a22 52%, #0a0612 100%);
-  }
-  .hero::before {
-    content:''; position:absolute; inset:0; pointer-events:none;
-    background:repeating-linear-gradient(0deg,transparent,transparent 68px,rgba(201,182,255,.022) 68px,rgba(201,182,255,.022) 69px);
-  }
-  .hero::after {
-    content:''; position:absolute; bottom:0; left:0; right:0; height:260px;
-    background:linear-gradient(to top, var(--bg), transparent); z-index:1;
-  }
-  .hero > * { position:relative; z-index:2; }
-  .hero-eyebrow {
-    font-size:12px; letter-spacing:.24em; text-transform:uppercase;
-    color:var(--gold); border:1px solid rgba(212,168,83,.34); border-radius:100px;
-    padding:9px 22px; margin-bottom:38px; background:rgba(212,168,83,.07);
-    font-weight:700;
-  }
-  .hero-title {
-    font-family:var(--font-serif); font-size:clamp(46px,7.5vw,86px); line-height:1.08;
-    letter-spacing:-.02em; margin-bottom:24px; font-weight:800;
-    background:linear-gradient(135deg,#ffffff 0%,#d4a853 20%,#c9b6ff 44%,#7b2ff7 70%,#c4161c 100%);
-    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
-    filter:drop-shadow(0 0 30px rgba(123,47,247,.28));
-  }
-  .hero-sub { font-size:clamp(16px,2.2vw,21px); color:var(--text-secondary); max-width:680px; margin:0 auto 42px; }
-  .chips { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; max-width:780px; }
-  .chip {
-    font-size:13px; padding:9px 17px; border-radius:9px;
-    background:rgba(123,47,247,.10); border:1px solid var(--border-light); color:var(--star);
-  }
-  .chip b { color:var(--gold); font-weight:700; }
-  .hero-hint { margin-top:56px; font-size:12px; letter-spacing:.16em; color:var(--text-muted); }
+#progress{position:fixed;top:0;left:0;height:2px;background:var(--green);width:0;z-index:300;transition:width .1s linear;}
 
-  /* ===== BENTO ===== */
-  .bento { display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:14px; margin:0 0 82px; }
-  .bento-main {
-    grid-column:1 / -1; padding:32px 34px; border-radius:20px;
-    background:linear-gradient(135deg,rgba(196,22,28,.14),rgba(123,47,247,.09) 55%,rgba(212,168,83,.05));
-    border:1px solid var(--border-light);
-    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
-  }
-  .bento-main .b-kicker { font-size:12px; letter-spacing:.18em; color:var(--gold); text-transform:uppercase; font-weight:700; }
-  .bento-main h2 { font-family:var(--font-serif); font-size:29px; margin:12px 0 10px; font-weight:700; line-height:1.35; }
-  .bento-main p { color:var(--text-secondary); font-size:15px; }
-  .bento-cell {
-    padding:24px; border-radius:16px;
-    background:linear-gradient(135deg,rgba(255,255,255,.045),rgba(123,47,247,.06));
-    border:1px solid var(--border); transition:.25s;
-    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
-  }
-  .bento-cell:hover { background:var(--card-hover); border-color:var(--border-light); transform:translateY(-3px); }
-  .bento-cell .num { font-family:var(--font-serif); font-size:36px; color:var(--gold); line-height:1; font-weight:800; }
-  .bento-cell .lbl { font-size:13px; color:var(--text-secondary); margin-top:10px; }
+/* ── 标题栏：毛玻璃 ── */
+.nav{position:sticky;top:0;z-index:200;
+  background:rgba(255,255,255,.68);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid rgba(0,0,0,.06);}
+.nav-inner{max-width:1120px;margin:0 auto;padding:0 40px;height:62px;display:flex;align-items:center;gap:6px;}
+@media(max-width:640px){.nav-inner{padding:0 22px;gap:2px;}.brand{margin-right:12px;}
+  .nav-links{min-width:0;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;}
+  .nav-links::-webkit-scrollbar{display:none;}
+  .nav-links>a,.has-sub>a{padding:8px 10px;font-size:12.5px;}}
+.brand{font-weight:800;font-size:14.5px;letter-spacing:-.01em;color:var(--ink);margin-right:auto;white-space:nowrap;text-decoration:none;}
+.brand i{font-style:normal;color:var(--green-mid);}
+.nav-links{display:flex;align-items:center;gap:2px;}
+.nav-links>a,.has-sub>a{display:flex;align-items:center;gap:5px;
+  color:var(--ink-2);text-decoration:none;font-size:13.5px;font-weight:600;
+  padding:8px 15px;border-radius:var(--r-pill);transition:all .22s var(--ease);white-space:nowrap;}
+.nav-links>a:hover,.has-sub:hover>a{background:var(--green);color:#FFFFFF;}
+.nav-links>a.on,.has-sub>a.on{background:var(--green);color:#FFFFFF;}
+.has-sub{position:relative;}
+.has-sub>a .chev{width:8px;height:8px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;
+  transform:rotate(45deg) translateY(-1px);transition:transform .25s var(--ease);opacity:.5;}
+.has-sub:hover>a .chev{transform:rotate(225deg) translateY(-1px);}
+/* 悬停展开的子菜单 */
+.sub{position:absolute;top:calc(100% + 10px);left:50%;
+  transform:translateX(-50%) translateY(-8px) scale(.97);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:all .26s var(--ease);
+  background:rgba(255,255,255,.82);
+  -webkit-backdrop-filter:saturate(180%) blur(24px);
+  backdrop-filter:saturate(180%) blur(24px);
+  border:1px solid rgba(255,255,255,.7);border-radius:var(--r-m);
+  box-shadow:var(--shadow);padding:8px;min-width:196px;}
+.sub::before{content:"";position:absolute;top:-12px;left:0;right:0;height:12px;}
+.has-sub:hover .sub{opacity:1;visibility:visible;pointer-events:auto;
+  transform:translateX(-50%) translateY(0) scale(1);}
+/* 靠右侧的父项（如「舆情反馈」）：子菜单改为右对齐，窄窗口下也不会顶出视口 */
+.has-sub.sub-end>.sub{left:auto;right:0;transform:translateY(-8px) scale(.97);}
+.has-sub.sub-end:hover>.sub{transform:translateY(0) scale(1);}
+.sub a{display:block;padding:10px 16px;border-radius:var(--r-s);color:var(--ink-2);
+  text-decoration:none;font-size:13.5px;font-weight:600;transition:all .18s;}
+.sub a:hover{background:rgba(0,0,0,.05);color:var(--ink);}
+.sub a.on{color:var(--green-deep);background:var(--green-tint);}
 
-  /* ===== CHAPTER ===== */
-  .chapter { margin:0 0 92px; }
-  .chapter-badge { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
-  .chapter-dot { width:9px; height:9px; border-radius:50%; background:var(--grad-accent); box-shadow:0 0 18px rgba(123,47,247,.65); }
-  .chapter-num { font-family:var(--font-serif); font-size:20px; color:var(--gold); font-weight:700; }
-  .chapter-kicker { font-size:11px; letter-spacing:.2em; color:var(--text-muted); text-transform:uppercase; }
-  .chapter-title { font-family:var(--font-serif); font-size:clamp(32px,5vw,46px); font-weight:700; line-height:1.2; margin-bottom:18px; letter-spacing:-.01em; }
-  .chapter-lead { font-size:16px; color:var(--text-secondary); max-width:760px; margin-bottom:34px; }
+/* ── 题记 ── */
+.hero{background:radial-gradient(78% 76% at 50% 26%, #3D0B14 0%, #0A0506 68%);color:#fff;
+  padding:92px 0 76px;position:relative;overflow:hidden;}
+.hero-tag{display:inline-block;background:var(--green);color:#FFFFFF;
+  font-size:11.5px;font-weight:800;letter-spacing:1.8px;
+  padding:7px 16px;border-radius:var(--r-pill);margin-bottom:30px;}
+.hero h1{font-size:clamp(32px,5.4vw,62px);font-weight:800;letter-spacing:-2.6px;
+  color:#fff;line-height:1.12;margin:0 0 18px;}
+.hero-sub{font-size:clamp(17px,2.4vw,26px);font-weight:400;letter-spacing:-.3px;
+  color:rgba(255,255,255,.7);margin:0;}
 
-  /* ===== FEAT ===== */
-  .feat {
-    display:grid; grid-template-columns:52px 1fr; gap:20px;
-    padding:26px 0; border-top:1px solid var(--border);
-  }
-  .feat:last-child { border-bottom:1px solid var(--border); }
-  .feat-no { font-family:var(--font-serif); font-size:26px; color:var(--gold); opacity:.75; }
-  .feat-tag { display:inline-block; font-size:11px; letter-spacing:.1em; color:#150a10; background:var(--gold); padding:3px 10px; border-radius:5px; margin-bottom:9px; font-weight:700; }
-  .feat-tag.alt { background:var(--red); color:#fff; }
-  .feat h3 { font-family:var(--font-serif); font-size:23px; font-weight:700; margin-bottom:10px; line-height:1.4; }
-  .feat p { color:var(--text-secondary); font-size:15px; }
+/* ── 章节 ── */
+section{padding:77px 0 39px;border-bottom:1px solid var(--line);}
+section.sec-soft{background:var(--bg-soft);}
+section.sec-dark{background:#000;color:rgba(255,255,255,.8);border-bottom:none;}
 
-  /* ===== FIGURES ===== */
-  .r-fig { margin:30px 0; }
-  .r-fig img {
-    width:100%; border-radius:16px; border:1px solid var(--border);
-    cursor:zoom-in; display:block; transition:.25s;
-  }
-  .r-fig img:hover { border-color:var(--border-light); }
-  .r-fig figcaption { font-size:12px; color:var(--text-muted); margin-top:11px; text-align:center; letter-spacing:.03em; }
-  .r-cols { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:30px 0; }
-  .r-cols figure { margin:0; }
-  .r-cols img { width:100%; border-radius:14px; border:1px solid var(--border); cursor:zoom-in; display:block; }
-  .r-cols figcaption { font-size:12px; color:var(--text-muted); margin-top:9px; text-align:center; }
 
-  /* ===== NOTES ===== */
-  .note-c, .note-a {
-    padding:24px 28px; border-radius:14px; margin:26px 0; font-size:15px;
-    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
-  }
-  .note-c { background:rgba(212,168,83,.07); border:1px solid rgba(212,168,83,.26); border-left:3px solid var(--gold); }
-  .note-a { background:rgba(196,22,28,.07); border:1px solid rgba(196,22,28,.26); border-left:3px solid var(--red); }
-  .note-c b, .note-a b { display:block; margin-bottom:8px; font-size:13px; letter-spacing:.08em; color:var(--gold); }
-  .note-a b { color:#ff818a; }
-  .note-c p, .note-a p { color:var(--text-secondary); }
 
-  /* ===== TAKEAWAYS ===== */
-  .takeaway { display:grid; grid-template-columns:12px 1fr; gap:18px; padding:18px 0; border-bottom:1px solid var(--border); }
-  .takeaway:last-of-type { border-bottom:none; }
-  .takeaway-dot { width:10px; height:10px; border-radius:50%; margin-top:9px; background:var(--gold); box-shadow:0 0 14px rgba(212,168,83,.5); }
-  .takeaway h3 { font-family:var(--font-serif); font-size:20px; font-weight:700; margin-bottom:6px; }
-  .takeaway p { color:var(--text-secondary); font-size:15px; }
+.sec-head h2{font-size:clamp(30px,4.2vw,46px);font-weight:800;letter-spacing:-1.6px;color:var(--ink);line-height:1.2;}
+.sec-head .lead{font-size:16px;color:var(--ink-3);margin-top:14px;max-width:720px;text-wrap:pretty;}
+section.sec-dark .sec-head h2{color:#fff;}
+section.sec-dark .sec-head .lead{color:rgba(255,255,255,.5);}
 
-  .page-footer {
-    margin-top:80px; padding-top:28px; border-top:1px solid var(--border);
-    text-align:center; font-size:13px; color:var(--text-muted); line-height:2;
-  }
+/* ── 核心洞察高亮块 ── */
+.core{background:var(--green-tint);border-radius:var(--r-l);padding:46px 50px 48px;}
+@media(max-width:640px){.core{padding:34px 26px 36px;}}
+.core h2{font-size:clamp(26px,3.6vw,38px);font-weight:800;letter-spacing:-1.4px;
+  color:var(--ink);line-height:1.25;margin:6px 0 26px;}
+.core-list{list-style:none;margin:0;padding:0;}
+.core-list li{position:relative;padding-left:30px;margin-bottom:20px;
+  font-size:15.5px;line-height:2;color:var(--ink-2);}
+.core-list li:last-child{margin-bottom:0;}
+.core-list li::before{content:"";position:absolute;left:0;top:13px;
+  width:9px;height:9px;border-radius:50%;background:var(--green);}
+.core-list li b{color:var(--ink);font-weight:800;}
 
-  /* ===== LIGHTBOX ===== */
-  .lightbox {
-    position:fixed; inset:0; z-index:9999; background:rgba(5,3,11,.94);
-    display:none; align-items:center; justify-content:center; cursor:zoom-out; backdrop-filter:blur(10px);
-  }
-  .lightbox.show { display:flex; }
-  .lightbox img { max-width:92vw; max-height:88vh; border-radius:10px; }
+/* ── 两条主线（备用） ── */
+.axis-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:0 0 60px;}
+@media(max-width:860px){.axis-grid{grid-template-columns:1fr;}}
+.axis{border-radius:var(--r-l);padding:40px 42px 36px;background:var(--bg-soft);position:relative;overflow:hidden;}
+.axis::after{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;
+  background:radial-gradient(circle, var(--green-tint-2) 0%, transparent 68%);}
+.axis-dark{background:#000;color:rgba(255,255,255,.76);}
+.axis-dark::after{background:radial-gradient(circle, rgba(207,10,44,.2) 0%, transparent 68%);}
+.axis-no{font-size:11.5px;font-weight:800;letter-spacing:2.6px;color:var(--green-mid);margin-bottom:12px;}
+.axis h3{font-size:clamp(34px,4.6vw,50px);font-weight:800;letter-spacing:-2px;color:var(--ink);margin-bottom:18px;line-height:1.08;position:relative;}
+.axis-dark h3{color:#fff;}
+.axis p{font-size:14.5px;line-height:1.95;margin-bottom:22px;position:relative;}
+.axis-chain{padding-top:20px;border-top:1px solid var(--line-2);font-size:13px;line-height:2.15;color:var(--ink-2);position:relative;}
+.axis-dark .axis-chain{border-top-color:rgba(255,255,255,.16);color:rgba(255,255,255,.6);}
+.axis-chain span{display:block;}
+.axis-chain span b{color:var(--green-deep);font-weight:700;}
+.axis-dark .axis-chain span b{color:var(--green);}
 
-  @media (max-width: 720px) {
-    .report-page { padding:0 20px 80px; }
-    .hero { min-height:78vh; padding:64px 20px 56px; margin:0 -20px; }
-    .chips { gap:7px; }
-    .chip { font-size:11px; padding:7px 12px; }
-    .bento { grid-template-columns:1fr 1fr; gap:10px; }
-    .bento-main { grid-column:1 / -1; padding:24px; }
-    .bento-cell { padding:18px; }
-    .bento-cell .num { font-size:28px; }
-    .feat { grid-template-columns:34px 1fr; gap:12px; }
-    .feat h3 { font-size:19px; }
-    .r-cols { grid-template-columns:1fr; }
-    .chapter { margin-bottom:70px; }
-  }
+/* ── 亮点分组 ── */
+.hgroup{padding-top:46px;}
+.hgroup:first-of-type{padding-top:0;}
+
+
+
+
+
+
+/* ── 总结卡（官网风格：软底 + 大圆角，无竖线）── */
+
+
+
+
+
+
+
+
+
+/* ── 亮点 ── */
+
+.hl:first-of-type{border-top:none;padding-top:0;}
+
+
+
+
+.hl>p{font-size:14.8px;line-height:2;margin:14px 0;}
+.hl .off b{color:var(--ink-2);font-weight:700;}
+
+/* ── 原话背书 ── */
+/* ── 数据 ── */
+/* 警告：不要自创组件。
+   用户明确否掉过在核心洞察顶部加一条四格大数字条（100+ / 1000+ / …），原话是「凑数的数字直接干掉」。
+   数据写进洞察条目的句子里（要点前置，别堆三连数字枚举），需要并排时用升级一览的表。
+   加任何参考实现里没有的 class 之前，先 grep 这个文件确认它是否真的存在。 */
+
+/* ── 媒体 ── */
+figure{margin:0;}
+
+
+.mgrid{display:grid;gap:26px;margin:30px 0;}
+.mgrid.c2{grid-template-columns:1fr 1fr;}
+/* 2×2 四图（比例各异的卡片）：c2 里只要有竖版就会被 .mgrid.c2:has() 改成 flex 横排，
+   要严格两列得用 quad，并且选择器带 div. 提权（:has 的权重是 0,3,1） */
+div.mgrid.c2.quad{display:grid;grid-template-columns:1fr 1fr;gap:26px 24px;justify-items:center;}
+div.mgrid.c2.quad > figure{width:100%;max-width:520px;justify-self:center;}
+@media(max-width:640px){
+  div.mgrid.c2.quad{grid-template-columns:1fr;}
+  div.mgrid.c2.quad > figure{max-width:100%;}
+}
+/* 中文里夹型号对（「HyperOS 3 与 HyperOS 4」）时包一层，避免 balance 把它劈开 */
+.nw{white-space:nowrap;}
+.mgrid.c3{grid-template-columns:repeat(3,1fr);}
+@media(max-width:760px){.mgrid.c2,.mgrid.c3{grid-template-columns:1fr;}}
+.fig-media{border-radius:var(--r-m);overflow:hidden;background:transparent;line-height:0;}
+/* 圆角处漏黑边：容器底是深色、子元素是白底图/SVG 时，抗锯齿会在四角透出一道深色。
+   给子元素同半径 + 容器底改成透明，只在有 video 时保留深色底（避免首帧白闪）。 */
+.fig-media:has(video){background:transparent;}
+
+
+
+.fig-media img,.fig-media video{width:100%;height:100%;object-fit:contain;}
+/* 视频不要自己加圆角：容器已 overflow:hidden，视频圆角会与裁剪路径产生抗锯齿缝，
+   在深色区看起来就是一道黑边。视频靠 scale 溢出到裁剪边界即可。 */
+.fig-media img{border-radius:inherit;}
+figure.narrow{max-width:520px;margin-left:auto;margin-right:auto;}
+
+/* ── 引用 ── */
+
+.vts{display:inline-block;font-family:"SF Mono",Menlo,monospace;font-size:11px;font-weight:700;
+  color:var(--green-deep);background:var(--green-tint);border-radius:6px;padding:2px 8px;margin-left:8px;white-space:nowrap;}
+
+/* ── 表格 ── */
+.tbl-wrap{overflow-x:auto;margin:28px 0;}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:680px;}
+th{text-align:left;font-weight:800;color:var(--ink);padding:14px;font-size:12.5px;letter-spacing:.4px;
+  border-bottom:2px solid var(--ink);white-space:nowrap;background:transparent;}
+td{padding:15px 14px;border-bottom:1px solid var(--line);color:var(--ink-2);vertical-align:top;line-height:1.8;}
+td.k{font-weight:700;color:var(--ink);}
+
+/* ── 升级一览表：表头与首列居中，单元格内容上下居中 ── */
+#c3 table th{text-align:center;}
+#c3 table td{vertical-align:middle;}
+#c3 table td.k{text-align:center;}
+
+/* ── 提示 ── */
+.tip{border-radius:var(--r-m);padding:24px 28px;margin:28px 0;font-size:14.5px;line-height:1.95;max-width:940px;}
+.tip-w{background:#FFF7EC;color:#7A4A00;}
+.tip-w b{color:#8F5600;}
+.tip-g{background:var(--green-tint);color:var(--green-deep);}
+.tip-g b{color:var(--green-deep);}
+
+footer{padding:0 0 68px;background:#000;color:rgba(255,255,255,.42);font-size:12.5px;line-height:1.95;}
+footer b{color:rgba(255,255,255,.8);}
+/* 正文与免责之间的收尾线（无线中文字），并让免责块在「线—页底」之间上下居中 */
+.fin{display:flex;padding:0 0 69px;}
+.fin i{flex:1;height:1px;background:rgba(255,255,255,.14);}
+/* 免责文案居中，句号处不再强制断行 */
+.disc{text-align:center;max-width:820px;margin:0 auto;}
+.disc-note{text-align:center;margin-bottom:10px;color:rgba(255,255,255,.62);font-weight:600;}
+
+/* ── 深色章节内部 ── */
+section.sec-dark .vts{color:#7FB0FF;background:rgba(207,10,44,.18);}
+section.sec-dark table th{color:#fff;border-bottom-color:rgba(255,255,255,.5);}
+section.sec-dark table td{color:rgba(255,255,255,.74);border-bottom-color:rgba(255,255,255,.1);}
+section.sec-dark table td.k{color:#fff;}
+section.sec-dark .pq{color:rgba(255,255,255,.9);}
+section.sec-dark .tip-w{background:rgba(255,255,255,.06);color:rgba(255,255,255,.8);}
+section.sec-dark .tip-w b{color:#fff;}
+section.sec-dark .tip-g{background:rgba(207,10,44,.12);color:rgba(255,255,255,.86);}
+section.sec-dark .tip-g b{color:var(--green);}
+section.sec-dark .voice{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);}
+
+.voice{border:1px solid var(--line);border-radius:var(--r-m);padding:30px 32px 28px;margin:22px 0;background:var(--bg);}
+.vhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px;}
+.vname{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.3px;}
+section.sec-dark .vname{color:#fff;}
+.vtag{font-size:12.5px;color:var(--ink-3);}
+.voice p{font-size:14.5px;line-height:1.95;}
+/* ── 4.1 每条评价下方的完整视频（与短切片一样参与滚动自动播放）── */
+.voice .vfull{margin:26px 0 0;}
+.voice .vfull .fig-media{border-radius:var(--r-s);background:#0A0D0B;}
+.voice .vfull figcaption{margin-top:10px;}
+
+
+/* ── 层级序号：一律在标题上方，无横线 ── */
+
+
+
+
+
+
+/* ── 亮点标题：绿序号在上，绿色副文案跟在标题后不换行 ── */
+
+
+
+.hl-w{display:inline-block;white-space:nowrap;margin-left:14px;vertical-align:3px;
+  font-size:13px;font-weight:700;color:var(--green-deep);background:var(--green-tint);
+  border-radius:var(--r-pill);padding:4px 13px;letter-spacing:0;}
+
+/* ── 总结块：洞察总结 + 延伸思考 ── */
+
+
+
+
+
+
+
+
+
+
+/* ── 分组标题与洞察卡片：保持亲密距离 ── */
+
+
+
+/* ── 策略示意（两栏对照）── */
+.diagram{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:28px 0;max-width:920px;}
+@media(max-width:760px){.diagram{grid-template-columns:1fr;}}
+.dpanel{background:#fff;border-radius:var(--r-m);padding:20px 22px 14px;}
+.dpanel-hl{background:var(--green-tint);box-shadow:inset 0 0 0 1.5px rgba(0,197,85,.34);}
+section:not(.sec-soft) .dpanel{background:var(--bg-soft);}
+.dtitle{font-size:12.5px;font-weight:800;letter-spacing:.06em;color:var(--ink-3);margin-bottom:12px;}
+.dpanel-hl .dtitle{color:var(--green-deep);}
+.dsvg{width:100%;height:auto;display:block;}
+.dtxt{font-size:13px;font-weight:700;fill:#8A908D;}
+.dtxt2{font-size:13px;font-weight:800;fill:#7A0619;}
+.dsub{font-size:12.5px;font-weight:600;fill:#A3A8A6;}
+.dsub2{font-size:12.5px;font-weight:700;fill:#00894A;}
+
+
+/* ── 同排媒体按真实比例分配宽度：高度一致、无黑边 ── */
+
+
+
+
+
+/* ── 同排媒体按真实比例分配宽度：高度一致，且框与内容同比（无黑边）── */
+.fig-media{aspect-ratio:var(--ar,1.78);}
+.mgrid.fit{display:flex;gap:24px;align-items:flex-start;margin:30px 0;}
+@media(max-width:760px){.mgrid.fit{flex-direction:column;}}
+.mgrid.fit > figure{flex-grow:var(--ar,1.78);flex-shrink:1;flex-basis:0;min-width:0;}
+/* 竖向媒体窄屏单列时居中：flex 交叉轴不拉伸，figure 会被 figcaption 宽度牵着走并贴左 */
+@media(max-width:760px){
+  .mgrid > figure[style*="--ar:0.4"]{width:min(100%,236px);justify-self:center;margin-left:auto;margin-right:auto;}
+  .mgrid.fit{align-items:center;}
+  .mgrid.fit > figure:not([style*="--ar:0.4"]){width:100%;}
+}
+
+
+/* ── 一级标题：镂空数字与标题同排 ── */
+.sec-head{display:block;margin-bottom:31px;}
+.sec-ttl{min-width:0;}
+@media(max-width:640px){.sec-head{margin-bottom:36px;}}
+
+/* ── 二 / 三级标题：序号同排、同字号、同色 ── */
+.ghead{display:block;}
+.gno{font:inherit;color:inherit;margin-right:12px;font-variant-numeric:tabular-nums;}
+.hl-h{display:block;}
+.hl-n{font:inherit;color:inherit;margin-right:12px;font-variant-numeric:tabular-nums;}
+
+/* ── 三级亮点的分割线为虚线 ── */
+.hl{margin:31px 0;padding-top:34px;border-top:1px dashed var(--line-2);}
+.hl:first-of-type{border-top:none;padding-top:0;}
+
+/* ── 标题本体样式（序号与标题同字号同色，所以序号用 font:inherit）── */
+h3.ghead{font-size:clamp(24px,3.2vw,34px);font-weight:800;letter-spacing:-1.2px;color:var(--ink);line-height:1.3;}
+h4.hl-h{font-size:clamp(19px,2.3vw,23px);font-weight:800;letter-spacing:-.7px;color:var(--ink);line-height:1.5;}
+section.sec-dark h3.ghead,
+section.sec-dark h4.hl-h{color:#fff;}
+
+/* ── 媒体框内的内联 SVG（架构图）── */
+.fig-media svg{width:100%;height:100%;display:block;border-radius:inherit;}
+/* 视频微微放大，避免圆角处露出底色细缝 */
+.fig-media video{transform:scale(1.012);transform-origin:center;}
+/* ── 架构图文字 ── */
+
+
+
+
+
+
+
+/* ── 架构图文字 ── */
+.dh{font-size:17px;font-weight:800;fill:#14181A;letter-spacing:-.2px;}
+.dtag{font-size:12px;font-weight:700;fill:#B0B6B3;}
+.dtag2{font-size:11px;font-weight:700;fill:#CF0A2C;}
+.dc{font-size:13.5px;font-weight:600;fill:#7C858A;}
+.dk{font-size:15px;font-weight:800;fill:#7A0619;}
+.dk2{font-size:12.5px;font-weight:700;fill:#A30824;}
+.dd{font-size:12.5px;font-weight:600;fill:#86868B;}
+.dg{font-size:12px;font-weight:700;fill:#CF0A2C;}
+
+/* ── 洞察卡片：白底、无内部分割线、编号圆点上下居中 ── */
+.sum{background:#FFFFFF;border:1px solid var(--line);border-radius:var(--r-m);
+  padding:34px 38px 36px;margin:26px 0;}
+@media(max-width:640px){.sum{padding:26px 22px 28px;}}
+
+.sum ol{list-style:none;counter-reset:sumitem;margin:0;padding:0;}
+
+.sum ol li:last-child{margin-bottom:0;}
+
+
+
+/* ── 洞察卡片 ── */
+.sum-h{font-size:16.5px;font-weight:800;letter-spacing:.01em;color:var(--ink);margin:0 0 20px;
+  display:flex;align-items:center;gap:12px;}
+/* 洞察总结 / 延伸思考 前的图标：挂在伪元素上，纯装饰。
+   放在 DOM 外，既不会被编辑器改到，也不会随保存写回源码。 */
+.sum-h::before{content:"";flex:0 0 auto;width:17px;height:17px;
+  background-repeat:no-repeat;background-position:center;background-size:17px 17px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1.25 1.25 21.5 21.5' fill='none' stroke='%231F6BFF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.2'/%3E%3Ccircle cx='12' cy='12' r='4.6'/%3E%3Ccircle cx='12' cy='12' r='1.6' fill='%231F6BFF' stroke='none'/%3E%3C/svg%3E");}
+/* 卡片里第二个小标题固定是「延伸思考」：与上文留安全距离，图标换灯泡、圆点换橙色。
+   圆点跟着自己所属的小标题走——洞察总结一组保持绿色，延伸思考一组才是橙色。 */
+.sum .sum-h:not(:first-child){margin-top:36px;}
+.sum .sum-h:not(:first-child)+ol li::before{background:var(--orange-soft);color:#FFFFFF;}
+.sum .sum-h:not(:first-child)::before{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1.25 -0.2 21.5 21.5' fill='none' stroke='%23FF7A00' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 13.6c.2-1.1.7-1.8 1.5-2.6 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 7.5c0 1.3.5 2.6 1.5 3.5.8.8 1.3 1.5 1.5 2.6'/%3E%3Cpath d='M9 16.6h6'/%3E%3Cpath d='M10 19.9h4'/%3E%3C/svg%3E");}
+/* 条目用「块级 + 绝对定位圆点」，不用 flex：
+   flex 会把 <b>标签：</b> 与后面的正文拆成两个子项，一旦标签没被包进同一个 span
+   （比如粘贴进来的内容），正文就被挤成独立一列，换行位置也跟着错位。
+   块级流里无论怎么拆，都按同一段文字连续排版。 */
+.sum ol li{position:relative;padding-left:29px;margin-bottom:11px;
+  font-size:14.5px;line-height:1.9;color:var(--ink);}
+.sum ol li:last-child{margin-bottom:0;}
+.sum ol li::before{counter-increment:sumitem;content:counter(sumitem);
+  position:absolute;left:0;top:5px;
+  width:17px;height:17px;border-radius:50%;background:var(--green-soft);color:#FFFFFF;
+  font-size:10.5px;font-weight:600;display:flex;align-items:center;justify-content:center;
+  line-height:1;}
+.sum ol li b{color:var(--ink);font-weight:800;white-space:nowrap;}
+
+/* ── 一级标题序号：SVG 描边镂空数字（-webkit-text-stroke 在高分屏会把「2」画坏）──
+   数字改用等宽数字字体 Tahoma：0–9 前进宽度一致，且各字形墨迹宽度也基本一致
+   （01 的墨迹右缘 77.59 / 04 的 80.19，差 2.6 单位），01–04 看起来同宽、间隙也一致。
+   macOS 的 Menlo / Monaco 零点带斜杠、Menlo 点状零，都不能用；Tahoma 零点干净。
+   Tahoma 64px 墨迹：asc 47.47 / desc 0.97 → 高 48.44；最宽 04 的 right 80.19、left −2.44 → 墨迹宽 82.63。
+   viewBox = 墨迹框四周各留 3 单位给描边 → 88.63 × 54.44。
+   含描边的可视化高 48.44 + 2.5 = 50.94，令 50.94s = 标题墨迹 42.87 → s = 0.8416。
+   盒高 54.44s = 45.81px = 0.996em；盒底低于基线 4.78 + 1.75s = 6.25px = 0.136em。
+   间隙：盒宽 74.6px ≈ 两个数字，右留白仅 2.5px，故 margin-right .52em 时
+   墨迹右缘到标题的空白 ≈ 26–29px，约一个数字宽度。
+   序号文本 letter-spacing 必须归零——h2 的 -1.6px 会让「04」两个字贴在一起。 */
+.sec-num{display:inline-block;height:.996em;vertical-align:-.136em;margin-right:.52em;}
+.svgnum{font-size:64px;font-weight:800;fill:none;stroke:var(--green);stroke-width:2.5;letter-spacing:0;
+  font-variant-numeric:tabular-nums;
+  font-family:Tahoma,Verdana,-apple-system,"PingFang SC",Arial,sans-serif;}
+
+/* ── 媒体说明：一行、居中、与素材对齐 ── */
+figcaption{font-size:12.5px;color:var(--ink-3);margin-top:12px;line-height:1.6;text-align:center;}
+
+/* ── 引用：去竖线，左上右下双引号，斜体 ── */
+
+
+
+
+/* ── 引用：绿色竖线，线高与文案等高，文案斜体 ── */
+.pq{position:relative;margin:26px 0;padding:0 0 0 22px;border-left:none;
+  font-size:15.5px;font-style:italic;color:var(--ink);line-height:2;}
+/* 上下各让出半个行距，竖线高度 = 文案墨迹高度（单行 = 1em，多行随行数增长） */
+.pq::before{content:"";position:absolute;left:0;top:.5em;bottom:.5em;width:2px;
+  border-radius:1px;background:var(--green);}
+
+/* ══════════════════════════════════════════════
+   编辑模式（浮标注入，不参与写回）
+   ══════════════════════════════════════════════ */
+/* ── 静态快照警告（编辑不会写回时显示） ── */
+#snap-warn{position:fixed;left:0;right:0;top:0;z-index:500;display:none;
+  background:#B3261E;color:#fff;font-size:13.5px;line-height:1.7;font-weight:600;
+  padding:11px 22px;text-align:center;box-shadow:0 2px 14px rgba(0,0,0,.28);}
+#snap-warn.on{display:block;}
+#snap-warn b{font-weight:800;}
+#snap-warn code{font-family:"SF Mono",Menlo,monospace;font-size:12.5px;
+  background:rgba(255,255,255,.18);padding:2px 7px;border-radius:5px;margin:0 3px;}
+#snap-warn .x{position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  cursor:pointer;font-size:17px;opacity:.75;padding:2px 8px;}
+#snap-warn .x:hover{opacity:1;}
+body.snap-warned{padding-top:52px;}
+
+/* ── 草稿恢复条（有未保存草稿时出现） ── */
+/* 位置放在导航栏（62px）下方，避免压住菜单 */
+#draft-bar{position:fixed;left:50%;top:74px;transform:translate(-50%,-160%);z-index:520;
+  display:flex;align-items:center;gap:10px;max-width:min(92vw,760px);
+  background:#1F2937;color:#fff;font-size:13px;font-weight:600;line-height:1.6;
+  padding:10px 14px 10px 18px;border-radius:14px;
+  box-shadow:0 10px 30px -12px rgba(0,0,0,.62);transition:transform .28s var(--ease);}
+#draft-bar.on{transform:translate(-50%,0);}
+#draft-bar .txt{flex:1;min-width:0;}
+#draft-bar button{font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;
+  border:none;border-radius:100px;padding:6px 14px;transition:background .16s;}
+#draft-bar #draft-restore{background:var(--green);color:#fff;}
+#draft-bar #draft-restore:hover{background:var(--green-mid);}
+#draft-bar #draft-drop{background:rgba(255,255,255,.14);color:rgba(255,255,255,.85);}
+#draft-bar #draft-drop:hover{background:rgba(255,255,255,.24);}
+body.snap-warned #draft-bar{top:126px;transform:translate(-50%,-160%);}
+body.snap-warned #draft-bar.on{transform:translate(-50%,0);}
+@media(max-width:640px){#draft-bar{font-size:12px;padding:9px 10px 9px 13px;gap:7px;}
+  #draft-bar button{padding:5px 11px;font-size:12px;}}
+
+#ed-ui{position:fixed;right:26px;bottom:26px;z-index:400;display:flex;gap:10px;align-items:center;}
+#ed-ui button{font-family:inherit;font-size:13.5px;font-weight:700;letter-spacing:.01em;cursor:pointer;
+  border:none;border-radius:100px;padding:12px 24px;background:#fff;color:var(--ink);
+  box-shadow:0 2px 10px rgba(0,0,0,.16),0 14px 36px -14px rgba(0,0,0,.5);
+  transition:transform .18s var(--ease),box-shadow .18s var(--ease),background .18s;}
+#ed-ui button:hover{transform:translateY(-1px);}
+#ed-ui button.primary{background:var(--green);color:#fff;}
+#ed-ui button#ed-bold{font-weight:800;padding:12px 17px;}
+#ed-ui button#ed-bold.on{background:#111;color:#fff;}
+#ed-ui button[hidden]{display:none;}
+#ed-hint{position:fixed;left:26px;bottom:26px;z-index:400;max-width:400px;
+  background:rgba(18,20,19,.93);color:rgba(255,255,255,.9);font-size:12.5px;line-height:1.75;
+  padding:12px 16px;border-radius:14px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}
+#ed-hint b{color:var(--green);font-weight:700;}
+#ed-hint[hidden]{display:none;}
+#ed-toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,12px);z-index:410;
+  background:rgba(18,20,19,.94);color:#fff;font-size:13.5px;font-weight:600;
+  padding:12px 22px;border-radius:100px;opacity:0;pointer-events:none;max-width:80vw;
+  transition:opacity .22s var(--ease),transform .22s var(--ease);}
+#ed-toast.on{opacity:1;transform:translate(-50%,0);}
+#ed-toast.bad{background:#B3261E;}
+html.editing [data-eid]{cursor:text;}
+html.editing [data-eid]:hover{outline:1px dashed rgba(207,10,44,.55);outline-offset:3px;border-radius:3px;}
+html.editing [data-eid][contenteditable="true"]{outline:2px solid var(--green);outline-offset:4px;
+  border-radius:3px;background:rgba(207,10,44,.07);}
+html.editing li[data-eid]{position:relative;}
+/* 删除按钮不能放在 contenteditable 的条目内部：Chromium 会把输入的文字塞进紧邻的
+   按钮文本节点，保存时随按钮一起被清理掉。改为放在条目外、紧跟条目做绝对定位。 */
+html.editing ol[data-sid]{position:relative;}
+.ed-del{position:absolute;right:-30px;top:0;width:20px;height:20px;padding:0;border:none;
+  border-radius:50%;background:rgba(0,0,0,.30);color:#fff;font-size:0;line-height:0;
+  display:flex;align-items:center;justify-content:center;box-sizing:border-box;
+  font-family:-apple-system,"PingFang SC",system-ui,sans-serif;
+  cursor:pointer;opacity:0;transition:opacity .16s;}
+.ed-del svg{display:block;}
+.ed-del.on,.ed-del:hover,.ed-del:focus{opacity:1;}
+.ed-del:hover{background:#B3261E;}
+@media(max-width:640px){
+  #ed-ui{right:16px;bottom:16px;}#ed-hint{display:none;}
+  #ed-ui button{padding:10px 18px;font-size:12.5px;}
+}
+
+/* ══════════════════════════════════════════════════════
+   移动端 / 平板适配
+   断点：≤760 平板竖及以下（对照表转堆叠卡片）、≤640 手机
+   桌面（>1024）与平板横（768–1024）保持原排版不变
+   ══════════════════════════════════════════════════════ */
+
+/* ── ≤760：两张对照表不再横向滚动，改为逐条堆叠 ── */
+@media(max-width:760px){
+  .tbl-wrap{overflow-x:visible;margin:22px 0;}
+  table{min-width:0;}
+  table,thead,tbody,tr,th,td{display:block;width:auto;}
+  thead{display:none;}
+  tr{border-bottom:1px solid var(--line);padding:16px 0;}
+  tr:first-child{padding-top:0;}
+  tr:last-child{border-bottom:none;padding-bottom:0;}
+  td{border-bottom:none;padding:0;text-align:left!important;}
+  /* 升级一览：维度当小标题，两代各带一个标签 */
+  #c3 td.k{font-size:15.5px;font-weight:800;color:var(--ink);margin-bottom:2px;}
+  #c3 td:nth-child(2),#c3 td:nth-child(3){margin-top:12px;line-height:1.85;}
+  #c3 td:nth-child(2)::before,#c3 td:nth-child(3)::before{
+    display:block;font-size:11.5px;font-weight:700;letter-spacing:.03em;
+    color:var(--ink-3);margin:0 0 4px;}
+  #c3 td:nth-child(2)::before{content:"HarmonyOS 6";}
+  #c3 td:nth-child(3)::before{content:"HarmonyOS 7";}
+  /* 用户评价：赞数与出处并成一行元信息，评论正文另起一行 */
+  #c4 tr{border-bottom-color:rgba(255,255,255,.12);display:flex;flex-wrap:wrap;gap:4px 10px;}
+  #c4 td{flex:0 0 auto;}
+  #c4 td:nth-child(1){order:1;font-weight:800;color:var(--green);}
+  #c4 td:nth-child(3){order:1;font-size:12.5px;color:var(--ink-3);align-self:center;}
+  #c4 td:nth-child(2){order:2;flex:1 0 100%;line-height:1.9;}
+}
+
+/* ── ≤640：手机 ── */
+@media(max-width:640px){
+  /* 竖向留白整体收一档：大间距多收、小间距少收，保持分组的呼吸感，
+     但不再让节与节之间空出近两屏高度（原 96+96=192px 的死白） */
+  /* 与桌面同一逻辑：把缝挪到本节一侧，使「灰底→h2」= 「导语→2.1」 */
+  section{padding:70px 0 42px;}
+  .sec-head{margin-bottom:22px;}
+  .hgroup{padding-top:30px;}
+  .hl{margin:28px 0;padding-top:20px;}
+  .sum{margin:20px 0;}
+  .voice{margin:16px 0;}
+  .mgrid{margin:22px 0;gap:18px;}
+  .pq{margin:20px 0;}
+  .tbl-wrap{margin:18px 0;}
+  .sum-h{margin-bottom:14px;}
+  .sum .sum-h:not(:first-child){margin-top:26px;}
+  .voice .vfull{margin-top:20px;}
+  .hero{padding-bottom:52px;}
+  /* 小标题副文案：放得下就同排，放不下自然换行 */
+  .hl-w{display:inline-block;margin:6px 0 0 10px;white-space:normal;vertical-align:2px;max-width:100%;}
+  /* 卡片与引用块的内边距收一档 */
+  .voice{padding:22px 20px 20px;border-radius:14px;}
+  .hl{margin:40px 0;padding-top:26px;}
+  .hgroup{padding-top:48px;}
+  .fig-media{border-radius:14px;}
+  .stat,.step{padding:20px;}
+  /* 顶部大标题：字距收紧会在小字号下糊在一起，放开一点 */
+  .hero h1{letter-spacing:-1.2px;}
+  .hero-sub{letter-spacing:0;}
+  /* 表格字号略降，行紧凑些 */
+  table{font-size:13.5px;}
+  th,td{padding:12px;}
+  /* 页脚：免责块在「收尾线—页底」之间上下居中 */
+  footer{padding-bottom:56px;}
+  .fin{padding:0 0 56px;}
+}
+
+/* ── 中英文切换 ── */
+.lang-btn{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  min-width:44px;height:28px;padding:0 11px;border:1px solid var(--line);border-radius:999px;
+  background:transparent;color:var(--ink-3);font:inherit;font-size:12.5px;font-weight:700;letter-spacing:.02em;
+  cursor:pointer;transition:color .18s var(--ease),border-color .18s var(--ease);}
+.lang-btn:hover{color:var(--ink);border-color:var(--ink-3);}
+.lang-btn:focus{outline:none;}
+.lang-btn:focus-visible{outline:2px solid var(--green);outline-offset:2px;}
+html.editing .lang-btn{display:none;}
+@media(max-width:640px){.lang-btn{min-width:42px;height:26px;padding:0 10px;font-size:12px;}}
+</style>
+<style>
+/* table baseline */
+.tbl-wrap{overflow:auto;margin:28px 0;border:1px solid var(--line);border-radius:var(--r-m);}
+.tbl-wrap table{width:100%;border-collapse:collapse;font-size:14px;}
+.tbl-wrap th,.tbl-wrap td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.7;}
+.tbl-wrap th{background:var(--bg-soft);font-weight:700;}
+.tbl-wrap tr:last-child td{border-bottom:none;}
+.sec-ttl{display:flex;align-items:center;gap:14px;}
+.sec-num{width:48px;height:48px;flex:none;}
+.svgnum{fill:none;stroke:var(--green);stroke-width:2.2;font-size:28px;font-weight:800;font-family:inherit;}
+.ghead{font-size:clamp(24px,3.2vw,34px);font-weight:800;letter-spacing:-1.2px;margin:0 0 8px;display:flex;align-items:baseline;gap:12px;}
+.gno{color:var(--green-mid);font-size:.62em;letter-spacing:0;}
+.hl{margin:31px 0;padding-top:8px;border-top:1px dashed var(--line-2);}
+.hl-h{font-size:clamp(19px,2.3vw,23px);font-weight:800;letter-spacing:-.7px;display:flex;gap:12px;align-items:flex-start;}
+.hl-n{color:var(--green-mid);font-size:.78em;}
+.sum{background:#fff;border:1px solid var(--line);border-radius:var(--r-l);padding:28px 32px;margin:28px 0 8px;}
+.sum-h{font-weight:800;margin-bottom:10px;}
+.voice{border:1px solid rgba(255,255,255,.14);border-radius:var(--r-l);padding:28px 32px;margin:22px 0;}
+.vhead{display:flex;gap:10px;align-items:center;margin-bottom:12px;}
+.vtag{font-size:11px;font-weight:800;letter-spacing:1px;padding:4px 10px;border-radius:100px;background:rgba(207,10,44,.2);color:#FFB3BE;}
+.vname{font-weight:700;color:#fff;}
+.fin{margin-top:36px;font-size:12.5px;color:rgba(255,255,255,.45);}
+figure{--ar:1.7778;}
+.fig-media{aspect-ratio:var(--ar);}
+code{font-size:.92em;}
 </style>
 </head>
+
 <body>
 
-<div class="report-page">
+<div id="progress"></div>
+<nav class="nav"><div class="nav-inner">
+  <a class="brand" href="../index.html">华为 Mate X8 <i>发布会报告</i></a>
+  <div class="nav-links">
+    <a href="#s1" class="on">01 洞察</a>
+    <a href="#s2">02 功能</a>
+    <a href="#s3">03 变化</a>
+    <a href="#s4">04 原话</a>
+  </div>
+</div></nav>
 
-  <section class="hero">
-    <div class="hero-eyebrow">2026.11.24 下午 · 华为 Mate X8 及全场景新品发布会</div>
-    <h1 class="hero-title">华为 Mate X8<br>大折叠，做成主力机</h1>
-    <p class="hero-sub">Mate X 系列第八代大折叠旗舰，主打「更大、更薄、更强」。展开 4.2mm、内屏 8.2 英寸，配上首发虚拟触控板——华为这次要解决的不是「折起来能看」，而是「展开后天天能用」。</p>
-    <div class="chips">
-      <span class="chip">第八代大折叠 · <b>更大 / 更薄 / 更强</b></span>
-      <span class="chip">外屏 <b>6.54″</b> · 内屏 <b>8.2″</b></span>
-      <span class="chip">展开 <b>4.2mm</b> · 折叠 <b>8.95mm</b></span>
-      <span class="chip">麒麟 <b>9050 Pro</b> · 性能 <b>+31%</b></span>
-      <span class="chip"><b>四卡三待</b> · 大折叠首发</span>
-      <span class="chip"><b>¥12999</b> 起 · <b>12/4</b> 开售</span>
-    </div>
-    <div class="hero-hint">SCROLL TO EXPLORE ↓</div>
-  </section>
+<header class="hero"><div class="wrap">
+  <div class="hero-tag">WEEKLY BASELINE · 2026.11.30</div>
+  <h1 data-eid="e1">HUAWEI Mate X8 及全场景<br>新品发布会周度基线</h1>
+  <p class="hero-sub" data-eid="e2">锦系外观 · 双屏抗反 · 磁控展平 · 睿影 Z10 · 逻辑折叠 τ · 大屏 AI · 售价开售 · 同场 Mate 90 Air</p>
+</div></header>
 
-  <section class="bento">
-    <div class="bento-main">
-      <div class="b-kicker">核心结论 / EXECUTIVE SUMMARY</div>
-      <h2>平整、轻薄、单手可操作——大折叠的三道坎，这次一起迈过去</h2>
-      <p>Mate X8 的升级不是把屏幕做大，而是把大屏长板变成日常可用：三段式高强钢支撑 + 磁控展平解决「久用不平」，4.2mm 展开 / 8.95mm 折叠解决「厚重」，虚拟触控板解决「单手够不到」。余承东在现场给出两个坐标：华为折叠手机国内市场份额 70%，大折叠全球发货量突破 1200 万——大折叠正在从尝鲜走向主力机。</p>
+<section id="s1"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-ttl">
+      <svg class="sec-num" viewBox="0 0 48 48" aria-hidden="true"><text class="svgnum" x="4" y="36">01</text></svg>
+      <h2 data-eid="e3">核心洞察</h2>
     </div>
-    <div class="bento-cell"><div class="num">4.2mm</div><div class="lbl">展开态厚度，华为史上最薄大折叠（折叠态 8.95mm）</div></div>
-    <div class="bento-cell"><div class="num">8.2″</div><div class="lbl">内屏；合上外屏 6.54″，握持接近直板旗舰</div></div>
-    <div class="bento-cell"><div class="num">+31%</div><div class="lbl">整机性能较上代；全系麒麟 9050 Pro</div></div>
-    <div class="bento-cell"><div class="num">1200 万</div><div class="lbl">大折叠全球发货量；国内折叠份额 70%（余承东现场数据）</div></div>
-  </section>
+    <p class="lead" data-eid="e4">缺料：无上一版同范围快照（站点旧深色页不算浅色基线）。本轮为第一份浅色图文周度基线。整机发布会任务，未拆包。核对材料：华为官网 Mate X8 / Mate 90 Air 产品页、新华网发布会报道、购买指引。</p>
+  </div>
+  <div class="core">
+    <h2 data-eid="e5">这一场要跟的，是「展平可靠性」和「模块影像生态」，不是再加一颗传感器</h2>
+    <ul class="core-list">
+      <li data-eid="e6"><b>磁控展平把折痕叙事从「更平」推到「可恢复」。</b>三段式高强钢定向顶托 + 超薄磁控复合材料定向磁吸，配套航天级钢叠层与微米级 3D 打印填平，打包成新一代超可靠折叠玄武架构。</li>
+      <li data-eid="e7"><b>睿影 Z10 把大折叠拉进「可外接专业光学」阵营。</b>全系支持 24–240 mm、10 倍连续光学变焦、1 英寸大底模块；模块、手柄、连接壳非标配，需单独购买，且依赖 HOTA。</li>
+      <li data-eid="e8"><b>逻辑折叠 τ + HarmonyOS 7 是整机性能主线。</b>官方写整机性能提升 31%；规格页处理器为麒麟 9050 Pro。大屏交互落点在小艺慧记、虚拟触控板、控显分离与分屏文档，不是泛泛的「AI 助手」口号。</li>
+      <li data-eid="e9"><b>价格带从 12999 元起，12 月 4 日开售。</b>标准版 / 典藏版 / Z10 套装档位清楚；同场 Mate 90 Air 以 6.58 mm / 4999 元起抢轻薄直板位，附录即可，不与折叠主线混写。</li>
+    </ul>
+  </div>
+</div></section>
 
-  <!-- CH01 -->
-  <div class="chapter">
-    <div class="chapter-badge"><span class="chapter-dot"></span><span class="chapter-num">01</span><span class="chapter-kicker">FORM · 形态与平整</span></div>
-    <h2 class="chapter-title">展开 4.2mm：大折叠终于不再「厚重」</h2>
-    <p class="chapter-lead">合上是一台接近直板旗舰的 Pro Max，展开是两块 Pro Max 并排的 8.2 英寸大屏。形态数字之外，这代真正想解决的是折叠屏的老毛病——用久了中间拱起、手感变厚。</p>
+<section id="s2" class="sec-soft"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-ttl">
+      <svg class="sec-num" viewBox="0 0 48 48" aria-hidden="true"><text class="svgnum" x="4" y="36">02</text></svg>
+      <h2 data-eid="e10">功能细节</h2>
+    </div>
+    <p class="lead" data-eid="e11">功能点与限制以华为官网 Mate X8 产品页 / 规格页 / 购买指引为准；开售表述同时核对新华网发布会报道。媒体取自同页对应模块。</p>
+  </div>
 
-    <div class="feat">
-      <div class="feat-no">01</div>
-      <div>
-        <span class="feat-tag">形态</span>
-        <h3>6.54″ 外屏 + 8.2″ 内屏：合上能单手，展开能干活</h3>
-        <p>外屏 6.54 英寸，合上后握持接近直板旗舰，扫码、回消息、刷短视频不必展开；内屏 8.2 英寸，展开相当于两个 Pro Max 并排，分屏、看文档、看视频的视野是实打实的。机身约 237g（雪域白京东页，电商页参数），在这个尺寸段属于可接受范围——但长时间单手举着 8.2 英寸大屏，手腕压力依然存在，它更适合双手或支撑场景。</p>
-      </div>
-    </div>
-    <div class="feat">
-      <div class="feat-no">02</div>
-      <div>
-        <span class="feat-tag alt">平整</span>
-        <h3>三段式高强钢 + 磁控展平：把「久用平整」做成结构能力</h3>
-        <p>内屏采用三段式高强钢支撑结构，并在轴区首创磁控展平技术——引入超薄磁控复合材料与航天级超薄钢叠层，目标是让屏幕在反复开合后依然平整。这是折叠屏最容易被忽视的体验点：新机平整不难，难的是半年后折不折、拱不拱。华为把平整度从「调校」做成「结构 + 材料」的组合，方向是对的；但长期效果仍需时间验证，发布会数据不能替代半年后的实际手感。</p>
-      </div>
-    </div>
-    <div class="feat">
-      <div class="feat-no">03</div>
-      <div>
-        <span class="feat-tag">可靠</span>
-        <h3>玄武架构 + 天工铰链：抗冲击与抗跌落数字</h3>
-        <p>新一代超可靠折叠玄武架构带来内屏抗冲击 +200%、抗跌落 +40%，天工铰链抗冲击 +100%。对大折叠来说，铰链与内屏是最贵的两个部件，这两项提升直接对应维修焦虑。需要注意的是，百分比是相对上代的实验室口径，不等于「摔不坏」；日常仍建议避免沙尘环境反复折叠——轴区异物是折叠屏最常见的物理损伤来源。</p>
-      </div>
-    </div>
+  <div class="hgroup">
+    <h3 class="ghead"><span class="gno">2.1</span> 外观配色：织金云锦 · 钇晶宝石 · 鎏光腰线</h3>
+  </div>
 
-    <div class="r-cols">
-      <figure><img src="../images/matex8-hero.svg" alt="华为 Mate X8 主视觉" onclick="openLightbox(this.src)"><figcaption>Mate X8 主视觉 · 更大 / 更薄 / 更强（本地矢量重绘）</figcaption></figure>
-      <figure><img src="../images/matex8-fold.svg" alt="外屏与内屏形态及厚度对比示意" onclick="openLightbox(this.src)"><figcaption>6.54″ / 8.2″ 双屏 · 4.2mm / 8.95mm 厚度（本地矢量重绘）</figcaption></figure>
+  <div class="hl">
+    <h4 class="hl-h"><span class="hl-n">01</span><span class="hl-w" data-eid="e12">五款锦系配色，织金云锦只落在三色</span></h4>
+    <p data-eid="e13">配色为紫金锦、丹霞锦、青云锦、苍穹黑、雪域白。脚注写明：织金云锦为工艺描述，未用真金；仅紫金锦、丹霞锦、青云锦采用织金云锦工艺。典藏版另有钇晶宝石（非天然宝石）；铰链轴盖新增鎏光腰线。寰宇星环镜头模组延续家族识别。</p>
+    <div class="mgrid c2">
+      <figure style="--ar:2.2857">
+        <div class="fig-media"><img src="../images/huaweimatex8/图片/外观_设计主视觉.jpg" alt="Mate X8 设计主视觉"></div>
+        <figcaption>织金云锦与寰宇星环一体外观</figcaption>
+      </figure>
+      <figure style="--ar:1.7778">
+        <div class="fig-media"><video controls playsinline preload="metadata" poster="../images/huaweimatex8/图片/外观_设计介绍_封面.jpg" src="../images/huaweimatex8/视频/外观_设计介绍.mp4"></video></div>
+        <figcaption>机身设计与织金云锦工艺</figcaption>
+      </figure>
     </div>
-
-    <div class="note-c">
-      <b>值得借鉴 / PRODUCT VIEW</b>
-      <p>折叠屏的体验瓶颈已经从「能不能折」转到「折完之后像不像正常手机」。Mate X8 用磁控展平 + 玄武架构去补结构短板，比单纯把屏幕做大更有价值。对自有产品而言，平整度、铰链寿命、异物防护这类「慢变量」才是长期口碑的来源，值得优先投入。</p>
+    <div class="mgrid c2">
+      <figure style="--ar:1.9059">
+        <div class="fig-media"><img src="../images/huaweimatex8/图片/外观_设计细节_钇晶宝石.jpg" alt="钇晶宝石细节"></div>
+        <figcaption>典藏版钇晶宝石点缀</figcaption>
+      </figure>
+      <figure style="--ar:1.9059">
+        <div class="fig-media"><video controls playsinline preload="metadata" poster="../images/huaweimatex8/图片/外观_设计细节1_封面.jpg" src="../images/huaweimatex8/视频/外观_设计细节1.mp4"></video></div>
+        <figcaption>设计细节动态展示</figcaption>
+      </figure>
+    </div>
+    <div class="mgrid c2">
+      <figure style="--ar:2.0526">
+        <div class="fig-media"><img src="../images/huaweimatex8/图片/外观_配色_紫金锦.jpg" alt="紫金锦配色"></div>
+        <figcaption>紫金锦</figcaption>
+      </figure>
+      <figure style="--ar:2.0526">
+        <div class="fig-media"><img src="../images/huaweimatex8/图片/外观_配色_丹霞锦.jpg" alt="丹霞锦配色"></div>
+        <figcaption>丹霞锦</figcaption>
+      </figure>
+    </div>
+    <div class="mgrid c2">
+      <figure style="--ar:2.0526">
+        <div class="fig-media"><img src="../images/huaweimatex8/图片/外观_配色_青云锦.jpg" alt="青云锦配色"></div>
+        <figcaption>青云锦</figcaption>
+      </figure>
+      <figure style="--ar:2.0526">
+        <div class="fig-media"><img src="../images/huaweimatex8/图片/外观_配色_苍穹黑.jpg" alt="苍穹黑配色"></div>
+        <figcaption>苍穹黑</figcaption>
+      </figure>
+    </div>
+    <div class="mgrid c2">
+      <figure style="--ar:2.0526">
+        <div class="fig-media"><img src="../images/huaweimatex8/图片/外观_配色_雪域白.jpg" alt="雪域白配色"></div>
+        <figcaption>雪域白</figcaption>
+      </figure>
+      <figure style="--ar:1.9059">
+        <div class="fig-media"><img src="../images/huaweimatex8/图片/外观_设计细节_鎏光腰线.jpg" alt="鎏光腰线"></div>
+        <figcaption>铰链轴盖鎏光腰线</figcaption>
+      </figure>
     </div>
   </div>
 
-  <!-- CH02 -->
-  <div class="chapter">
-    <div class="chapter-badge"><span class="chapter-dot"></span><span class="chapter-num">02</span><span class="chapter-kicker">SILICON · 芯片与通信</span></div>
-    <h2 class="chapter-title">麒麟 9050 Pro + 四卡三待：性能与连接一次给足</h2>
-    <p class="chapter-lead">全系麒麟 9050 Pro，配合新一代鸿蒙系统与鸿蒙生态软硬芯云深度协同，整机性能较上代 +31%。通信侧首发四卡三待，这是大折叠品类里第一次出现的能力。</p>
-
-    <div class="feat">
-      <div class="feat-no">04</div>
-      <div>
-        <span class="feat-tag">性能</span>
-        <h3>全系麒麟 9050 Pro：+31% 是可感知的整机提升</h3>
-        <p>Mate X8 全系搭载麒麟 9050 Pro，不再按标准版与 Pro 版做芯片分级。官方口径是整机性能较上代 +31%，配合新一代鸿蒙系统与软硬芯云深度协同。对大折叠而言，性能提升不只是跑分——8.2 英寸大屏上的多任务、分屏、游戏，才是真正吃性能的场景。需要留意的是，+31% 来自官方发布会，实际持续性能还要看散热与系统调度；展开态大面积机身理论上更利于散热，但真机高负载表现仍需上市评测验证。</p>
-      </div>
-    </div>
-    <div class="feat">
-      <div class="feat-no">05</div>
-      <div>
-        <span class="feat-tag alt">通信</span>
-        <h3>四卡三待：2 实体 SIM + 1 eSIM，或 1 实体 SIM + 2 eSIM</h3>
-        <p>这是首款支持四卡三待的大折叠：可选 2 实体 SIM + 1 eSIM，或 1 实体 SIM + 2 eSIM，三卡均可通话、上网、收发短信。对双持多号、跨境出行、直播带货用备用号的用户，这是能把多台手机压成一台的实用能力。坑在于 eSIM 的开通与号码携带在国内仍受运营商流程限制，换机时要把 eSIM 迁移步骤算进成本；另外三卡同时待机会增加功耗，续航敏感用户要有所预期。</p>
-      </div>
-    </div>
-
-    <figure class="r-fig">
-      <img src="../images/matex8-chip.svg" alt="麒麟 9050 Pro 与四卡三待示意" onclick="openLightbox(this.src)">
-      <figcaption>图：麒麟 9050 Pro · 整机性能 +31% · 四卡三待（本地矢量重绘）</figcaption>
-    </figure>
+  <div class="sum">
+    <div class="sum-h" data-eid="e14">板块洞察</div>
+    <p data-eid="e15">外观可跟的是「工艺限定 + 家族符号」：织金云锦三色、钇晶宝石（典藏）、鎏光腰线把东方材质叙事落到可感知细节，而不是只换色卡。</p>
   </div>
 
-  <!-- CH03 -->
-  <div class="chapter">
-    <div class="chapter-badge"><span class="chapter-dot"></span><span class="chapter-num">03</span><span class="chapter-kicker">IMAGING · 影像</span></div>
-    <h2 class="chapter-title">全焦段原生光学 + 后置直播：把镜头对准创作者</h2>
-    <p class="chapter-lead">影像这次不堆「一英寸」这类硬件数字，而是强调全焦段原生光学能力，以及一个非常具体的功能——业界首创后置直播体验。</p>
+  <div class="hgroup">
+    <h3 class="ghead"><span class="gno">2.2</span> 外屏 / 内屏：第二代灵珑屏 · 抗反跃升</h3>
+  </div>
 
-    <div class="feat">
-      <div class="feat-no">06</div>
-      <div>
-        <span class="feat-tag">光学</span>
-        <h3>全焦段原生光学：广角风光、人像肖像、长焦远景</h3>
-        <p>Mate X8 具备全焦段原生光学能力，覆盖广角风光到人像肖像、长焦远景，并且全系支持睿影 Z10 模块相机（可选配）。原生光学的意义在于不靠主摄裁切冒充长焦——焦段之间的画质更连贯。坑点在「可选配」三个字：睿影 Z10 不是标配，想要完整焦段体验需要额外预算，且外接模块带来携带与装卸成本，买了不用是常见结局，建议先明确自己是否真有长焦刚需再决定。</p>
-      </div>
+  <div class="hl">
+    <h4 class="hl-h"><span class="hl-n">02</span><span class="hl-w" data-eid="e16">6.54 外屏 + 8.2 内屏，亮度与抗反同步抬高</span></h4>
+    <p data-eid="e17">外屏 6.54 英寸第二代灵珑屏（3D 四曲双层 OLED），1% APL 峰值亮度宣称 12000 nits；内屏 8.2 英寸超透亮折叠屏，1% APL 峰值 8000 nits，柔性抗反镀膜。新华网写外屏抗反能力提升 70%。规格页：内外屏均为 1–120 Hz LTPO、1440 Hz PWM；外屏分辨率 2444×1132，内屏 2424×2340。典藏版外屏玄武昆仑玻璃，标准版第三代昆仑玻璃。</p>
+    <div class="mgrid c2">
+      <figure style="--ar:1.9059">
+        <div class="fig-media"><img src="../images/huaweimatex8/图片/屏幕_灵珑外屏.jpg" alt="第二代灵珑外屏"></div>
+        <figcaption>第二代灵珑外屏高亮场景</figcaption>
+      </figure>
+      <figure style="--ar:1.7778">
+        <div class="fig-media"><video controls playsinline preload="metadata" poster="../images/huaweimatex8/图片/屏幕_外屏_封面.jpg" src="../images/huaweimatex8/视频/屏幕_外屏.mp4"></video></div>
+        <figcaption>阳光下的外屏显示</figcaption>
+      </figure>
     </div>
-    <div class="feat">
-      <div class="feat-no">07</div>
-      <div>
-        <span class="feat-tag alt">直播</span>
-        <h3>业界首创后置直播：外屏就是监看屏</h3>
-        <p>这是本次影像里最有功能价值的一项：直播时可通过外屏实时查看直播画面，画质更清晰、色彩更真实。对直播、自拍、Vlog 用户是刚需——过去用后置直播只能盲拍或另接监视器，现在合上手机就能在外屏里看构图与色彩。实际好不好用取决于外屏精度、延迟与直播 App 的适配；官方未公布延迟数据，我们不做推测，建议现场试用后再下单。另外，长时间直播的发热与耗电是大屏机型的天然挑战，外接供电更稳妥。</p>
-      </div>
-    </div>
-
-    <figure class="r-fig">
-      <img src="../images/matex8-camera.svg" alt="全焦段光学与后置直播外屏监看示意" onclick="openLightbox(this.src)">
-      <figcaption>图：全焦段原生光学 · 睿影 Z10 可选配 · 后置直播外屏监看（本地矢量重绘）</figcaption>
-    </figure>
-
-    <div class="note-c">
-      <b>值得借鉴 / PRODUCT VIEW</b>
-      <p>影像的差异化从「参数最大」转向「场景最顺」。Mate X8 的后置直播 + 外屏监看是一个明确的功能级创新——它没有改变传感器，却改变了直播这件事的操作方式。自有产品做影像差异化时，优先找这类「用户已经在做、但过程很别扭」的场景，比堆硬件更容易形成口碑。</p>
+    <div class="mgrid c2">
+      <figure style="--ar:1.7778">
+        <div class="fig-media"><video controls playsinline preload="metadata" poster="../images/huaweimatex8/图片/屏幕_内屏_封面.jpg" src="../images/huaweimatex8/视频/屏幕_内屏.mp4"></video></div>
+        <figcaption>室外抗反的内屏观感</figcaption>
+      </figure>
+      <figure style="--ar:2.1818">
+        <div class="fig-media"><img src="../images/huaweimatex8/图片/外观_KV.jpg" alt="Mate X8 KV"></div>
+        <figcaption>展开态大屏主视觉</figcaption>
+      </figure>
     </div>
   </div>
 
-  <!-- CH04 -->
-  <div class="chapter">
-    <div class="chapter-badge"><span class="chapter-dot"></span><span class="chapter-num">04</span><span class="chapter-kicker">INTERACTION · 独占交互与生态</span></div>
-    <h2 class="chapter-title">虚拟触控板：单手够不到的地方，让手过去</h2>
-    <p class="chapter-lead">大折叠最大的交互矛盾是屏幕大、手不够长。Mate X8 首发的虚拟触控板把远端操作区域映射到单手可触达位置；配合控显分离，展开态还能变掌上游戏机。</p>
+  <div class="sum">
+    <div class="sum-h" data-eid="e18">板块洞察</div>
+    <p data-eid="e19">屏幕竞争点是「双屏同时抬亮度 + 抗反」，且玻璃方案在标准版 / 典藏版分档。对标时要分开写两档外屏材料，不能只抄峰值尼特。</p>
+  </div>
 
-    <div class="feat">
-      <div class="feat-no">08</div>
-      <div>
-        <span class="feat-tag">交互</span>
-        <h3>虚拟触控板：把远端操作搬到手边</h3>
-        <p>虚拟触控板的作用是把屏幕远端的操作区域映射到单手可触达的位置，单手也能操控 8.2 英寸大屏。这在地铁、排队、拎东西等场景下很实用——不用换手、不用调整握姿就能点到对面。潜在坑点是映射区的视觉提示是否足够清楚、是否会与系统手势或其他悬浮控件冲突；这类交互的成败往往在细节，官方未公布跨应用适配清单，实际覆盖范围需真机验证。</p>
-      </div>
-    </div>
-    <div class="feat">
-      <div class="feat-no">09</div>
-      <div>
-        <span class="feat-tag alt">游戏</span>
-        <h3>控显分离：上看游戏大局，下控虚拟手柄</h3>
-        <p>控显分离让屏幕上半部分显示游戏全景大局，下半部分变成虚拟手柄，折叠机变掌上游戏机。相比外接手柄，它省去了携带配件；相比触屏虚拟按键，它把显示与操作分区，视野不被手指遮挡。需要注意这是一项「首发」交互，依赖游戏与系统的适配——主流重度游戏是否都支持、竞技类游戏的触控精度是否足够，需要实测；休闲与策略类游戏会比硬核射击类更受益。</p>
-      </div>
-    </div>
+  <div class="hgroup">
+    <h3 class="ghead"><span class="gno">2.3</span> 磁控展平 · 铰链 · 玄武架构</h3>
+  </div>
 
-    <figure class="r-fig">
-      <img src="../images/matex8-virtualpad.svg" alt="虚拟触控板与控显分离示意" onclick="openLightbox(this.src)">
-      <figcaption>图：虚拟触控板映射 · 控显分离 · 鸿蒙星河互联（本地矢量重绘）</figcaption>
-    </figure>
-
-    <div class="note-a">
-      <b>需要留意 / CAUTION</b>
-      <p>鸿蒙星河互联支持跨系统连接，余承东现场称 iPhone 搭配 Mate X8 双持体验更进一步。需要注意的是，这类跨系统能力通常受系统版本、App 权限与厂商策略影响，实际可用功能以双方系统更新为准。另外如实标注信息缺口：华为折叠主要在国内市场，海外深度吐槽与长期反馈较少，本报告不编造海外用户反馈；所有参数以华为官方发布会为准。</p>
+  <div class="hl">
+    <h4 class="hl-h"><span class="hl-n">03</span><span class="hl-w" data-eid="e20">磁控展平对准中部凹陷与两侧凸起</span></h4>
+    <p data-eid="e21">产品页写超平整柔性大屏：磁控展平技术、三段式高强钢支撑结构、航天级超薄高强钢叠层，搭配微米级 3D 打印填平。新华网补充：三段式结构定向顶托中部凹陷；超薄磁控复合材料定向磁吸恢复，降低两侧凸起。展开约 4.2 mm、折叠约 8.95 mm（不含边框与摄像头凸起）。天工铰链连杆同步，铰链抗冲击宣称提升 100%；内屏超韧复合叠层抗冲击宣称提升 200%。IP58 + IP59。</p>
+    <div class="mgrid c2">
+      <figure style="--ar:1.7778">
+        <div class="fig-media"><video controls playsinline preload="metadata" poster="../images/huaweimatex8/图片/铰链_磁控展平_封面.jpg" src="../images/huaweimatex8/视频/铰链_磁控展平.mp4"></video></div>
+        <figcaption>磁控展平与铰链结构</figcaption>
+      </figure>
+      <figure style="--ar:1.9059">
+        <div class="fig-media"><img src="../images/huaweimatex8/图片/外观_设计细节_织金云锦.jpg" alt="机身与铰链侧视"></div>
+        <figcaption>折叠态侧视与工艺细节</figcaption>
+      </figure>
     </div>
   </div>
 
-  <!-- CH05 -->
-  <div class="chapter">
-    <div class="chapter-badge"><span class="chapter-dot"></span><span class="chapter-num">05</span><span class="chapter-kicker">PRICING · 价格与选购</span></div>
-    <h2 class="chapter-title">¥12999 起：五档配置，2TB 典藏版最后开售</h2>
-    <p class="chapter-lead">价格分两条线：标准版 12+256 为 ¥12999、12+512 为 ¥13999；典藏版 16+512 ¥15999、16+1TB ¥16999、16+2TB ¥20999。预售与开售时间错开，2TB 版最晚。</p>
-
-    <div class="feat">
-      <div class="feat-no">10</div>
-      <div>
-        <span class="feat-tag">价格</span>
-        <h3>标准版与典藏版：差的是内存和身份，不是芯片</h3>
-        <p>全系麒麟 9050 Pro，所以档位差异主要体现在存储与版本定位。12+256 ¥12999 是入门，12+512 ¥13999 多花一千换来一倍存储，对影像与游戏用户更划算；典藏版从 16+512 ¥15999 起，16+1TB ¥16999，顶配 16+2TB ¥20999。选购建议：把大折叠当主力机、会长期留存照片视频的，直接上 512GB 起；只是尝鲜大屏，256GB 版本也能满足。</p>
-      </div>
-    </div>
-    <div class="feat">
-      <div class="feat-no">11</div>
-      <div>
-        <span class="feat-tag alt">开售</span>
-        <h3>时间线：11/24 18:08 预售，12/4 10:08 开售，2TB 版 12/20</h3>
-        <p>11 月 24 日 18:08 开启预售，12 月 4 日 10:08 正式开售；顶配 16+2TB 典藏版要等到 12 月 20 日。想第一时间上手主流配置的用户盯 12/4，想要 2TB 顶配的要多等两周。另外，雪域白为京东在售配色，机身 6200mAh、66W 有线 / 50W 无线来自电商页参数，并非发布会口径，引用时请注明「电商页参数」。</p>
-      </div>
-    </div>
-
-    <figure class="r-fig">
-      <img src="../images/matex8-price.svg" alt="五档价格与开售时间线示意" onclick="openLightbox(this.src)">
-      <figcaption>图：五档价格阶梯 · 11/24 预售 / 12/4 开售 / 12/20 2TB 版开售（本地矢量重绘）</figcaption>
-    </figure>
+  <div class="sum">
+    <div class="sum-h" data-eid="e22">板块洞察</div>
+    <p data-eid="e23">值得跟的是把折痕拆成「中凹 / 侧凸」两套力学解法，再用磁控材料做恢复。单纯宣传更薄，说服力不如这套结构叙事完整。</p>
   </div>
 
-  <!-- CH06 -->
-  <div class="chapter">
-    <div class="chapter-badge"><span class="chapter-dot"></span><span class="chapter-num">06</span><span class="chapter-kicker">KEY TAKEAWAYS · 核心要点</span></div>
-    <h2 class="chapter-title">一句话结论</h2>
-    <div class="takeaway">
-      <div class="takeaway-dot" style="background:#d4a853"></div>
-      <div><h3>大折叠从「能折」走向「能用」</h3><p>展开 4.2mm / 折叠 8.95mm、6.54″ 外屏 + 8.2″ 内屏、约 237g（电商页参数）解决厚重，三段式高强钢 + 磁控展平解决久用平整——这才是日常主力机的前提。</p></div>
+  <div class="hgroup">
+    <h3 class="ghead"><span class="gno">2.4</span> 影像四摄 · 睿影 Z10 模块</h3>
+  </div>
+
+  <div class="hl">
+    <h4 class="hl-h"><span class="hl-n">04</span><span class="hl-w" data-eid="e24">全焦段四摄：主摄分档，红枫第三代</span></h4>
+    <p data-eid="e25">四摄组合：5000 万超高动态主摄 + 5000 万超大光圈潜望长焦 + 4000 万超广角 + 第三代红枫原色摄像头。主摄全系 18EV 超高动态 + LOFIC + 连续可变光圈；标准版传感器 1/1.56"，典藏版 1/1.28"。潜望约 3.5× 光学变焦。另有后置直播：外屏预览弹幕互动（需另行购买磁吸配件）。</p>
+    <div class="mgrid c2">
+      <figure style="--ar:1.6000">
+        <div class="fig-media"><img src="../images/huaweimatex8/图片/影像_四摄主视觉.jpg" alt="影像四摄主视觉"></div>
+        <figcaption>全焦段四摄结构主视觉</figcaption>
+      </figure>
+      <figure style="--ar:1.7778">
+        <div class="fig-media"><video controls playsinline preload="metadata" poster="../images/huaweimatex8/图片/影像_四摄_封面.jpg" src="../images/huaweimatex8/视频/影像_四摄.mp4"></video></div>
+        <figcaption>全焦段四摄成像能力</figcaption>
+      </figure>
     </div>
-    <div class="takeaway">
-      <div class="takeaway-dot" style="background:#c9b6ff"></div>
-      <div><h3>虚拟触控板是最值得单独说的功能</h3><p>把远端操作映射到单手可触达位置，配合控显分离把折叠机变成掌上游戏机；成败在跨应用适配与映射提示等细节，需真机验证。</p></div>
-    </div>
-    <div class="takeaway">
-      <div class="takeaway-dot" style="background:#7b2ff7"></div>
-      <div><h3>性能与通信一次性给足</h3><p>全系麒麟 9050 Pro、整机性能 +31%，四卡三待大折叠首发；eSIM 迁移流程与三卡待机功耗是主要坑点。</p></div>
-    </div>
-    <div class="takeaway">
-      <div class="takeaway-dot" style="background:#c4161c"></div>
-      <div><h3>影像差异化在场景，不在参数</h3><p>全焦段原生光学 + 可选配睿影 Z10，真正亮点是后置直播外屏监看；海外信息缺口如实标注，不编造海外用户反馈。</p></div>
+    <div class="mgrid c2">
+      <figure style="--ar:0.7692">
+        <div class="fig-media"><img src="../images/huaweimatex8/图片/影像_人像样张1.jpg" alt="睿影红枫人像样张"></div>
+        <figcaption>睿影红枫人像样张</figcaption>
+      </figure>
+      <figure style="--ar:1.7778">
+        <div class="fig-media"><video controls playsinline preload="metadata" poster="../images/huaweimatex8/图片/影像_人像_封面.jpg" src="../images/huaweimatex8/视频/影像_人像.mp4"></video></div>
+        <figcaption>红枫人像色彩还原</figcaption>
+      </figure>
     </div>
   </div>
 
-  <footer class="page-footer">
-    <p>手机发布会追踪器 · 华为 Mate X8 深度分析报告<br>
-    数据来源：中国证券网 · 南方+ · 腾讯新闻 · 北京商报（2026-11-30 检索）｜参数以华为官方发布会为准<br>
-    电商页参数（雪域白配色 / 约 237g / 6200mAh / 66W 有线 / 50W 无线）来自京东商品页，非发布会口径</p>
-  </footer>
-</div>
+  <div class="hl">
+    <h4 class="hl-h"><span class="hl-n">05</span><span class="hl-w" data-eid="e26">睿影 Z10：10 倍连续光学变焦，全系可接</span></h4>
+    <p data-eid="e27">全系支持华为睿影 Z10 模块相机：24–240 mm 焦段，10 倍连续光学变焦，最大光圈 F2.0–F4.5，1 英寸大底。摄影摄像需搭配 Mate X8 与模块相机连接壳；模块、专业控制手柄、连接壳非标配，需单独购买；功能需 HOTA 升级。购买指引中，典藏版 + Z10 套装（16GB+1TB 苍穹黑）24499 元，2026-12-30 开售。</p>
+    <div class="mgrid c2">
+      <figure style="--ar:1.6000">
+        <div class="fig-media"><img src="../images/huaweimatex8/图片/影像_Z10模块.jpg" alt="睿影 Z10 模块"></div>
+        <figcaption>睿影 Z10 模块与机身组合</figcaption>
+      </figure>
+      <figure style="--ar:1.7778">
+        <div class="fig-media"><video controls playsinline preload="metadata" poster="../images/huaweimatex8/图片/影像_Z10_封面.jpg" src="../images/huaweimatex8/视频/影像_Z10.mp4"></video></div>
+        <figcaption>Z10 连续光学变焦焦段</figcaption>
+      </figure>
+    </div>
+    <div class="mgrid c2">
+      <figure style="--ar:1.4074">
+        <div class="fig-media"><img src="../images/huaweimatex8/图片/影像_Z10样张1.jpg" alt="Z10 样张"></div>
+        <figcaption>Z10 焦段样张</figcaption>
+      </figure>
+      <figure style="--ar:2.3636">
+        <div class="fig-media"><img src="../images/huaweimatex8/图片/配件_Z10相机.jpg" alt="Z10 配件"></div>
+        <figcaption>模块相机配件展示</figcaption>
+      </figure>
+    </div>
+  </div>
 
-<div class="lightbox" id="lightbox" onclick="this.classList.remove('show')">
-  <img id="lightboxImg" src="" alt="查看大图">
-</div>
+  <div class="sum">
+    <div class="sum-h" data-eid="e28">板块洞察</div>
+    <p data-eid="e29">机内四摄负责日常全焦段；差异化在「可外接 1 英寸专业光学」。跟进成本高在生态配件与 HOTA，不在多贴一颗传感器。</p>
+  </div>
+
+  <div class="hgroup">
+    <h3 class="ghead"><span class="gno">2.5</span> 逻辑折叠 τ 芯片 · 性能与续航</h3>
+  </div>
+
+  <div class="hl">
+    <h4 class="hl-h"><span class="hl-n">06</span><span class="hl-w" data-eid="e30">首款逻辑折叠 τ，整机性能宣称 +31%</span></h4>
+    <p data-eid="e31">产品页：首款逻辑折叠 τ 芯片，配合 HarmonyOS 7，整机性能提升 31%。规格页处理器写麒麟 9050 Pro。达芬奇架构 NPU、第二代光线追踪硬加速。电池典型值 6200 mAh；66 W 有线、50 W 无线。支持 5A 速度、四卡三待、北斗卫星消息。标准版约 237 g，典藏版约 239 g。</p>
+    <div class="mgrid c2">
+      <figure style="--ar:0.9950">
+        <div class="fig-media"><img src="../images/huaweimatex8/图片/性能_芯片.jpg" alt="逻辑折叠 τ 芯片"></div>
+        <figcaption>逻辑折叠 τ 芯片主视觉</figcaption>
+      </figure>
+      <figure style="--ar:1.7778">
+        <div class="fig-media"><video controls playsinline preload="metadata" poster="../images/huaweimatex8/图片/性能_芯片1_封面.jpg" src="../images/huaweimatex8/视频/性能_芯片1.mp4"></video></div>
+        <figcaption>逻辑折叠 τ 性能释放</figcaption>
+      </figure>
+    </div>
+    <div class="mgrid c2">
+      <figure style="--ar:1.7778">
+        <div class="fig-media"><video controls playsinline preload="metadata" poster="../images/huaweimatex8/图片/性能_芯片2_封面.jpg" src="../images/huaweimatex8/视频/性能_芯片2.mp4"></video></div>
+        <figcaption>光追与游戏画面表现</figcaption>
+      </figure>
+      <figure style="--ar:1.3250">
+        <div class="fig-media"><img src="../images/huaweimatex8/图片/性能_续航.jpg" alt="续航与充电"></div>
+        <figcaption>6200 mAh 与快充能力</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sum">
+    <div class="sum-h" data-eid="e32">板块洞察</div>
+    <p data-eid="e33">对外主叙事是「逻辑折叠架构」，规格页落名麒麟 9050 Pro。对标时两者都要记，避免只抄宣传名或只抄规格名。</p>
+  </div>
+
+  <div class="hgroup">
+    <h3 class="ghead"><span class="gno">2.6</span> 大屏 AI / 办公交互</h3>
+  </div>
+
+  <div class="hl">
+    <h4 class="hl-h"><span class="hl-n">07</span><span class="hl-w" data-eid="e34">小艺慧记 · 虚拟触控板 · 控显分离 · 分屏文档</span></h4>
+    <p data-eid="e35">四麦克风阵列支撑小艺慧记：人声分离，两人同时发言可区分并生成纪要（脚注：发言人姓名需手动设置；限时免费）。虚拟触控板做大屏小鼠标；控显分离上屏看全景、下屏虚拟手柄。分屏文档对照需 WPS 移动版 26.10.1+，仅 word/wps。小艺伴随式 AI 需联网、设置中开启并双击导航条进入，部分应用支持，需 HOTA。</p>
+    <div class="mgrid c2">
+      <figure style="--ar:1.7778">
+        <div class="fig-media"><video controls playsinline preload="metadata" poster="../images/huaweimatex8/图片/交互_系统介绍_封面.jpg" src="../images/huaweimatex8/视频/交互_系统介绍.mp4"></video></div>
+        <figcaption>大屏办公与娱乐交互</figcaption>
+      </figure>
+      <figure style="--ar:1.7778">
+        <div class="fig-media"><video controls playsinline preload="metadata" poster="../images/huaweimatex8/图片/交互_小艺慧记_封面.jpg" src="../images/huaweimatex8/视频/交互_小艺慧记.mp4"></video></div>
+        <figcaption>小艺慧记会议纪要</figcaption>
+      </figure>
+    </div>
+    <div class="mgrid c2">
+      <figure style="--ar:1.7778">
+        <div class="fig-media"><video controls playsinline preload="metadata" poster="../images/huaweimatex8/图片/交互_虚拟触控板_封面.jpg" src="../images/huaweimatex8/视频/交互_虚拟触控板.mp4"></video></div>
+        <figcaption>虚拟触控板</figcaption>
+      </figure>
+      <figure style="--ar:1.7778">
+        <div class="fig-media"><video controls playsinline preload="metadata" poster="../images/huaweimatex8/图片/交互_控显分离_封面.jpg" src="../images/huaweimatex8/视频/交互_控显分离.mp4"></video></div>
+        <figcaption>控显分离游戏操控</figcaption>
+      </figure>
+    </div>
+    <div class="mgrid c2">
+      <figure style="--ar:1.7778">
+        <div class="fig-media"><video controls playsinline preload="metadata" poster="../images/huaweimatex8/图片/交互_分屏文档_封面.jpg" src="../images/huaweimatex8/视频/交互_分屏文档.mp4"></video></div>
+        <figcaption>分屏文档对照</figcaption>
+      </figure>
+      <figure style="--ar:1.7778">
+        <div class="fig-media"><video controls playsinline preload="metadata" poster="../images/huaweimatex8/图片/交互_伴随式AI_封面.jpg" src="../images/huaweimatex8/视频/交互_伴随式AI.mp4"></video></div>
+        <figcaption>小艺伴随式 AI</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sum">
+    <div class="sum-h" data-eid="e36">板块洞察</div>
+    <p data-eid="e37">大屏卖点已从「分屏能开」进到「会议纪要 / 触控板 / 掌机操控」三条可落地路径。每条都有版本或配件限制，写进 PRD 时必须带脚注条件。</p>
+  </div>
+
+  <div class="hgroup">
+    <h3 class="ghead"><span class="gno">2.7</span> 预售 / 开售与售价</h3>
+  </div>
+
+  <div class="hl">
+    <h4 class="hl-h"><span class="hl-n">08</span><span class="hl-w" data-eid="e38">12 月 4 日 10:08 开售，12999 元起</span></h4>
+    <p data-eid="e39">发布会 2026-11-24 14:30。购买指引：预约 11-16 10:08；预售 11-24 18:08；正式开售 12-04 10:08（16GB+2TB 典藏版 12-20；Z10 套装 12-30）。价格：12+256 12999；12+512 13999；典藏 16+512 15999；16+1TB 16999；16+2TB（紫金锦/苍穹黑）20999；典藏+Z10 套装 24499。新华网亦写 12999 元起、12 月 4 日开售。</p>
+  </div>
+
+  <div class="sum">
+    <div class="sum-h" data-eid="e40">板块洞察</div>
+    <p data-eid="e41">开售节奏分三档（常规 / 2TB / Z10 套装）。跟价时不要只记起售价，套装与超大容量档位差近一倍。</p>
+  </div>
+
+  <div class="hgroup">
+    <h3 class="ghead"><span class="gno">2.8</span> 同场附录：Mate 90 Air 轻薄旗舰</h3>
+  </div>
+
+  <div class="hl">
+    <h4 class="hl-h"><span class="hl-n">09</span><span class="hl-w" data-eid="e42">6.58 mm / 208 g / 4999 元起，12 月 4 日同开售</span></h4>
+    <p data-eid="e43">华为最薄 Mate 直板：厚度 6.58 mm、约 208 g，7 英寸臻彩护眼大屏，皓月银 / 玫瑰金 / 曜石黑。6500 mAh，宣称满电追剧 23 小时。麒麟 9020 + HarmonyOS 7，整机性能宣称提升 35%。XMAGE 红枫原色影像；支持 5A、星闪、Wi-Fi 7+、多设备互助通信（拥塞场景文件传输速率宣称 +40%）。12+256 4999 元、12+512 5999 元；预售 11-24 18:08，开售 12-04 10:08。</p>
+    <div class="mgrid c2">
+      <figure style="--ar:2.0000">
+        <div class="fig-media"><img src="../images/huaweimatex8/图片/同场_Mate90Air_KV.jpg" alt="Mate 90 Air KV"></div>
+        <figcaption>Mate 90 Air 轻薄旗舰 KV</figcaption>
+      </figure>
+      <figure style="--ar:1.7778">
+        <div class="fig-media"><img src="../images/huaweimatex8/图片/同场_Mate90Air_配色1.jpg" alt="Mate 90 Air 配色"></div>
+        <figcaption>光纹律动外观配色</figcaption>
+      </figure>
+    </div>
+    <div class="mgrid c2">
+      <figure style="--ar:1.7778">
+        <div class="fig-media"><img src="../images/huaweimatex8/图片/同场_Mate90Air_配色2.jpg" alt="Mate 90 Air 另一配色"></div>
+        <figcaption>另一档配色场景</figcaption>
+      </figure>
+      <figure style="--ar:1.8000">
+        <div class="fig-media"><img src="../images/huaweimatex8/图片/同场_Mate90Air_轻薄.jpg" alt="Mate 90 Air 轻薄卖点"></div>
+        <figcaption>轻薄与续航卖点图</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sum">
+    <div class="sum-h" data-eid="e44">板块洞察</div>
+    <p data-eid="e45">同场用直板轻薄补折叠旗舰空白。报告主线仍是 Mate X8；Air 只作价格带与形态对照，不展开 Fold S / WATCH Air / 维感 G1（新华网有报道，但非本轮点名模块详页配图范围）。</p>
+  </div>
+
+  <div class="hl">
+    <h4 class="hl-h"><span class="hl-n">10</span><span class="hl-w" data-eid="e46">同场未展开产品：已列出来源，不配他机图</span></h4>
+    <p data-eid="e47">新华网同场还发布 MateBook Fold S（14999 元起，12-27 开售）、WATCH Air（2499 元起）、维感 G1 动态血糖仪（329 元，优惠 299 元，12-11 开售）、MateBook Fold 非凡大师瑞红、鸿蒙智家智慧睡眠 2.0。本轮未抓取其独立产品页模块图/官方演示视频；不借用 Mate X8 素材填空。</p>
+  </div>
+</div></section>
+
+<section id="s3"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-ttl">
+      <svg class="sec-num" viewBox="0 0 48 48" aria-hidden="true"><text class="svgnum" x="4" y="36">03</text></svg>
+      <h2 data-eid="e48">相对上一基线的变化</h2>
+    </div>
+    <p class="lead" data-eid="e49">无上一版浅色周度基线。站点旧深色详情页仅作存在性参考，不纳入 diff。本轮为第一份快照。</p>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>维度</th><th>对外宣传</th><th>包内预埋</th></tr></thead>
+      <tbody>
+        <tr><td>基线状态</td><td>第一份浅色图文周度基线</td><td>整机任务，本轮未拆包</td></tr>
+        <tr><td>外观</td><td>五色锦系 + 织金云锦三色限定 + 钇晶/鎏光腰线</td><td>—</td></tr>
+        <tr><td>屏幕铰链</td><td>双屏亮度/抗反 + 磁控展平玄武架构</td><td>—</td></tr>
+        <tr><td>影像</td><td>四摄分档 + 全系睿影 Z10 模块</td><td>—</td></tr>
+        <tr><td>性能交互</td><td>逻辑折叠 τ / 麒麟 9050 Pro + 大屏 AI 四路径</td><td>—</td></tr>
+        <tr><td>售价开售</td><td>12999 起，2026-12-04 开售（分档见功能点）</td><td>—</td></tr>
+        <tr><td>同场</td><td>Mate 90 Air 简写；其余全场景产品标明未展开</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<section id="s4" class="sec-dark"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-ttl">
+      <svg class="sec-num" viewBox="0 0 48 48" aria-hidden="true"><text class="svgnum" x="4" y="36">04</text></svg>
+      <h2 data-eid="e50">用户原话</h2>
+    </div>
+    <p class="lead" data-eid="e51">本轮未做社区原话抽样与核对，不编造评论。</p>
+  </div>
+  <div class="voice">
+    <div class="vhead"><span class="vtag">说明</span><span class="vname">素材策略</span></div>
+    <p data-eid="e52">结论只收录官网 / 新华网 / 购买指引已核对句子。若下一轮补舆情，需单独拉社区原帖核对后再进本栏。</p>
+  </div>
+  <p class="fin" data-eid="e53">来源：华为官网 Mate X8 产品页与规格页、购买指引、Mate 90 Air 产品页、新华网 2026-11-25 发布会报道 · 取数 2026-11-30 · 竞品洞察 · 站点挂载 id：huaweimatex8</p>
+</div></section>
+
 <script>
-function openLightbox(src){document.getElementById('lightboxImg').src=src;document.getElementById('lightbox').classList.add('show');}
-document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('lightbox').classList.remove('show');});
+(()=>{
+  const prog=document.getElementById('progress');
+  const links=[...document.querySelectorAll('.nav-links>a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const onScroll=()=>{
+    const h=document.documentElement;
+    const max=h.scrollHeight-h.clientHeight;
+    prog.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+    let cur=secs[0];
+    for(const s of secs){ if(s.getBoundingClientRect().top<=120) cur=s; }
+    links.forEach(a=>a.classList.toggle('on', a.getAttribute('href')==='#'+cur.id));
+  };
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+})();
 </script>
+
 </body>
 </html>

@@ -39,7 +39,10 @@ PHONES: [
   { id: 'samsungw27',       name: '三星 W27',          brand: 'samsung', os: 'One UI 9' },
   { id: 'huawei-1111',      name: '华为双十一焕新',    brand: 'huawei',  os: 'HarmonyOS 7' },
   { id: 'opporeno17',       name: 'Reno17',            brand: 'oppo',    os: 'ColorOS 17' },
-  { id: 'mi18proglobal',    name: '小米 18 Pro 全球版', brand: 'xiaomi',  os: 'HyperOS 4' }
+  { id: 'mi18proglobal',    name: '小米 18 Pro 全球版', brand: 'xiaomi',  os: 'HyperOS 4' },
+  { id: 'honor700',         name: '荣耀 700',          brand: 'honor',   os: 'MagicOS 11' },
+  { id: 'huaweimatex8',     name: 'Mate X8',           brand: 'huawei',  os: 'HarmonyOS 7' },
+  { id: 'vivox500india',    name: 'vivo X500 印度版',  brand: 'vivo',    os: 'OriginOS 7' }
 ],
 
 BRAND: {
