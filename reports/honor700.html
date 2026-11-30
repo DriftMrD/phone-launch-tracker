@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>荣耀700 系列发布会报告 · 手机发布会追踪器</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #111a29;
+    --card: #131c2b;
+    --card-hover: #1a2740;
+    --border: #23365a;
+    --border-light: #2f5596;
+    --text: #e8f1ff;
+    --text-secondary: #a8bde0;
+    --text-muted: #6f89b0;
+    --honor-blue: #1a6fe8;
+    --blue-l: #4d9bff;
+    --blue-xl: #8ec2ff;
+    --gold: #d4a853;
+    --grad-accent: linear-gradient(135deg, #1a6fe8 0%, #8ec2ff 100%);
+    --font-sans: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+    --font-serif: Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .report-page { max-width:900px; margin:0 auto; padding:0 40px 110px; position:relative; }
+
+  /* ===== HERO ===== */
+  .hero {
+    position:relative; min-height:86vh; display:flex; flex-direction:column;
+    justify-content:center; align-items:center; text-align:center;
+    padding:80px 40px 70px; margin:0 -40px; overflow:hidden;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 35%, rgba(26,111,232,.16) 0%, transparent 62%),
+      radial-gradient(ellipse 45% 40% at 78% 58%, rgba(212,168,83,.09) 0%, transparent 60%),
+      linear-gradient(180deg, #0d1117 0%, #111c30 52%, #0d1117 100%);
+  }
+  .hero::after {
+    content:''; position:absolute; bottom:0; left:0; right:0; height:260px;
+    background:linear-gradient(to top, var(--bg), transparent); z-index:1;
+  }
+  .hero > * { position:relative; z-index:2; }
+  .hero-eyebrow {
+    font-size:13px; letter-spacing:.24em; text-transform:uppercase;
+    color:var(--blue-xl); border:1px solid var(--border-light); border-radius:100px;
+    padding:9px 22px; margin-bottom:38px; background:rgba(26,111,232,.10);
+  }
+  .hero-title {
+    font-family:var(--font-serif); font-size:clamp(46px,7.5vw,86px); line-height:1.08;
+    letter-spacing:-.02em; margin-bottom:24px;
+    background:linear-gradient(135deg,#e8f1ff 0%,#8ec2ff 46%,#1a6fe8 100%);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .hero-sub { font-size:clamp(16px,2.2vw,21px); color:var(--text-secondary); max-width:680px; margin:0 auto 42px; }
+  .chips { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; max-width:800px; }
+  .chip {
+    font-size:13px; padding:9px 17px; border-radius:9px;
+    background:rgba(26,111,232,.10); border:1px solid var(--border-light); color:var(--blue-xl);
+  }
+  .chip b { color:var(--blue-l); font-weight:700; }
+  .hero-hint { margin-top:56px; font-size:12px; letter-spacing:.16em; color:var(--text-muted); }
+
+  /* ===== BENTO ===== */
+  .bento { display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:14px; margin:0 0 82px; }
+  .bento-main {
+    grid-column:1 / -1; padding:32px 34px; border-radius:20px;
+    background:linear-gradient(135deg,rgba(26,111,232,.18),rgba(212,168,83,.05));
+    border:1px solid var(--border-light);
+  }
+  .bento-main .b-kicker { font-size:12px; letter-spacing:.18em; color:var(--blue-l); text-transform:uppercase; }
+  .bento-main h2 { font-family:var(--font-serif); font-size:29px; margin:12px 0 10px; font-weight:600; }
+  .bento-main p { color:var(--text-secondary); font-size:15px; }
+  .bento-cell {
+    padding:24px; border-radius:16px; background:var(--card);
+    border:1px solid var(--border); transition:.25s;
+  }
+  .bento-cell:hover { background:var(--card-hover); border-color:var(--border-light); transform:translateY(-3px); }
+  .bento-cell .num { font-family:var(--font-serif); font-size:36px; color:var(--blue-l); line-height:1; }
+  .bento-cell .lbl { font-size:13px; color:var(--text-secondary); margin-top:10px; }
+
+  /* ===== CHAPTER ===== */
+  .chapter { margin:0 0 92px; }
+  .chapter-badge { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+  .chapter-dot { width:9px; height:9px; border-radius:50%; background:var(--grad-accent); box-shadow:0 0 18px rgba(77,155,255,.5); }
+  .chapter-num { font-family:var(--font-serif); font-size:20px; color:var(--blue-l); }
+  .chapter-kicker { font-size:11px; letter-spacing:.2em; color:var(--text-muted); text-transform:uppercase; }
+  .chapter-title { font-family:var(--font-serif); font-size:clamp(32px,5vw,46px); font-weight:600; line-height:1.2; margin-bottom:18px; letter-spacing:-.01em; }
+  .chapter-lead { font-size:16px; color:var(--text-secondary); max-width:760px; margin-bottom:34px; }
+
+  /* ===== FEAT ===== */
+  .feat {
+    display:grid; grid-template-columns:52px 1fr; gap:20px;
+    padding:26px 0; border-top:1px solid var(--border);
+  }
+  .feat:last-child { border-bottom:1px solid var(--border); }
+  .feat-no { font-family:var(--font-serif); font-size:26px; color:var(--blue-l); opacity:.75; }
+  .feat-tag { display:inline-block; font-size:11px; letter-spacing:.1em; color:var(--bg); background:var(--blue-xl); padding:3px 10px; border-radius:5px; margin-bottom:9px; font-weight:700; }
+  .feat-tag.alt { background:var(--honor-blue); color:#fff; }
+  .feat h3 { font-family:var(--font-serif); font-size:23px; font-weight:600; margin-bottom:10px; }
+  .feat p { color:var(--text-secondary); font-size:15px; }
+
+  /* ===== FIGURES ===== */
+  .r-fig { margin:30px 0; }
+  .r-fig img {
+    width:100%; border-radius:16px; border:1px solid var(--border);
+    cursor:zoom-in; display:block; transition:.25s;
+  }
+  .r-fig img:hover { border-color:var(--border-light); }
+  .r-fig figcaption { font-size:12px; color:var(--text-muted); margin-top:11px; text-align:center; letter-spacing:.03em; }
+  .r-cols { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:30px 0; }
+  .r-cols figure { margin:0; }
+  .r-cols img { width:100%; border-radius:14px; border:1px solid var(--border); cursor:zoom-in; display:block; }
+  .r-cols figcaption { font-size:12px; color:var(--text-muted); margin-top:9px; text-align:center; }
+
+  /* ===== NOTES ===== */
+  .note-c, .note-a {
+    padding:24px 28px; border-radius:14px; margin:26px 0; font-size:15px;
+  }
+  .note-c { background:rgba(26,111,232,.09); border:1px solid var(--border-light); border-left:3px solid var(--blue-l); }
+  .note-a { background:rgba(212,168,83,.06); border:1px solid #3a3524; border-left:3px solid var(--gold); }
+  .note-c b, .note-a b { display:block; margin-bottom:8px; font-size:13px; letter-spacing:.08em; color:var(--blue-l); }
+  .note-a b { color:var(--gold); }
+  .note-c p, .note-a p { color:var(--text-secondary); }
+
+  /* ===== TAKEAWAYS ===== */
+  .takeaway { display:grid; grid-template-columns:12px 1fr; gap:18px; padding:18px 0; border-bottom:1px solid var(--border); }
+  .takeaway:last-of-type { border-bottom:none; }
+  .takeaway-dot { width:10px; height:10px; border-radius:50%; margin-top:9px; background:var(--blue-l); }
+  .takeaway h3 { font-family:var(--font-serif); font-size:20px; font-weight:600; margin-bottom:6px; }
+  .takeaway p { color:var(--text-secondary); font-size:15px; }
+
+  .page-footer {
+    margin-top:80px; padding-top:28px; border-top:1px solid var(--border);
+    text-align:center; font-size:13px; color:var(--text-muted); line-height:2;
+  }
+  .page-footer a { color:var(--blue-xl); text-decoration:none; }
+  .page-footer a:hover { text-decoration:underline; }
+
+  /* ===== LIGHTBOX ===== */
+  .lightbox {
+    position:fixed; inset:0; z-index:9999; background:rgba(5,9,18,.93);
+    display:none; align-items:center; justify-content:center; cursor:zoom-out; backdrop-filter:blur(10px);
+  }
+  .lightbox.show { display:flex; }
+  .lightbox img { max-width:92vw; max-height:88vh; border-radius:10px; }
+
+  @media (max-width: 720px) {
+    .report-page { padding:0 20px 80px; }
+    .hero { min-height:78vh; padding:64px 20px 56px; margin:0 -20px; }
+    .chips { gap:7px; }
+    .chip { font-size:11px; padding:7px 12px; }
+    .bento { grid-template-columns:1fr 1fr; gap:10px; }
+    .bento-main { grid-column:1 / -1; padding:24px; }
+    .bento-cell { padding:18px; }
+    .bento-cell .num { font-size:28px; }
+    .feat { grid-template-columns:34px 1fr; gap:12px; }
+    .feat h3 { font-size:19px; }
+    .r-cols { grid-template-columns:1fr; }
+    .chapter { margin-bottom:70px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="report-page">
+
+  <section class="hero">
+    <div class="hero-eyebrow">2026.11.23 · 中国 · 武汉 · 荣耀700系列追光之旅暨全场景新品发布会</div>
+    <h1 class="hero-title">荣耀700 系列<br>会发光的手机，把影像做成生活方式</h1>
+    <p class="hero-sub">定位「潮趣影像轻旗舰」，700 Pro / 700 / 700S 三款齐发。CEO 李健称之为「会发光的手机」——2 亿像素全焦段影像、全系标配的 AI 灵动背屏、9000mAh 青海湖电池，把旗舰级配置与年轻化交互一起压进中端价位。</p>
+    <div class="chips">
+      <span class="chip">📅 <b>11/23</b> 发布 · <b>11/27 10:08</b> 首销至 12/31</span>
+      <span class="chip"><b>6.57″ 1.5K</b> 直屏 · 120Hz</span>
+      <span class="chip">📷 全系<b>2 亿像素</b> · 700/Pro <b>潜望长焦</b></span>
+      <span class="chip">✨ <b>AI 灵动背屏</b> 全系标配 · 约 1.59″</span>
+      <span class="chip">🔋 <b>9000mAh</b> 青海湖电池 · 80W</span>
+      <span class="chip">💰 <b>¥2899</b> 起 / Pro <b>¥4099</b> 起（国补到手价）</span>
+    </div>
+    <div class="hero-hint">SCROLL TO EXPLORE ↓</div>
+  </section>
+
+  <section class="bento">
+    <div class="bento-main">
+      <div class="b-kicker">核心结论 / EXECUTIVE SUMMARY</div>
+      <h2>中端影像收缩的背景下，荣耀用「背屏交互 + 潜望长焦 + 大电池」建立差异化</h2>
+      <p>荣耀这次不是在单一参数上冲刺，而是把几项原本分散在高端机上的能力集中落地：全系 2 亿像素主摄、700 与 Pro 的潜望长焦、全系标配的 AI 灵动背屏，以及 9000mAh 青海湖电池。差异化路径很清楚；但背屏这一形态创新能否被市场长期接受，还需要销量与时间验证。</p>
+    </div>
+    <div class="bento-cell"><div class="num">2 亿</div><div class="lbl">全系主摄像素 · 1/1.56 英寸大底</div></div>
+    <div class="bento-cell"><div class="num">9000mAh</div><div class="lbl">第五代青海湖电池 · 能量密度 962.5Wh/L</div></div>
+    <div class="bento-cell"><div class="num">1.59″</div><div class="lbl">AI 灵动背屏 · 全系标配</div></div>
+    <div class="bento-cell"><div class="num">¥2899 起</div><div class="lbl">700S 国补到手价 · Pro ¥4099 起</div></div>
+  </section>
+
+  <!-- CH01 -->
+  <div class="chapter">
+    <div class="chapter-badge"><span class="chapter-dot"></span><span class="chapter-num">01</span><span class="chapter-kicker">DESIGN &amp; BACKSCREEN · 潮趣影像轻旗舰</span></div>
+    <h2 class="chapter-title">会发光的手机：把年轻感做成可交互的背板</h2>
+    <p class="chapter-lead">晴空、冷白、粉雾、蓝调四种配色，7.96mm 机身配 IP68 / IP69 / IP69K 防护。但这一代真正的辨识度不在配色，而在镜头模组右侧那块全系标配的 AI 灵动背屏——CEO 李健把它概括为「会发光的手机」。</p>
+
+    <figure class="r-fig">
+      <img src="../images/honor700-hero.svg" alt="荣耀700系列 潮趣影像轻旗舰视觉示意" onclick="openLightbox(this.src)">
+      <figcaption>图：荣耀700 系列 · 追光之旅 · 潮趣影像轻旗舰（本地矢量重绘）</figcaption>
+    </figure>
+
+    <div class="feat">
+      <div class="feat-no">01</div>
+      <div>
+        <span class="feat-tag">形态</span>
+        <h3>AI 灵动背屏：1.59 英寸的「第三块屏幕」</h3>
+        <p>嵌于后置镜头模组右侧，报道尺寸约 1.59 英寸，全系标配。它支持 AI 定制随心贴、表情包拖拽上屏、萌宠主题，也能作为通知卡片、取景窗、实时窗与情绪窗。最实用的两点是：取景窗可调用全部后置镜头自拍，把「用后置拍却看不到自己」的老问题直接解决；配合侧边独立快捷键，官方概括为「一开二拍三出片」。好用之处在于把自拍画质与构图自由还给用户；潜在坑是背屏信息密度低，看通知需要翻转手机，表情包、萌宠这类装饰性玩法的新鲜感能否长期留存仍待观察。</p>
+      </div>
+    </div>
+    <div class="feat">
+      <div class="feat-no">02</div>
+      <div>
+        <span class="feat-tag alt">健康</span>
+        <h3>背屏里的 PPG：10 秒快检与 1 分钟微体检</h3>
+        <p>背屏集成高精度 PPG 传感器，支持 10 秒心率血氧快检，以及 1 分钟 HRV / 压力 / 情绪评估的「微体检」。功能级价值在于把测量入口放在随手可见的背屏上，不必亮屏进 App；但需要客观看待：这是趋势性参考，不是医疗诊断，结果会受佩戴姿势、皮肤状态与运动情况影响，不能替代专业设备。</p>
+      </div>
+    </div>
+
+    <figure class="r-fig">
+      <img src="../images/honor700-backscreen.svg" alt="AI 灵动背屏、PPG 快检与背屏取景自拍示意" onclick="openLightbox(this.src)">
+      <figcaption>图：AI 灵动背屏 · PPG 快检 · 背屏取景自拍（本地矢量重绘）</figcaption>
+    </figure>
+  </div>
+
+  <!-- CH02 -->
+  <div class="chapter">
+    <div class="chapter-badge"><span class="chapter-dot"></span><span class="chapter-num">02</span><span class="chapter-kicker">IMAGING · 2 亿像素与电影感 Live</span></div>
+    <h2 class="chapter-title">2 亿像素只是起点，全焦段 Live 才是主线</h2>
+    <p class="chapter-lead">全系 2 亿像素主摄（1/1.56 英寸），700 与 700 Pro 另有 5000 万潜望长焦，3.5x 光学变焦、120x 数字变焦。硬件堆到位之后，荣耀把重点放在「拍完怎么用」——4K 电影感 Live 直出与自拍链路。</p>
+
+    <div class="feat">
+      <div class="feat-no">03</div>
+      <div>
+        <span class="feat-tag">硬件</span>
+        <h3>全系 2 亿主摄 + 潜望长焦：焦段覆盖有取舍</h3>
+        <p>主摄全系 2 亿像素、1/1.56 英寸，是同价位少见的大底；700 与 Pro 补上 5000 万潜望长焦，3.5x 光学焦段拍人像、舞台、远景都更从容。需要看清梯度：700S 没有潜望长焦，只有 2 亿主摄；120x 数字变焦本质是裁切放大，参数好看但画质有限，真正可用的区间仍在 3.5x 光学附近。</p>
+      </div>
+    </div>
+    <div class="feat">
+      <div class="feat-no">04</div>
+      <div>
+        <span class="feat-tag alt">算法</span>
+        <h3>4K 电影感 Live：风格直出，但后期空间有限</h3>
+        <p>支持柔雾、薄绿人像滤镜，以及原色、明快、粉彩、质感、青橙五种电影感色彩风格；AI 追色可一键把一套色彩复制到其他照片，三拼 Live 与 Live Video（按下快门后继续记录 3 秒）把动态片段做成完整作品。好用之处是风格统一、出片即发；坑在于「电影感」属于风格化直出，若想后期大幅改色空间较小，3 秒续录相比部分竞品的 6 秒也偏保守。</p>
+      </div>
+    </div>
+    <div class="feat">
+      <div class="feat-no">05</div>
+      <div>
+        <span class="feat-tag">自拍</span>
+        <h3>2 亿柔光自拍 + 影棚级可调柔光环</h3>
+        <p>2 亿柔光自拍系统配影棚级可调柔光环，配合背屏调用全部后置镜头自拍，自拍不再受限于前置镜头规格。可调柔光解决了室内、夜景自拍光线生硬的痛点；实际体验仍取决于补光角度与强度调节是否顺手，这部分属于需要上手验证的环节。</p>
+      </div>
+    </div>
+
+    <div class="r-cols">
+      <figure><img src="../images/honor700-camera.svg" alt="2 亿像素主摄与潜望长焦示意" onclick="openLightbox(this.src)"><figcaption>2 亿主摄 + 潜望长焦（本地矢量重绘）</figcaption></figure>
+      <figure><img src="../images/honor700-magic.svg" alt="4K 电影感 Live 与五种色彩风格示意" onclick="openLightbox(this.src)"><figcaption>4K 电影感 Live · 五大色彩风格（本地矢量重绘）</figcaption></figure>
+    </div>
+
+    <div class="note-c">
+      <b>值得借鉴 / PRODUCT VIEW</b>
+      <p>多摄自拍的关键不是像素，而是取景与成片链路。荣耀把背屏做成取景窗、再用侧边快捷键把「开—拍—出片」压成一步，思路值得借鉴：自有产品若做后置自拍，优先解决「看得见自己」和「一键成片」，再谈像素堆叠。</p>
+    </div>
+  </div>
+
+  <!-- CH03 -->
+  <div class="chapter">
+    <div class="chapter-badge"><span class="chapter-dot"></span><span class="chapter-num">03</span><span class="chapter-kicker">PERFORMANCE &amp; POWER · 梯度与续航</span></div>
+    <h2 class="chapter-title">不堆到顶，但把散热和电池给足</h2>
+    <p class="chapter-lead">三款芯片按价位精准分层，配合 6 层立体冰封散热；全系 9000mAh 第五代青海湖电池，能量密度 962.5Wh/L，机身却只有 7.96mm。</p>
+
+    <div class="feat">
+      <div class="feat-no">06</div>
+      <div>
+        <span class="feat-tag">性能</span>
+        <h3>三档芯片 + 6 层立体冰封散热</h3>
+        <p>700 Pro 用第五代骁龙8、700 用第四代骁龙8s、700S 用第四代骁龙7，三档梯度让价格落在 2899 到 4099 的区间里。全系 6 层立体冰封散热，重点不是跑分峰值，而是长时间游戏、录制 4K Live 时的持续性能——散热堆料比峰值芯片更能决定「用久了烫不烫、掉不掉帧」。</p>
+      </div>
+    </div>
+    <div class="feat">
+      <div class="feat-no">07</div>
+      <div>
+        <span class="feat-tag alt">续航</span>
+        <h3>9000mAh + 80W：大电池与薄机身的平衡</h3>
+        <p>第五代青海湖电池 9000mAh、能量密度 962.5Wh/L，80W 有线快充，Pro 另支持 50W 无线；机身 7.96mm，并具备 IP68 / IP69 / IP69K 防护。功能级价值是续航焦虑基本被抹平，同时没有为了电池把机身做厚；需要留意的是无线充电仅 Pro 有，标准版与 700S 用户需要确认这一取舍是否可接受。</p>
+      </div>
+    </div>
+
+    <div class="r-cols">
+      <figure><img src="../images/honor700-chip.svg" alt="三档芯片性能梯度与 6 层立体冰封散热示意" onclick="openLightbox(this.src)"><figcaption>性能梯度 · 6 层立体冰封散热（本地矢量重绘）</figcaption></figure>
+      <figure><img src="../images/honor700-battery.svg" alt="9000mAh 青海湖电池与 80W 快充示意" onclick="openLightbox(this.src)"><figcaption>9000mAh 青海湖电池 · 80W 快充（本地矢量重绘）</figcaption></figure>
+    </div>
+
+    <div class="note-a">
+      <b>需要留意 / CAUTION</b>
+      <p>深圳新闻网的观察值得原样保留：在中端市场影像硬件收缩的背景下，荣耀集中落地潜望长焦、专业外设、大电池与背屏交互，形成差异化；但背屏形态能否持续获得市场认可，有待销量与长期体验检验。「会发光的手机」是发布会的叙事，不是已被验证的结论——现在下结论为时过早，这里只陈述事实与分歧，不做美化。</p>
+    </div>
+  </div>
+
+  <!-- CH04 -->
+  <div class="chapter">
+    <div class="chapter-badge"><span class="chapter-dot"></span><span class="chapter-num">04</span><span class="chapter-kicker">SYSTEM &amp; ECO · MagicOS 11 与全场景</span></div>
+    <h2 class="chapter-title">系统、屏幕与外设，决定日常好不好用</h2>
+    <p class="chapter-lead">预装 MagicOS 11，YOYO AI 助手覆盖超千项场景；屏幕联合复旦大学附属眼耳鼻喉科医院推出 AI 干眼评估；自研射频增强芯片 C3 覆盖 2000+ 院校校园网。</p>
+
+    <div class="feat">
+      <div class="feat-no">08</div>
+      <div>
+        <span class="feat-tag">系统</span>
+        <h3>MagicOS 11 + YOYO：跨生态协同是重点</h3>
+        <p>YOYO AI 助手支持超千项场景服务，更实际的是跨设备能力：与 iPhone 相册同步、Apple Watch 直连、Mac / iPad 协同。对同时用 iPhone 与安卓双机的人，相册同步解决了迁移成本；需要注意这些能力依赖同账号与网络环境，实际流畅度要按自己的设备组合验证。</p>
+      </div>
+    </div>
+    <div class="feat">
+      <div class="feat-no">09</div>
+      <div>
+        <span class="feat-tag alt">屏幕</span>
+        <h3>1.5K 直屏 + AI 干眼评估</h3>
+        <p>6.57 英寸 1.5K LTPS 直屏，120Hz、峰值 8000nits、3840Hz 高频调光、1nit 极暗显示；联合复旦大学附属眼耳鼻喉科医院推出 AI 干眼评估。高频调光与 1nit 极暗对夜间使用友好，干眼评估属于筛查与护眼提示性质，不替代眼科检查。</p>
+      </div>
+    </div>
+    <div class="feat">
+      <div class="feat-no">10</div>
+      <div>
+        <span class="feat-tag">外设</span>
+        <h3>G200 增距镜、滤镜套装与耳夹耳机</h3>
+        <p>G200 长焦增距镜 ¥899、滤镜片套装 ¥99、Earbuds 耳夹耳机 ¥449 起（单耳 5.6g，Hi-Res 金标）。外设把影像玩法从手机本体延伸到配件体系；但要清楚增距镜属于外挂配件，多一步安装对位、也增加携带体积，更适合摄影爱好者，随手拍用户大概率用不上；耳夹耳机单耳 5.6g 长时间佩戴仍需适应。另有自研射频增强芯片 C3，校园网无感登录覆盖 2000+ 院校。</p>
+      </div>
+    </div>
+
+    <figure class="r-fig">
+      <img src="../images/honor700-magic.svg" alt="MagicOS 11、YOYO AI 与全场景协同示意" onclick="openLightbox(this.src)">
+      <figcaption>图：MagicOS 11 · YOYO AI · 跨设备协同（本地矢量重绘）</figcaption>
+    </figure>
+  </div>
+
+  <!-- CH05 -->
+  <div class="chapter">
+    <div class="chapter-badge"><span class="chapter-dot"></span><span class="chapter-num">05</span><span class="chapter-kicker">KEY TAKEAWAYS · 核心要点</span></div>
+    <h2 class="chapter-title">一句话结论</h2>
+    <div class="takeaway">
+      <div class="takeaway-dot" style="background:#8ec2ff"></div>
+      <div><h3>差异化在交互，不在单一参数</h3><p>背屏 + 潜望长焦 + 大电池集中落地，是中端市场少见的组合拳；但背屏形态是否被市场接受，仍待销量与长期体验验证。</p></div>
+    </div>
+    <div class="takeaway">
+      <div class="takeaway-dot" style="background:#1a6fe8"></div>
+      <div><h3>影像的「好用」在链路</h3><p>2 亿主摄是门槛，真正决定体验的是全焦段 Live、AI 追色、背屏取景与侧边快捷键组成的成片链路；120x 变焦更多是参数展示。</p></div>
+    </div>
+    <div class="takeaway">
+      <div class="takeaway-dot" style="background:#4d9bff"></div>
+      <div><h3>价格与梯度要看清</h3><p>700S ¥2899 起 / 700 ¥3199 起 / Pro ¥4099 起（国补到手价），11/27 10:08 首销至 12/31；潜望长焦与无线充电并非全系标配。</p></div>
+    </div>
+    <div class="takeaway">
+      <div class="takeaway-dot" style="background:#d4a853"></div>
+      <div><h3>客观看待新形态</h3><p>官方称「会发光的手机」，但背屏能否持续获得认可，仍需销量与长期体验检验；本报告只陈述已核实事实，不做推测性美化。</p></div>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <p>手机发布会追踪器 · 荣耀700 系列深度分析<br>
+    数据截至 2026 年 11 月 30 日 · 来源：<a href="https://honor.com/cn/news/honor-700-launch/" target="_blank">荣耀官网</a> · 新华网 · 长江日报 · 深圳新闻网<br>
+    本文配图均为本地矢量重绘，非官方产品图</p>
+  </footer>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('show')">
+  <img id="lightboxImg" src="" alt="查看大图">
+</div>
+<script>
+function openLightbox(src){document.getElementById('lightboxImg').src=src;document.getElementById('lightbox').classList.add('show');}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('lightbox').classList.remove('show');});
+</script>
+</body>
+</html>

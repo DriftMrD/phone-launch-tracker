@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12091a"/><stop offset=".55" stop-color="#1d1031"/><stop offset="1" stop-color="#0b0614"/>
+    </linearGradient>
+    <radialGradient id="gV" cx="82%" cy="16%" r="64%">
+      <stop offset="0" stop-color="#415fff" stop-opacity=".42"/><stop offset="1" stop-color="#415fff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gR" cx="12%" cy="88%" r="58%">
+      <stop offset="0" stop-color="#ff7eb3" stop-opacity=".26"/><stop offset="1" stop-color="#ff7eb3" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gC" cx="50%" cy="112%" r="55%">
+      <stop offset="0" stop-color="#4fe0e8" stop-opacity=".20"/><stop offset="1" stop-color="#4fe0e8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#415fff"/><stop offset=".52" stop-color="#9a6bff"/><stop offset="1" stop-color="#ff7eb3"/>
+    </linearGradient>
+    <linearGradient id="accentV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#415fff"/><stop offset="1" stop-color="#ff7eb3"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".16"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#ffffff" stop-opacity=".09"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9a83c4"/><stop offset=".5" stop-color="#2b1b40"/><stop offset="1" stop-color="#c1a9e0"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1a30"/><stop offset=".45" stop-color="#21446f"/><stop offset="1" stop-color="#060e1a"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#33205a"/><stop offset=".5" stop-color="#141026"/><stop offset="1" stop-color="#45205d"/>
+    </linearGradient>
+
+    <linearGradient id="die" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#241547"/><stop offset=".5" stop-color="#12102a"/><stop offset="1" stop-color="#2a1548"/>
+    </linearGradient>
+
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#gV)"/>
+  <rect width="1600" height="900" fill="url(#gR)"/>
+  <rect width="1600" height="900" fill="url(#gC)"/>
+  <g stroke="#c9b6ff" stroke-opacity=".055" stroke-width="1">
+  <line x1="0" y1="0" x2="0" y2="900"/>
+  <line x1="100" y1="0" x2="100" y2="900"/>
+  <line x1="200" y1="0" x2="200" y2="900"/>
+  <line x1="300" y1="0" x2="300" y2="900"/>
+  <line x1="400" y1="0" x2="400" y2="900"/>
+  <line x1="500" y1="0" x2="500" y2="900"/>
+  <line x1="600" y1="0" x2="600" y2="900"/>
+  <line x1="700" y1="0" x2="700" y2="900"/>
+  <line x1="800" y1="0" x2="800" y2="900"/>
+  <line x1="900" y1="0" x2="900" y2="900"/>
+  <line x1="1000" y1="0" x2="1000" y2="900"/>
+  <line x1="1100" y1="0" x2="1100" y2="900"/>
+  <line x1="1200" y1="0" x2="1200" y2="900"/>
+  <line x1="1300" y1="0" x2="1300" y2="900"/>
+  <line x1="1400" y1="0" x2="1400" y2="900"/>
+  <line x1="1500" y1="0" x2="1500" y2="900"/>
+  <line x1="1600" y1="0" x2="1600" y2="900"/>
+  <line x1="0" y1="0" x2="1600" y2="0"/>
+  <line x1="0" y1="100" x2="1600" y2="100"/>
+  <line x1="0" y1="200" x2="1600" y2="200"/>
+  <line x1="0" y1="300" x2="1600" y2="300"/>
+  <line x1="0" y1="400" x2="1600" y2="400"/>
+  <line x1="0" y1="500" x2="1600" y2="500"/>
+  <line x1="0" y1="600" x2="1600" y2="600"/>
+  <line x1="0" y1="700" x2="1600" y2="700"/>
+  <line x1="0" y1="800" x2="1600" y2="800"/>
+  <line x1="0" y1="900" x2="1600" y2="900"/>
+  </g>
+  <text x="80" y="116" fill="#8fe9ee" font-family="Arial" font-size="24" letter-spacing="8" font-weight="bold">SILICON · 2nm</text>
+  <rect x="80" y="138" width="240" height="8" rx="4" fill="url(#accent)"/>
+  <g transform="translate(560,200)">
+    <rect x="-26" y="-26" width="532" height="532" rx="30" fill="url(#metal)" opacity=".55"/>
+    <rect x="0" y="0" width="480" height="480" rx="20" fill="url(#die)" stroke="url(#accent)" stroke-width="3"/>
+    <rect x="18" y="18" width="444" height="444" rx="14" fill="none" stroke="#4fe0e8" stroke-opacity=".35" stroke-width="1.5"/>
+    <rect x="40" y="40" width="58" height="58" rx="6" fill="#415fff" fill-opacity="0.05" stroke="#9a6bff" stroke-opacity=".18"/>
+    <rect x="120" y="40" width="58" height="58" rx="6" fill="#415fff" fill-opacity="0.09" stroke="#9a6bff" stroke-opacity=".18"/>
+    <rect x="200" y="40" width="58" height="58" rx="6" fill="#415fff" fill-opacity="0.12" stroke="#9a6bff" stroke-opacity=".18"/>
+    <rect x="280" y="40" width="58" height="58" rx="6" fill="#415fff" fill-opacity="0.16" stroke="#9a6bff" stroke-opacity=".18"/>
+    <rect x="360" y="40" width="58" height="58" rx="6" fill="#415fff" fill-opacity="0.05" stroke="#9a6bff" stroke-opacity=".18"/>
+    <rect x="40" y="120" width="58" height="58" rx="6" fill="#415fff" fill-opacity="0.09" stroke="#9a6bff" stroke-opacity=".18"/>
+    <rect x="120" y="120" width="58" height="58" rx="6" fill="#415fff" fill-opacity="0.12" stroke="#9a6bff" stroke-opacity=".18"/>
+    <rect x="200" y="120" width="58" height="58" rx="6" fill="#415fff" fill-opacity="0.16" stroke="#9a6bff" stroke-opacity=".18"/>
+    <rect x="280" y="120" width="58" height="58" rx="6" fill="#415fff" fill-opacity="0.05" stroke="#9a6bff" stroke-opacity=".18"/>
+    <rect x="360" y="120" width="58" height="58" rx="6" fill="#415fff" fill-opacity="0.09" stroke="#9a6bff" stroke-opacity=".18"/>
+    <rect x="40" y="200" width="58" height="58" rx="6" fill="#415fff" fill-opacity="0.12" stroke="#9a6bff" stroke-opacity=".18"/>
+    <rect x="120" y="200" width="58" height="58" rx="6" fill="#415fff" fill-opacity="0.16" stroke="#9a6bff" stroke-opacity=".18"/>
+    <rect x="200" y="200" width="58" height="58" rx="6" fill="#415fff" fill-opacity="0.05" stroke="#9a6bff" stroke-opacity=".18"/>
+    <rect x="280" y="200" width="58" height="58" rx="6" fill="#415fff" fill-opacity="0.09" stroke="#9a6bff" stroke-opacity=".18"/>
+    <rect x="360" y="200" width="58" height="58" rx="6" fill="#415fff" fill-opacity="0.12" stroke="#9a6bff" stroke-opacity=".18"/>
+    <rect x="40" y="280" width="58" height="58" rx="6" fill="#415fff" fill-opacity="0.16" stroke="#9a6bff" stroke-opacity=".18"/>
+    <rect x="120" y="280" width="58" height="58" rx="6" fill="#415fff" fill-opacity="0.05" stroke="#9a6bff" stroke-opacity=".18"/>
+    <rect x="200" y="280" width="58" height="58" rx="6" fill="#415fff" fill-opacity="0.09" stroke="#9a6bff" stroke-opacity=".18"/>
+    <rect x="280" y="280" width="58" height="58" rx="6" fill="#415fff" fill-opacity="0.12" stroke="#9a6bff" stroke-opacity=".18"/>
+    <rect x="360" y="280" width="58" height="58" rx="6" fill="#415fff" fill-opacity="0.16" stroke="#9a6bff" stroke-opacity=".18"/>
+    <rect x="40" y="360" width="58" height="58" rx="6" fill="#415fff" fill-opacity="0.05" stroke="#9a6bff" stroke-opacity=".18"/>
+    <rect x="120" y="360" width="58" height="58" rx="6" fill="#415fff" fill-opacity="0.09" stroke="#9a6bff" stroke-opacity=".18"/>
+    <rect x="200" y="360" width="58" height="58" rx="6" fill="#415fff" fill-opacity="0.12" stroke="#9a6bff" stroke-opacity=".18"/>
+    <rect x="280" y="360" width="58" height="58" rx="6" fill="#415fff" fill-opacity="0.16" stroke="#9a6bff" stroke-opacity=".18"/>
+    <rect x="360" y="360" width="58" height="58" rx="6" fill="#415fff" fill-opacity="0.05" stroke="#9a6bff" stroke-opacity=".18"/>
+    <text x="240" y="204" text-anchor="middle" fill="#ffffff" font-family="Arial" font-size="46" font-weight="bold" letter-spacing="2">DIMENSITY</text>
+    <text x="240" y="266" text-anchor="middle" fill="url(#accent)" font-family="Arial" font-size="58" font-weight="bold">9600 Pro</text>
+    <rect x="150" y="292" width="180" height="6" rx="3" fill="url(#accent)"/>
+    <text x="240" y="344" text-anchor="middle" fill="#b9a9d6" font-family="Arial" font-size="24">2nm · 4.55GHz</text>
+    <text x="240" y="390" text-anchor="middle" fill="#8fe9ee" font-family="Arial" font-size="19" letter-spacing="3">Mali G2-Ultra NX</text>
+  </g>
+  <g stroke="#9a6bff" stroke-opacity=".55" stroke-width="3">
+    <line x1="560" y1="174" x2="560" y2="140"/>
+    <line x1="620" y1="174" x2="620" y2="140"/>
+    <line x1="680" y1="174" x2="680" y2="140"/>
+    <line x1="740" y1="174" x2="740" y2="140"/>
+    <line x1="800" y1="174" x2="800" y2="140"/>
+    <line x1="860" y1="174" x2="860" y2="140"/>
+    <line x1="920" y1="174" x2="920" y2="140"/>
+    <line x1="980" y1="174" x2="980" y2="140"/>
+    <line x1="560" y1="740" x2="560" y2="774"/>
+    <line x1="620" y1="740" x2="620" y2="774"/>
+    <line x1="680" y1="740" x2="680" y2="774"/>
+    <line x1="740" y1="740" x2="740" y2="774"/>
+    <line x1="800" y1="740" x2="800" y2="774"/>
+    <line x1="860" y1="740" x2="860" y2="774"/>
+    <line x1="920" y1="740" x2="920" y2="774"/>
+    <line x1="980" y1="740" x2="980" y2="774"/>
+    <line x1="534" y1="200" x2="500" y2="200"/>
+    <line x1="534" y1="260" x2="500" y2="260"/>
+    <line x1="534" y1="320" x2="500" y2="320"/>
+    <line x1="534" y1="380" x2="500" y2="380"/>
+    <line x1="534" y1="440" x2="500" y2="440"/>
+    <line x1="534" y1="500" x2="500" y2="500"/>
+    <line x1="534" y1="560" x2="500" y2="560"/>
+    <line x1="534" y1="620" x2="500" y2="620"/>
+    <line x1="1066" y1="200" x2="1100" y2="200"/>
+    <line x1="1066" y1="260" x2="1100" y2="260"/>
+    <line x1="1066" y1="320" x2="1100" y2="320"/>
+    <line x1="1066" y1="380" x2="1100" y2="380"/>
+    <line x1="1066" y1="440" x2="1100" y2="440"/>
+    <line x1="1066" y1="500" x2="1100" y2="500"/>
+    <line x1="1066" y1="560" x2="1100" y2="560"/>
+    <line x1="1066" y1="620" x2="1100" y2="620"/>
+  </g>
+  <g font-family="Arial, sans-serif">
+    <text x="80" y="330" fill="#ffb8d4" font-size="30" font-weight="bold">12GB</text>
+    <text x="80" y="366" fill="#b9a9d6" font-size="20">LPDDR5X Ultra</text>
+    <text x="80" y="470" fill="#a8c0ff" font-size="30" font-weight="bold">UFS 4.1</text>
+    <text x="80" y="506" fill="#b9a9d6" font-size="20">高速闪存</text>
+    <text x="80" y="620" fill="#8fe9ee" font-size="26" font-weight="bold">V3+ / VS1</text>
+    <text x="80" y="656" fill="#b9a9d6" font-size="19">双影像芯片</text>
+    <text x="1180" y="330" fill="#ffb8d4" font-size="28" font-weight="bold">PRO / PRO MAX</text>
+    <text x="1180" y="368" fill="#b9a9d6" font-size="19">2nm 满血配置</text>
+    <text x="1180" y="466" fill="#a8c0ff" font-size="28" font-weight="bold">X500</text>
+    <text x="1180" y="504" fill="#b9a9d6" font-size="19">天玑 9600M（非 Pro）</text>
+    <text x="1180" y="620" fill="#8fe9ee" font-size="24">IP68 + IP69</text>
+    <text x="1180" y="656" fill="#b9a9d6" font-size="19">屏下超声波指纹</text>
+  </g>
+  <g stroke="#415fff" stroke-opacity=".4" stroke-width="2" fill="none">
+    <path d="M260 350 H520"/><path d="M260 490 H520"/><path d="M260 640 H520"/>
+    <path d="M1080 350 H1420"/><path d="M1080 486 H1420"/><path d="M1080 640 H1420"/>
+  </g>
+  <g fill="#9a6bff">
+  <circle cx="80" cy="740" r="1.9" opacity="0.05"/>
+  <circle cx="106" cy="740" r="1.9" opacity="0.08"/>
+  <circle cx="132" cy="740" r="1.9" opacity="0.11"/>
+  <circle cx="158" cy="740" r="1.9" opacity="0.13"/>
+  <circle cx="184" cy="740" r="1.9" opacity="0.16"/>
+  <circle cx="210" cy="740" r="1.9" opacity="0.05"/>
+  <circle cx="236" cy="740" r="1.9" opacity="0.08"/>
+  <circle cx="262" cy="740" r="1.9" opacity="0.11"/>
+  <circle cx="288" cy="740" r="1.9" opacity="0.13"/>
+  <circle cx="314" cy="740" r="1.9" opacity="0.16"/>
+  <circle cx="80" cy="766" r="1.9" opacity="0.08"/>
+  <circle cx="106" cy="766" r="1.9" opacity="0.11"/>
+  <circle cx="132" cy="766" r="1.9" opacity="0.13"/>
+  <circle cx="158" cy="766" r="1.9" opacity="0.16"/>
+  <circle cx="184" cy="766" r="1.9" opacity="0.05"/>
+  <circle cx="210" cy="766" r="1.9" opacity="0.08"/>
+  <circle cx="236" cy="766" r="1.9" opacity="0.11"/>
+  <circle cx="262" cy="766" r="1.9" opacity="0.13"/>
+  <circle cx="288" cy="766" r="1.9" opacity="0.16"/>
+  <circle cx="314" cy="766" r="1.9" opacity="0.05"/>
+  <circle cx="80" cy="792" r="1.9" opacity="0.11"/>
+  <circle cx="106" cy="792" r="1.9" opacity="0.13"/>
+  <circle cx="132" cy="792" r="1.9" opacity="0.16"/>
+  <circle cx="158" cy="792" r="1.9" opacity="0.05"/>
+  <circle cx="184" cy="792" r="1.9" opacity="0.08"/>
+  <circle cx="210" cy="792" r="1.9" opacity="0.11"/>
+  <circle cx="236" cy="792" r="1.9" opacity="0.13"/>
+  <circle cx="262" cy="792" r="1.9" opacity="0.16"/>
+  <circle cx="288" cy="792" r="1.9" opacity="0.05"/>
+  <circle cx="314" cy="792" r="1.9" opacity="0.08"/>
+  </g>
+</svg>

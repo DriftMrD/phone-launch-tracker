@@ -4,1909 +4,1121 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>手机发布会追踪器 2026</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Serif+SC:wght@600;700;900&display=swap');
-
-  :root {
-    --bg-deep: #08090c;
-    --bg-surface: #0e1015;
-    --bg-card: #14161d;
-    --bg-card-hover: #1a1d28;
-    --border: rgba(255,255,255,.06);
-    --border-hover: rgba(255,255,255,.12);
-    --text: #eaeaf0;
-    --text-secondary: #8a8fa3;
-    --text-muted: #555b70;
-
-    /* Brand accents */
-    --vivo: #415fff;
-    --xiaomi: #ff6a00;
-    --honor: #1a7ef5;
-    --oppo: #1db954;
-    --huawei: #cf1234;
-    --apple: #f5f5f7;
-    --samsung: #1a73e8;
-    --redmi: #ff4e33;
-
-    --released: #22c55e;
-    --upcoming: #f59e0b;
-    --later: #a78bfa;
-    --report: #6366f1;
-
-    --radius: 16px;
-    --radius-sm: 10px;
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-    --font-serif: 'Noto Serif SC', 'Source Han Serif SC', Georgia, serif;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html {
-    scroll-behavior: smooth;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  body {
-    font-family: var(--font-sans);
-    background: var(--bg-deep);
-    color: var(--text);
-    line-height: 1.6;
-    overflow-x: hidden;
-    min-height: 100vh;
-  }
-
-  /* ===== Background Atmosphere ===== */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(99,102,241,.12), transparent 55%),
-      radial-gradient(ellipse 60% 50% at 85% 40%, rgba(79,70,229,.07), transparent 50%),
-      radial-gradient(ellipse 50% 40% at 10% 70%, rgba(16,185,129,.05), transparent 50%);
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  /* ===== Hero Section ===== */
-  .hero {
-    position: relative;
-    padding: 72px 24px 48px;
-    text-align: center;
-    z-index: 1;
-  }
-  .hero::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 200px;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--border-hover), transparent);
-  }
-
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 16px;
-    border-radius: 100px;
-    border: 1px solid var(--border);
-    background: rgba(255,255,255,.03);
-    font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: .15em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin-bottom: 20px;
-  }
-  .hero-badge span.dot {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--released);
-    animation: pulse-dot 2s ease-in-out infinite;
-  }
-  @keyframes pulse-dot {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: .5; transform: scale(1.3); }
-  }
-
-  .hero h1 {
-    font-family: var(--font-sans);
-    font-size: clamp(32px, 6vw, 56px);
-    font-weight: 900;
-    letter-spacing: -.03em;
-    line-height: 1.1;
-    color: var(--text);
-    margin-bottom: 14px;
-  }
-  .hero h1 em {
-    font-style: normal;
-    background: linear-gradient(135deg, var(--report) 0%, #a78bfa 50%, #f472b6 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .hero-desc {
-    font-size: clamp(13px, 1.6vw, 15.5px);
-    color: var(--text-secondary);
-    max-width: 520px;
-    margin: 0 auto 8px;
-    line-height: 1.65;
-  }
-
-  .hero-meta {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-    flex-wrap: wrap;
-    margin-top: 18px;
-    font-size: 12.5px;
-    color: var(--text-muted);
-  }
-  .hero-meta strong { color: var(--text-secondary); font-weight: 600; }
-
-  .hero-stats {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 32px;
-    margin-top: 36px;
-    flex-wrap: wrap;
-  }
-  .hero-stat {
-    text-align: center;
-  }
-  .hero-stat .num {
-    font-family: var(--font-sans);
-    font-size: 30px;
-    font-weight: 800;
-    letter-spacing: -.02em;
-    color: var(--text);
-  }
-  .hero-stat .label {
-    font-size: 11.5px;
-    font-weight: 600;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin-top: 2px;
-  }
-
-  /* ===== Main Content ===== */
-  .main-wrap {
-    position: relative;
-    z-index: 1;
-    max-width: 920px;
-    margin: 0 auto;
-    padding: 0 20px 64px;
-  }
-
-  /* ===== Filter Bar ===== */
-  .filter-bar {
-    display: flex;
-    justify-content: center;
-    gap: 6px;
-    margin-bottom: 32px;
-    flex-wrap: wrap;
-    padding: 6px;
-    border-radius: 14px;
-    background: rgba(255,255,255,.02);
-    border: 1px solid var(--border);
-    backdrop-filter: blur(8px);
-  }
-  .filter-btn {
-    padding: 8px 22px;
-    border-radius: 10px;
-    border: none;
-    background: transparent;
-    font-family: var(--font-sans);
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text-secondary);
-    cursor: pointer;
-    transition: all .2s ease;
-    white-space: nowrap;
-  }
-  .filter-btn:hover { color: var(--text); background: rgba(255,255,255,.04); }
-  .filter-btn.active {
-    background: var(--text);
-    color: var(--bg-deep);
-  }
-
-  /* ===== Section Title ===== */
-  .section-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 36px 0 16px;
-  }
-  .section-line {
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, var(--border-hover), transparent);
-  }
-  .section-title {
-    font-size: 11.5px;
-    font-weight: 800;
-    letter-spacing: .18em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    white-space: nowrap;
-  }
-  .section-count {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--text-muted);
-    background: rgba(255,255,255,.04);
-    padding: 3px 10px;
-    border-radius: 100px;
-  }
-
-  /* ===== Card ===== */
-  .card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 22px 26px;
-    margin-bottom: 12px;
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 18px;
-    transition: all .25s cubic-bezier(.4,0,.2,1);
-    cursor: default;
-    position: relative;
-    overflow: hidden;
-  }
-  .card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--brand-accent, rgba(255,255,255,.1)), transparent);
-    opacity: 0;
-    transition: opacity .25s;
-  }
-  .card:hover {
-    background: var(--bg-card-hover);
-    border-color: var(--border-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 32px rgba(0,0,0,.3), 0 0 0 1px var(--border-hover);
-  }
-  .card:hover::before { opacity: 1; }
-
-  /* Brand Icon */
-  .brand-icon {
-    width: 52px; height: 52px;
-    border-radius: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    background: transparent;
-    flex-shrink: 0;
-  }
-  .brand-icon img {
-    width: 100%; height: 100%; object-fit: cover; border-radius: 14px;
-  }
-
-  /* Card Body */
-  .card-body { min-width: 0; }
-  .card-body h3 {
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: -.01em;
-    margin-bottom: 5px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
-  .card-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px 16px;
-    margin-top: 4px;
-  }
-  .card-meta span {
-    font-size: 12.5px;
-    color: var(--text-secondary);
-    white-space: nowrap;
-  }
-
-  /* Tags */
-  .tags { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-  .tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 3.5px 11px;
-    border-radius: 100px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: .02em;
-    white-space: nowrap;
-  }
-  .tag-released {
-    background: rgba(34,197,94,.1);
-    color: var(--released);
-    border: 1px solid rgba(34,197,94,.2);
-  }
-  .tag-upcoming {
-    background: rgba(245,158,11,.1);
-    color: var(--upcoming);
-    border: 1px solid rgba(245,158,11,.2);
-  }
-  .tag-later {
-    background: rgba(167,139,250,.1);
-    color: var(--later);
-    border: 1px solid rgba(167,139,250,.2);
-  }
-
-  /* Links */
-  .links {
-    display: flex;
-    gap: 7px;
-    flex-wrap: wrap;
-    margin-top: 12px;
-  }
-  .link-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 6px 14px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 500;
-    text-decoration: none;
-    color: var(--text-secondary);
-    border: 1px solid var(--border);
-    background: rgba(255,255,255,.02);
-    transition: all .18s;
-  }
-  .link-btn:hover {
-    border-color: var(--border-hover);
-    color: var(--text);
-    background: rgba(255,255,255,.05);
-  }
-  .link-btn svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
-  .report-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 6px 16px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 700;
-    text-decoration: none;
-    color: #fff;
-    border: 1px solid rgba(99,102,241,.35);
-    background: linear-gradient(135deg, var(--report), #818cf8);
-    transition: all .2s;
-    box-shadow: 0 2px 10px rgba(99,102,241,.2);
-  }
-  .report-btn:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 20px rgba(99,102,241,.35);
-    filter: brightness(1.08);
-  }
-  .report-btn svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
-  /* Divider */
-  .divider {
-    border: none;
-    height: 1px;
-    margin: 36px 0 8px;
-    background: linear-gradient(90deg, transparent, var(--border), var(--border), transparent);
-  }
-
-  /* Update Hint */
-  .update-hint {
-    text-align: center;
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-top: 48px;
-    padding: 20px 24px;
-    border-radius: var(--radius);
-    background: rgba(255,255,255,.015);
-    border: 1px solid var(--border);
-    line-height: 1.75;
-  }
-  .update-hint strong { color: var(--text-secondary); }
-
-  /* ===== Section Switch ===== */
-  .section-switch {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    justify-content: center;
-    gap: 6px;
-    padding: 10px 16px 0;
-  }
-  .section-switch a {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 8px 20px;
-    border-radius: 100px;
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-    color: var(--text-secondary);
-    border: 1px solid var(--border);
-    background: rgba(255,255,255,.02);
-    transition: all .2s ease;
-  }
-  .section-switch a:hover { color: var(--text); border-color: var(--border-hover); background: rgba(255,255,255,.05); }
-  .section-switch a.active {
-    background: var(--text);
-    color: var(--bg-deep);
-    border-color: var(--text);
-  }
-
-  .hidden { display: none !important; }
-
-  /* ===== Lightbox (for images on this page) ===== */
-  .lightbox {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    background: rgba(0,0,0,.88);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    cursor: zoom-out;
-    backdrop-filter: blur(12px);
-  }
-  .lightbox.show { display: flex; animation: lb-fade .2s ease; }
-  @keyframes lb-fade { from { opacity: 0; } to { opacity: 1; } }
-  .lightbox img {
-    max-width: 92vw;
-    max-height: 88vh;
-    border-radius: 12px;
-    object-fit: contain;
-    box-shadow: 0 12px 48px rgba(0,0,0,.5);
-  }
-
-  /* ===== Responsive ===== */
-  @media (max-width: 720px) {
-    .hero { padding: 48px 16px 36px; }
-    .hero-stats { gap: 24px; }
-    .hero-stat .num { font-size: 24px; }
-    .main-wrap { padding: 0 14px 56px; }
-    .card {
-      grid-template-columns: 1fr;
-      gap: 12px;
-      padding: 18px 18px;
-    }
-    .brand-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-    }
-    .card-body h3 { font-size: 15.5px; }
-    .card-meta span { font-size: 11.5px; }
-    .filter-btn { padding: 7px 16px; font-size: 12.5px; }
-    .section-header { margin: 28px 0 12px; }
-    .hero-meta { gap: 12px; font-size: 11.5px; }
-  }
-
-  @media (max-width: 420px) {
-    .hero h1 { font-size: 28px; }
-    .hero-stats { gap: 18px; }
-    .hero-stat .num { font-size: 21px; }
-    .links { gap: 6px; }
-    .link-btn, .report-btn { padding: 5px 11px; font-size: 11.5px; }
-  }
+<link rel="stylesheet" href="assets/hub.css"><style>
+.lightbox{
+ position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);
+ display:none;align-items:center;justify-content:center;cursor:zoom-out;
+ backdrop-filter:blur(12px);
+}
+.lightbox.show{display:flex;animation:lb-fade .2s ease;}
+@keyframes lb-fade{from{opacity:0;}to{opacity:1;}}
+.lightbox img{
+ max-width:92vw;max-height:88vh;border-radius:12px;object-fit:contain;
+ box-shadow:0 12px 48px rgba(0,0,0,.5);
+}
+.card-body h3 .tag{flex:none}
 </style>
 </head>
 <body>
-
 <!-- ===== Section Switch ===== -->
 <nav class="section-switch">
-  <a href="index.html" class="active">📱 发布会追踪</a>
-  <a href="system-updates.html">🔄 系统更新日志</a>
-  <a href="app-features.html">📋 功能清单</a>
+ <a href="index.html" class="active">发布会追踪</a>
+ <a href="system-updates.html">系统更新日志</a>
+ <a href="app-features.html">功能清单</a>
 </nav>
 
 <!-- ===== Hero ===== -->
 <section class="hero">
-  <div class="hero-badge"><span class="dot"></span>2026 · 全景追踪</div>
-  <h1>手机发布会 <em>追踪器 2026</em></h1>
-  <p class="hero-desc">华为 · 荣耀 · vivo · OPPO · 小米 · 苹果 · 三星 —— 全景追踪，深度报告</p>
-  <div class="hero-meta">
-    <span>📅 <strong>5–11 月</strong> 密集发布季</span>
-    <span>🔥 <strong>实时更新</strong></span>
-  </div>
-  <div class="hero-stats">
-    <div class="hero-stat"><div class="num">40</div><div class="label">场发布会</div></div>
-    <div class="hero-stat"><div class="num">8</div><div class="label">大品牌</div></div>
-    <div class="hero-stat"><div class="num">5–11月</div><div class="label">密集发布季</div></div>
-  </div>
+ <div class="wrap"><div class="hero-badge"><span class="dot"></span>2026 · 全景追踪</div>
+ <h1>手机发布会 <em>追踪器 2026</em></h1>
+ <p class="hero-desc">华为 · 荣耀 · vivo · OPPO · 小米 · 苹果 · 三星 —— 发布会全景与深度报告。</p>
+ <div class="hero-meta"><span><strong>5–11 月</strong>密集发布季</span>
+ <span><strong>实时更新</strong></span>
+ </div>
+ <div class="hero-stats"><div class="hero-stat"><div class="num">40</div><div class="label">场发布会</div></div>
+ <div class="hero-stat"><div class="num">8</div><div class="label">大品牌</div></div>
+ <div class="hero-stat"><div class="num">5–11月</div><div class="label">密集发布季</div></div>
+ </div>
+ </div>
 </section>
 
-<div class="main-wrap">
-  <!-- ===== Filter Bar ===== -->
-  <div class="filter-bar">
-    <button class="filter-btn active" data-filter="all">全部</button>
-    <button class="filter-btn" data-filter="released">已发布</button>
-    <button class="filter-btn" data-filter="upcoming">即将发布</button>
-    <button class="filter-btn" data-filter="later">稍晚发布</button>
-  </div>
+<div class="main-wrap"><!-- ===== Filter Bar ===== -->
+ <div class="filter-bar"><button class="filter-btn active" data-filter="all">全部</button>
+ <button class="filter-btn" data-filter="released">已发布</button>
+ <button class="filter-btn" data-filter="upcoming">即将发布</button>
+ <button class="filter-btn" data-filter="later">稍晚发布</button>
+ </div>
 
-  <!-- ===== 11月 ===== -->
-  <div class="section-header">
-    <span class="section-title">11 月</span>
-    <div class="section-line"></div>
-  </div>
+ <!-- ===== 11月 ===== -->
+ <div class="section-header"><span class="section-title">11 月</span>
+ <div class="section-line"></div>
+ </div>
 
-  <!-- ===== OPPO Reno17 系列 (11/16 成都发布) ===== -->
-  <div class="card" data-brand="oppo" data-status="released" style="--brand-accent: var(--oppo)">
-    <div class="brand-icon"><img src="images/logos/oppo.png" alt="OPPO"></div>
-    <div class="card-body">
-      <h3>OPPO Reno17 系列 · 梦核潮流美学 + 全焦段 4K 超清 6 秒长实况</h3>
-      <div class="card-meta">
-        <span>📅 11月16日 19:00 · 成都「OPPO Reno17 系列暨移动智能生态新品发布会」（已发布 · 11/20 开售）</span>
-        <span>📱 Reno17 6.56″ / Reno17 Pro 6.32″ 精致小直屏 · 奇遇喵配色（3D 冰透悬浮工艺 2.0·百万微透镜）· 晶盾玻璃 IP66/68/69/69K</span>
-        <span>📷 全焦段超清四主摄（Pro 2 亿像素主摄）· 4K 超清 6 秒长实况 + 实况调色盘 + 实况随心贴 · Natural Color / Natural Tone 3.0 保肤色</span>
-        <span>🤖 ColorOS 17 流体设计（凝光视效 + 潮汐引擎 + 极光引擎）· 后台保活 +55.6% · 相册滑动加载 +50%</span>
-        <span>🔋 全系 80W 有线快充 · ¥3599 起 / Pro ¥4199 起（国补后 3099 / 3699 起）</span>
-        <span>⌚ 同场发布 Watch 5 小方表 / Pad Air6 学习平板 / Enco Clip2 粉黛海</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-        <a class="report-btn" target="_blank" href="reports/opporeno17.html">
-          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          发布会报告
-        </a>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.oppo.com/cn/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          OPPO 官网
-        </a>
-      </div>
-    </div>
-  </div>
+ <!-- ===== OPPO Reno17 系列 (11/16 成都发布) ===== -->
+ <div class="card" data-brand="oppo" data-status="released" style="--brand-accent: var(--oppo)"><div class="brand-icon"><img src="images/logos/oppo.svg" alt="OPPO"></div>
+ <div class="card-body"><h3>OPPO Reno17 系列 · 梦核潮流美学</h3>
+ <div class="card-meta"><span>11月16日 19:00 · 成都「OPPO Reno17 系列暨移动智能生态新品发布会」（已发布 · 11/20 开售）</span>
+ <span>Reno17 6.56″ / Reno17 Pro 6.32″ 精致小直屏 · 奇遇喵配色（3D 冰透悬浮工艺 2.0·百万微透镜）· 晶盾玻璃 IP66/68/69/69K</span>
+ <span>全焦段超清四主摄（Pro 2 亿像素主摄）· 4K 超清 6 秒长实况 + 实况调色盘 + 实况随心贴 · Natural Color / Natural Tone 3.0 保肤色</span>
+ <span>ColorOS 17 流体设计（凝光视效 + 潮汐引擎 + 极光引擎）· 后台保活 +55.6% · 相册滑动加载 +50%</span>
+ <span>全系 80W 有线快充 · ¥3599 起 / Pro ¥4199 起（国补后 3099 / 3699 起）</span>
+ <span>同场发布 Watch 5 小方表 / Pad Air6 学习平板 / Enco Clip2 粉黛海</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/opporeno17.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 发布会报告
+ </a>
+ <a class="link-btn" href="https://www.oppo.com/cn/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ OPPO 官网
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <!-- ===== 小米 18 Pro 系列巴黎全球发布 (11/17) ===== -->
-  <div class="card" data-brand="xiaomi" data-status="released" style="--brand-accent: var(--xiaomi)">
-    <div class="brand-icon"><img src="images/logos/xiaomi.png" alt="小米"></div>
-    <div class="card-body">
-      <h3>小米 18 Pro 系列 · 巴黎全球发布（Pro / Pro Max 双旗舰出海）</h3>
-      <div class="card-meta">
-        <span>📅 11月17日 18:30（巴黎）· 小米 18 Pro 系列全球发布会（已发布 · 国内 9/23 首发 · 全球版 12 月陆续上市）</span>
-        <span>🌍 Pro 与 Pro Max 首次同时登陆国际市场（上代仅标准版出海）· Cosmic Blue / White / Velvet Red 三色</span>
-        <span>📱 后置副屏首次出海 · 隐私显示屏 + OLED LTPO 120Hz · 2nm 骁龙 8 Elite Gen 6</span>
-        <span>📷 徕卡联合调校双 2 亿像素影像系统 · 双尺寸旗舰定位</span>
-        <span>🔋 全球版电池略小于国行：Pro 6000mAh（国行 7000）/ Pro Max 7050mAh（国行 8500）· 快充规格保留</span>
-        <span>⌚ 同场发布 Watch S5（41mm）/ Smart Band 11 / 开放式 Clip TWS 耳机 / 四款米家家电</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-        <a class="report-btn" target="_blank" href="reports/mi18proglobal.html">
-          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          发布会报告
-        </a>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.mi.com/global/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          小米全球官网
-        </a>
-      </div>
-    </div>
-  </div>
+ <!-- ===== 小米 18 Pro 系列巴黎全球发布 (11/17) ===== -->
+ <div class="card" data-brand="xiaomi" data-status="released" style="--brand-accent: var(--xiaomi)"><div class="brand-icon"><img src="images/logos/xiaomi.svg" alt="小米"></div>
+ <div class="card-body"><h3>小米 18 Pro 系列 · 巴黎全球发布</h3>
+ <div class="card-meta"><span>11月17日 18:30（巴黎）· 小米 18 Pro 系列全球发布会（已发布 · 国内 9/23 首发 · 全球版 12 月陆续上市）</span>
+ <span>Pro 与 Pro Max 首次同时登陆国际市场（上代仅标准版出海）· Cosmic Blue / White / Velvet Red 三色</span>
+ <span>后置副屏首次出海 · 隐私显示屏 + OLED LTPO 120Hz · 2nm 骁龙 8 Elite Gen 6</span>
+ <span>徕卡联合调校双 2 亿像素影像系统 · 双尺寸旗舰定位</span>
+ <span>全球版电池略小于国行：Pro 6000mAh（国行 7000）/ Pro Max 7050mAh（国行 8500）· 快充规格保留</span>
+ <span>同场发布 Watch S5（41mm）/ Smart Band 11 / 开放式 Clip TWS 耳机 / 四款米家家电</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/mi18proglobal.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 发布会报告
+ </a>
+ <a class="link-btn" href="https://www.mi.com/global/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ 小米全球官网
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <!-- ===== 荣耀 700 系列 (11/23 武汉, 今日 14:30) ===== -->
-  <div class="card" data-brand="honor" data-status="upcoming" style="--brand-accent: var(--honor)">
-    <div class="brand-icon"><img src="images/logos/honor.png" alt="荣耀"></div>
-    <div class="card-body">
-      <h3>荣耀 700 系列 ·「背多纷」AI 灵动背屏（11/23 14:30 武汉）</h3>
-      <div class="card-meta">
-        <span>📅 11月23日 14:30 · 武汉「荣耀 700 系列追光之旅暨全场景新品发布会」（即将发布 · 今日下午）</span>
-        <span>📱 700 / 700 Pro / 700S 三款 · 1.72″ AI 灵动背屏（后置自拍取景 / AI 定制随心贴 / 闲聊陪伴 / 主动服务）</span>
-        <span>💓 背屏集成高精度 PPG 传感器：AI 一键微体检（1 分钟完成心率 / 血氧 / HRV 测量）</span>
-        <span>📷 全系 2 亿像素主摄 · 700 / 700 Pro 5000 万潜望长焦（3.5x 光学）· 4K 电影感 Live 全焦段直出 · G200 增距镜</span>
-        <span>🔋 全系 9000mAh 青海湖电池（7.96mm）· 80W 快充 · 1.5K 绿洲护眼屏（3840Hz 调光）</span>
-        <span>🤖 MagicOS 11（Android 17）· YOYO 豆包 AI 助手 · 骁龙 8 Gen 5 / 8s Gen 4 / 7 Gen 4 分层 · 鞠婧祎代言</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-upcoming">即将发布</span>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.honor.com/cn/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          荣耀官网
-        </a>
-      </div>
-    </div>
-  </div>
+ <!-- ===== 荣耀 700 系列 (11/23 武汉, 今日 14:30) ===== -->
+ <div class="card" data-brand="honor" data-status="released" style="--brand-accent: var(--honor)"><div class="brand-icon"><img src="images/logos/honor.svg" alt="荣耀"></div>
+ <div class="card-body"><h3>荣耀 700 系列 ·「背多纷」AI 灵动背屏</h3>
+ <div class="card-meta"><span>11月23日 · 武汉「荣耀 700 系列追光之旅暨全场景新品发布会」（已发布 · 11/27 首销）</span>
+ <span>700 / 700 Pro / 700S 三款 · 1.72″ AI 灵动背屏（后置自拍取景 / AI 定制随心贴 / 闲聊陪伴 / 主动服务）</span>
+ <span>背屏集成高精度 PPG 传感器：AI 一键微体检（1 分钟完成心率 / 血氧 / HRV 测量）</span>
+ <span>全系 2 亿像素主摄 · 700 / 700 Pro 5000 万潜望长焦（3.5x 光学）· 4K 电影感 Live 全焦段直出 · G200 增距镜</span>
+ <span>全系 9000mAh 青海湖电池（7.96mm）· 80W 快充 · 1.5K 绿洲护眼屏（3840Hz 调光）</span>
+ <span>MagicOS 11（Android 17）· YOYO AI 助手 · 骁龙 8 Gen 5 / 8s Gen 4 / 7 Gen 4 分层 · 国补 ¥2899 起 / Pro ¥4099 起</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/honor700.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 发布会报告
+ </a>
+ <a class="link-btn" href="https://www.honor.com/cn/news/honor-700-launch/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ 荣耀官网
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <!-- ===== 华为 Mate X8 (11/24 14:30) ===== -->
-  <div class="card" data-brand="huawei" data-status="upcoming" style="--brand-accent: #c4161c">
-    <div class="brand-icon"><img src="images/logos/huawei.png" alt="华为"></div>
-    <div class="card-body">
-      <h3>华为 Mate X8 · 大折叠旗舰「更大 · 更薄 · 更强」（11/24 14:30）</h3>
-      <div class="card-meta">
-        <span>📅 11月24日 14:30 · 华为 Mate X8 及全场景新品发布会（即将发布）</span>
-        <span>📱 横向内折 · 外屏约 6.5″ / 内屏 8.15″ · UTG 超薄柔性玻璃 · 官方海报主打「大 / 亮 / 平」</span>
-        <span>🎨 回归居中圆形 Deco + 三折叠同款宝石环 · 紫金锦 / 青云锦 / 丹霞锦 / 雪域白 / 苍穹黑五配色</span>
-        <span>⚡ 预计首发麒麟 9050 Pro（逻辑折叠 3D 架构）· 全系 16GB 起 · 工程机电池突破 6000mAh</span>
-        <span>📷 5000 万 RYYB 可变光圈主摄 + 5000 万潜望长焦 · 典藏版支持外接睿影 Z10 模块相机（1 英寸 / 10x 连续光变）</span>
-        <span>🤖 HarmonyOS 7 · 大屏多窗口 / 分屏办公适配（参数与价格以发布会官方为准）</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-upcoming">即将发布</span>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.huawei.com/cn/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          华为官网
-        </a>
-      </div>
-    </div>
-  </div>
+ <!-- ===== 华为 Mate X8 (11/24 14:30) ===== -->
+ <div class="card" data-brand="huawei" data-status="released" style="--brand-accent: #c4161c"><div class="brand-icon"><img src="images/logos/huawei.svg" alt="华为"></div>
+ <div class="card-body"><h3>华为 Mate X8 · 大折叠旗舰</h3>
+ <div class="card-meta"><span>11月24日 · 华为 Mate X8 及全场景新品发布会（已发布 · 11/24 18:08 预售 · 12/4 开售）</span>
+ <span>横向内折 · 外屏 6.54″ / 内屏 8.2″ · 展开 4.2mm / 折叠 8.95mm（华为史上最薄大折叠）</span>
+ <span>首创磁控展平 + 三段式高强钢支撑 · 玄武架构抗冲击 +200% · 天工铰链抗冲击 +100%</span>
+ <span>全系麒麟 9050 Pro + 新一代鸿蒙 · 整机性能较上代 +31% · 首款四卡三待大折叠</span>
+ <span>全焦段原生光学 · 全系支持睿影 Z10 模块相机 · 后置直播（外屏实时查看直播画面）</span>
+ <span>首发虚拟触控板 · 控显分离 · ¥12999 起 / 典藏版 ¥15999 起</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/huaweimatex8.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 发布会报告
+ </a>
+ <a class="link-btn" href="https://www.huawei.com/cn/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ 华为官网
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <!-- ===== vivo X500 系列印度发布 (11/26) ===== -->
-  <div class="card" data-brand="vivo" data-status="upcoming" style="--brand-accent: var(--vivo)">
-    <div class="brand-icon"><img src="images/logos/vivo.png" alt="vivo"></div>
-    <div class="card-body">
-      <h3>vivo X500 系列 · 印度发布（蔡司影像旗舰出海 · 11/26）</h3>
-      <div class="card-meta">
-        <span>📅 11月26日 12:00 IST · 印度发布会（即将发布 · 国内已于 9/21 首发）</span>
-        <span>📷 X500 / X500 Pro / X500 Pro Max 三款齐发 · 蔡司 200MP 长焦 · 2nm 天玑 9600 Pro · OriginOS 7</span>
-        <span>🎁 同场发布 200mm ZEISS 增距镜 Gen 2（全系兼容）/ 400mm Ultra 增距镜（仅 Pro Max）/ 摄影师套装 / 影像手柄 / Watch GT 2</span>
-        <span>🛒 印度首销 12 月初开始（以 vivo 印度官方为准）</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-upcoming">即将发布</span>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.vivo.com/in/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          vivo 印度官网
-        </a>
-      </div>
-    </div>
-  </div>
+ <!-- ===== vivo X500 系列印度发布 (11/26) ===== -->
+ <div class="card" data-brand="vivo" data-status="released" style="--brand-accent: var(--vivo)"><div class="brand-icon"><img src="images/logos/vivo.svg" alt="vivo"></div>
+ <div class="card-body"><h3>vivo X500 系列 · 印度发布</h3>
+ <div class="card-meta"><span>11月26日 · 印度发布会（已发布 · 国内已于 9/21 首发）· 12/3 印度开售</span>
+ <span>X500 / X500 Pro / X500 Pro Max 三款齐发 · Pro Max 蔡司 200MP APO 长焦 · 2nm 天玑 9600 Pro · OriginOS 7</span>
+ <span>同场发布 200mm ZEISS 增距镜 Gen 2 / 400mm Ultra 增距镜 / 摄影师套装 / Watch GT 2</span>
+ <span>印度价 ₹119999 起 / Pro ₹149999 起 / Pro Max ₹164999 起 · 仅中印发售</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/vivox500india.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 发布会报告
+ </a>
+ <a class="link-btn" href="https://www.vivo.com/in/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ vivo 印度官网
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <!-- ===== 10月 ===== -->
-  <div class="section-header">
-    <span class="section-title">10 月</span>
-    <div class="section-line"></div>
-  </div>
+ <!-- ===== 10月 ===== -->
+ <div class="section-header"><span class="section-title">10 月</span>
+ <div class="section-line"></div>
+ </div>
 
-  <div class="card" data-brand="huawei" data-status="released" style="--brand-accent: #c4161c">
-    <div class="brand-icon"><img src="images/logos/huawei.png" alt="华为"></div>
-    <div class="card-body">
-      <h3>华为 Mate 90 系列 · 首发韬定律 τ 芯片</h3>
-      <div class="card-meta">
-        <span>📅 10月1日 · 线上 · 华为Mate 90系列及全场景新品发布会（已发布 · 国庆开售 · ¥5999 起）</span>
-        <span>⚡ 首发韬定律逻辑折叠 τ 芯片：麒麟9030（标准版）/ 9035（Pro）/ 9050 Pro（Pro Max·RS）· 晶体管密度 238 MTr/mm² +28%</span>
-        <span>📱 全系回归直屏 · Pro Max/RS 双层OLED · 侧键3D超声波指纹 + 屏下3D结构光 · 卫星通信</span>
-        <span>🔋 硅碳负极 6500 / 7200 / 7500mAh · 全系整机性能较上代提升 27%–31%</span>
-        <span>📷 Pro Max/RS：5000万主摄 + 2亿潜望 · 第三代红枫原色 · 睿影 Z10 模块相机（另购 ¥5999）</span>
-        <span>📡 首发四卡三待 · 光学昆仑玻璃耐摔提升20倍</span>
-        <span>🤖 HarmonyOS 7 · 45万应用 + 3.5万鸿蒙游戏 · 9000万设备</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-        <a class="report-btn" target="_blank" href="reports/huaweimate90.html">
-          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          发布会报告
-        </a>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.huawei.com/cn/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          华为官网
-        </a>
-      </div>
-    </div>
-  </div>
+ <div class="card" data-brand="huawei" data-status="released" style="--brand-accent: #c4161c"><div class="brand-icon"><img src="images/logos/huawei.svg" alt="华为"></div>
+ <div class="card-body"><h3>华为 Mate 90 系列 · 首发韬定律 τ 芯片</h3>
+ <div class="card-meta"><span>10月1日 · 线上 · 华为Mate 90系列及全场景新品发布会（已发布 · 国庆开售 · ¥5999 起）</span>
+ <span>首发韬定律逻辑折叠 τ 芯片：麒麟9030（标准版）/ 9035（Pro）/ 9050 Pro（Pro Max·RS）· 晶体管密度 238 MTr/mm² +28%</span>
+ <span>全系回归直屏 · Pro Max/RS 双层OLED · 侧键3D超声波指纹 + 屏下3D结构光 · 卫星通信</span>
+ <span>硅碳负极 6500 / 7200 / 7500mAh · 全系整机性能较上代提升 27%–31%</span>
+ <span>Pro Max/RS：5000万主摄 + 2亿潜望 · 第三代红枫原色 · 睿影 Z10 模块相机（另购 ¥5999）</span>
+ <span>首发四卡三待 · 光学昆仑玻璃耐摔提升20倍</span>
+ <span>HarmonyOS 7 · 45万应用 + 3.5万鸿蒙游戏 · 9000万设备</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/huaweimate90.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 发布会报告
+ </a>
+ <a class="link-btn" href="https://www.huawei.com/cn/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ 华为官网
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <!-- ===== 10 月 ===== -->
-  <div class="section-header">
-    <span class="section-title">10 月</span>
-    <div class="section-line"></div>
-  </div>
+ <!-- ===== 10 月 ===== -->
+ <div class="section-header"><span class="section-title">10 月</span>
+ <div class="section-line"></div>
+ </div>
 
-  <!-- ===== iPhone Duo (Apple 首款折叠屏, 10/23 开售) ===== -->
-  <div class="card" data-brand="apple" data-status="released" style="--brand-accent: #888">
-    <div class="brand-icon"><img src="images/logos/apple.png" alt="苹果"></div>
-    <div class="card-body">
-      <h3>iPhone Duo · 苹果首款折叠屏（A20 Pro · 7.6″ 内屏）</h3>
-      <div class="card-meta">
-        <span>📅 9月9日 发布 · 10月16日预购 · 10月23日开售（已发布）</span>
-        <span>⚡ A20 Pro 芯片 · 双电池架构（内屏续航最高 31 小时视频，约 20 分钟充至 50%）</span>
-        <span>📱 7.6″ 内屏 + 5.4″ 外屏 · 展开面积比 iPhone 18 Pro Max 大 50% · Grade 5 钛金属 · IP68 · 3000nits · ProMotion 120Hz</span>
-        <span>📷 4800万融合双摄（48MP 主摄 + 48MP 超广角）· 12MP Center Stage 前摄 · 屏下 FaceTime 摄像头(1080p)</span>
-        <span>🤖 iOS 27 折叠专属重设计（内屏 Split View 双开 / 重设计灵动岛 / Call Context）· Apple Intelligence / Siri AI</span>
-        <span>💾 256GB/512GB/1TB/2TB · eSIM-only · Smart Take 免手持抓拍 / Duo Preview 外屏实时预览 / Kid Cue</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.apple.com/iphone-duo/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          苹果官网
-        </a>
-        <a class="link-btn" href="https://www.apple.com/newsroom/2026/10/open-up-to-new-possibilities-with-iphone-duo/" target="_blank">
-          <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
-          发布会官网
-        </a>
-        <a class="report-btn" target="_blank" href="reports/iphoneduo.html">发布会报告</a>
-      </div>
-    </div>
-  </div>
+ <!-- ===== iPhone Duo (Apple 首款折叠屏, 10/23 开售) ===== -->
+ <div class="card" data-brand="apple" data-status="released" style="--brand-accent: #888"><div class="brand-icon"><img src="images/logos/apple.svg" alt="苹果"></div>
+ <div class="card-body"><h3>iPhone Duo · 苹果首款折叠屏</h3>
+ <div class="card-meta"><span>9月9日 发布 · 10月16日预购 · 10月23日开售（已发布）</span>
+ <span>A20 Pro 芯片 · 双电池架构（内屏续航最高 31 小时视频，约 20 分钟充至 50%）</span>
+ <span>7.6″ 内屏 + 5.4″ 外屏 · 展开面积比 iPhone 18 Pro Max 大 50% · Grade 5 钛金属 · IP68 · 3000nits · ProMotion 120Hz</span>
+ <span>4800万融合双摄（48MP 主摄 + 48MP 超广角）· 12MP Center Stage 前摄 · 屏下 FaceTime 摄像头(1080p)</span>
+ <span>iOS 27 折叠专属重设计（内屏 Split View 双开 / 重设计灵动岛 / Call Context）· Apple Intelligence / Siri AI</span>
+ <span>256GB/512GB/1TB/2TB · eSIM-only · Smart Take 免手持抓拍 / Duo Preview 外屏实时预览 / Kid Cue</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/iphoneduo.html">发布会报告</a>
+ <a class="link-btn" href="https://www.apple.com/iphone-duo/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ 苹果官网
+ </a>
+ <a class="link-btn" href="https://www.apple.com/newsroom/2026/10/open-up-to-new-possibilities-with-iphone-duo/" target="_blank"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+ 发布会官网
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <!-- ===== iQOO Neo 12 (vivo 性能子品牌, 10/28) ===== -->
-  <div class="card" data-brand="iqoo" data-status="released" style="--brand-accent: #00b8c9">
-    <div class="brand-icon"><img src="images/logos/iqoo.svg" alt="iQOO"></div>
-    <div class="card-body">
-      <h3>iQOO Neo 12 · 散热电竞新机（10/28 发布）</h3>
-      <div class="card-meta">
-        <span>📅 10月28日 发布并全渠道开售（已发布）</span>
-        <span>⚡ 第五代骁龙8至尊版 + 自研电竞芯片 Q3 双芯 · 冰穹风冷主动散热（重载降 7.2℃）</span>
-        <span>📱 2K 185Hz 超冠屏（「天空之镜」pTSF 材料，2200nits）· 9000mAh + 100W 闪充</span>
-        <span>📷 5000万索尼大底主摄（OIS）+ 800万超广角</span>
-        <span>🤖 OriginOS 7（小 V 助手 + 蓝心大模型 4.0）</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.iqoo.com/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          iQOO 官网
-        </a>
-        <a class="report-btn" target="_blank" href="reports/iqooneo12.html">发布会报告</a>
-      </div>
-    </div>
-  </div>
+ <!-- ===== iQOO Neo 12 (vivo 性能子品牌, 10/28) ===== -->
+ <div class="card" data-brand="iqoo" data-status="released" style="--brand-accent: #00b8c9"><div class="brand-icon"><img src="images/logos/iqoo.svg" alt="iQOO"></div>
+ <div class="card-body"><h3>iQOO Neo 12 · 散热电竞新机</h3>
+ <div class="card-meta"><span>10月28日 发布并全渠道开售（已发布）</span>
+ <span>第五代骁龙8至尊版 + 自研电竞芯片 Q3 双芯 · 冰穹风冷主动散热（重载降 7.2℃）</span>
+ <span>2K 185Hz 超冠屏（「天空之镜」pTSF 材料，2200nits）· 9000mAh + 100W 闪充</span>
+ <span>5000万索尼大底主摄（OIS）+ 800万超广角</span>
+ <span>OriginOS 7（小 V 助手 + 蓝心大模型 4.0）</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/iqooneo12.html">发布会报告</a>
+ <a class="link-btn" href="https://www.iqoo.com/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ iQOO 官网
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <!-- ===== Samsung W27 (三星心系天下, 10/29) ===== -->
-  <div class="card" data-brand="samsung" data-status="released" style="--brand-accent: var(--samsung)">
-    <div class="brand-icon"><img src="images/logos/samsung.png" alt="三星"></div>
-    <div class="card-body">
-      <h3>Samsung W27 · 心系天下商务折叠（基于 Z Fold 8）</h3>
-      <div class="card-meta">
-        <span>📅 10月29日 发布（已发布）· 11月13日全渠道开售</span>
-        <span>⚡ 基于 Galaxy Z Fold 8 系列 · 三星×中国电信第十九代「心系天下」</span>
-        <span>📱 外屏6.5″ / 内屏8.0″ 第二代动态AMOLED（3000nits）· 215g · 折叠8.9mm / 展开4.1mm · 金边设计</span>
-        <span>📷 2亿主摄 + 5000万超广角 + 1000万3x长焦 · 8K30fps · 电影级 LUT</span>
-        <span>🤖 One UI 9 + Galaxy AI 商务套件（即时简报 / 智能收藏 / 即圈即搜）· 天通卫星通信</span>
-        <span>💰 18999元(512GB) / 21999元(1TB) 万元级高端礼遇线</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.samsung.com/cn/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          三星官网
-        </a>
-        <a class="report-btn" target="_blank" href="reports/samsungw27.html">发布会报告</a>
-      </div>
-    </div>
-  </div>
+ <!-- ===== Samsung W27 (三星心系天下, 10/29) ===== -->
+ <div class="card" data-brand="samsung" data-status="released" style="--brand-accent: var(--samsung)"><div class="brand-icon"><img src="images/logos/samsung.svg" alt="三星"></div>
+ <div class="card-body"><h3>Samsung W27 · 心系天下商务折叠</h3>
+ <div class="card-meta"><span>10月29日 发布（已发布）· 11月13日全渠道开售</span>
+ <span>基于 Galaxy Z Fold 8 系列 · 三星×中国电信第十九代「心系天下」</span>
+ <span>外屏6.5″ / 内屏8.0″ 第二代动态AMOLED（3000nits）· 215g · 折叠8.9mm / 展开4.1mm · 金边设计</span>
+ <span>2亿主摄 + 5000万超广角 + 1000万3x长焦 · 8K30fps · 电影级 LUT</span>
+ <span>One UI 9 + Galaxy AI 商务套件（即时简报 / 智能收藏 / 即圈即搜）· 天通卫星通信</span>
+ <span>18999元(512GB) / 21999元(1TB) 万元级高端礼遇线</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/samsungw27.html">发布会报告</a>
+ <a class="link-btn" href="https://www.samsung.com/cn/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ 三星官网
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <!-- ===== 华为双十一焕新季 (10/28 线上发布会) ===== -->
-  <div class="card" data-brand="huawei" data-status="released" style="--brand-accent: #c4161c">
-    <div class="brand-icon"><img src="images/logos/huawei.png" alt="华为"></div>
-    <div class="card-body">
-      <h3>华为双十一焕新季 · Pura 90 Plus / 畅享100 / FreeClip 2 / 路由 X2 Pro</h3>
-      <div class="card-meta">
-        <span>📅 10月28日 线上发布会（已发布）· 多款 10月31日 10:08 开售</span>
-        <span>⚡ 何刚升任华为董事后首场终端发布会 · Mate 90 十大黑科技再梳理</span>
-        <span>📱 Pura 90 Plus：麒麟9025 · 6.8″ 等深四曲屏 · 一英寸 RYYB 主摄 + 可变光圈 · 5499元起</span>
-        <span>📱 畅享100 系列：麒麟8系 · 8800mAh 巨鲸电池 · 鸿蒙星盾防诈 · 1399元起</span>
-        <span>🤖 HarmonyOS 7 · 红枫原色影像 · XMAGE 智拍 · 四卡三待</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.huawei.com/cn/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          华为官网
-        </a>
-        <a class="report-btn" target="_blank" href="reports/huawei-1111.html">发布会报告</a>
-      </div>
-    </div>
-  </div>
+ <!-- ===== 华为双十一焕新季 (10/28 线上发布会) ===== -->
+ <div class="card" data-brand="huawei" data-status="released" style="--brand-accent: #c4161c"><div class="brand-icon"><img src="images/logos/huawei.svg" alt="华为"></div>
+ <div class="card-body"><h3>华为双十一焕新季 · Pura 90 Plus / 畅享100</h3>
+ <div class="card-meta"><span>10月28日 线上发布会（已发布）· 多款 10月31日 10:08 开售</span>
+ <span>何刚升任华为董事后首场终端发布会 · Mate 90 十大黑科技再梳理</span>
+ <span>Pura 90 Plus：麒麟9025 · 6.8″ 等深四曲屏 · 一英寸 RYYB 主摄 + 可变光圈 · 5499元起</span>
+ <span>畅享100 系列：麒麟8系 · 8800mAh 巨鲸电池 · 鸿蒙星盾防诈 · 1399元起</span>
+ <span>HarmonyOS 7 · 红枫原色影像 · XMAGE 智拍 · 四卡三待</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/huawei-1111.html">发布会报告</a>
+ <a class="link-btn" href="https://www.huawei.com/cn/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ 华为官网
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <!-- ===== 9月 ===== -->
-  <div class="section-header">
-    <span class="section-title">9 月</span>
-    <div class="section-line"></div>
-  </div>
+ <!-- ===== 9月 ===== -->
+ <div class="section-header"><span class="section-title">9 月</span>
+ <div class="section-line"></div>
+ </div>
 
-  <div class="card" data-brand="huawei" data-status="released" style="--brand-accent: #c4161c">
-    <div class="brand-icon"><img src="images/logos/huawei.png" alt="华为"></div>
-    <div class="card-body">
-      <h3>华为 Mate XT 2 非凡大师 + HarmonyOS 7 · 三折叠 / 阔直板双旗舰</h3>
-      <div class="card-meta">
-        <span>📅 9月7日 14:30 · 广州 HarmonyOS 7 | Mate XT 2 发布会（已发布 · 8/31 开启预订）</span>
-        <span>⚡ 麒麟9050 Pro · 逻辑折叠（晶圆对晶圆混合键合）</span>
-        <span>📱 Mate XT 2：展翼三折叠 展开3.5mm · 灵盾硬件防窥屏</span>
-        <span>📱 Pura X View：全球首款阔直板 16:9.5 · 6500nits · 201g · 7000mAh</span>
-        <span>🤖 HarmonyOS 7：小艺系统级智能体中枢 + 性能大模型 + 超空间存储</span>
-        <span>👤 刘德华任 Mate XT 2 非凡大师品牌大使 · 起售超2万元</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.huawei.com/cn/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          华为官网
-        </a>
-        <a class="link-btn" href="https://www.huawei.com/cn/technologies/harmonyos/" target="_blank">
-          <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
-          发布会官网
-        </a>
-        <a class="report-btn" target="_blank" href="reports/huaweimatext2.html">
-          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          发布会报告
-        </a>
-      </div>
-    </div>
-  </div>
+ <div class="card" data-brand="huawei" data-status="released" style="--brand-accent: #c4161c"><div class="brand-icon"><img src="images/logos/huawei.svg" alt="华为"></div>
+ <div class="card-body"><h3>华为 Mate XT 2 非凡大师 + HarmonyOS 7 · 三折叠</h3>
+ <div class="card-meta"><span>9月7日 14:30 · 广州 HarmonyOS 7 | Mate XT 2 发布会（已发布 · 8/31 开启预订）</span>
+ <span>麒麟9050 Pro · 逻辑折叠（晶圆对晶圆混合键合）</span>
+ <span>Mate XT 2：展翼三折叠 展开3.5mm · 灵盾硬件防窥屏</span>
+ <span>Pura X View：全球首款阔直板 16:9.5 · 6500nits · 201g · 7000mAh</span>
+ <span>HarmonyOS 7：小艺系统级智能体中枢 + 性能大模型 + 超空间存储</span>
+ <span>刘德华任 Mate XT 2 非凡大师品牌大使 · 起售超2万元</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/huaweimatext2.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 发布会报告
+ </a>
+ <a class="link-btn" href="https://www.huawei.com/cn/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ 华为官网
+ </a>
+ <a class="link-btn" href="https://www.huawei.com/cn/technologies/harmonyos/" target="_blank"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+ 发布会官网
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <div class="card" data-brand="xiaomi" data-status="released" style="--brand-accent: #ff6900">
-    <div class="brand-icon"><img src="images/logos/xiaomi.png" alt="小米"></div>
-    <div class="card-body">
-      <h3>小米 18 Fold · 首款"中折叠"万元旗舰 · 首发自研玄戒O3</h3>
-      <div class="card-meta">
-        <span>📅 9月7日 19:00 · 小米秋季旗舰新品发布会（已发布 · 9/7 预售 / 9/10 首销）</span>
-        <span>📐 首创"中折叠"形态：5.38" 外屏 + 7.58" 内屏 · √2:1 纸张比例 · 展开 5.02mm / 折叠 10.68mm / 219g</span>
-        <span>⚡ 首发自研玄戒 O3（台积电3nm · 240亿晶体管 · 10核全大核 4.35GHz · 安兔兔561万分）· 首发长鑫 LPDDR6 113.8GB/s</span>
-        <span>📷 徕卡 Summilux 三摄：2亿 HP5 主摄 OIS + 5000万潜望 3.5x + 5000万超广角 · 8K24fps</span>
-        <span>🔋 6000mAh 金沙江电池（含硅20%）· 67W有线 + 50W无线 · 双层UTG + 龙晶玻璃3.0 · IP58/IP59</span>
-        <span>💰 10999 元起 · 16GB+1TB 14999 元 · 氮化硅陶瓷特别版 15999 元限量1500台</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.mi.com/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          小米官网
-        </a>
-        <a class="report-btn" target="_blank" href="reports/xiaomi18fold.html">
-          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          发布会报告
-        </a>
-      </div>
-    </div>
-  </div>
+ <div class="card" data-brand="xiaomi" data-status="released" style="--brand-accent: #ff6900"><div class="brand-icon"><img src="images/logos/xiaomi.svg" alt="小米"></div>
+ <div class="card-body"><h3>小米 18 Fold · 首款"中折叠"万元旗舰 · 首发自研玄戒O3</h3>
+ <div class="card-meta"><span>9月7日 19:00 · 小米秋季旗舰新品发布会（已发布 · 9/7 预售 / 9/10 首销）</span>
+ <span>首创"中折叠"形态：5.38" 外屏 + 7.58" 内屏 · √2:1 纸张比例 · 展开 5.02mm / 折叠 10.68mm / 219g</span>
+ <span>首发自研玄戒 O3（台积电3nm · 240亿晶体管 · 10核全大核 4.35GHz · 安兔兔561万分）· 首发长鑫 LPDDR6 113.8GB/s</span>
+ <span>徕卡 Summilux 三摄：2亿 HP5 主摄 OIS + 5000万潜望 3.5x + 5000万超广角 · 8K24fps</span>
+ <span>6000mAh 金沙江电池（含硅20%）· 67W有线 + 50W无线 · 双层UTG + 龙晶玻璃3.0 · IP58/IP59</span>
+ <span>10999 元起 · 16GB+1TB 14999 元 · 氮化硅陶瓷特别版 15999 元限量1500台</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/xiaomi18fold.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 发布会报告
+ </a>
+ <a class="link-btn" href="https://www.mi.com/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ 小米官网
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <div class="card" data-brand="apple" data-status="released" style="--brand-accent: #888">
-    <div class="brand-icon"><img src="images/logos/apple.png" alt="苹果"></div>
-    <div class="card-body">
-      <h3>iPhone 18 Pro系列 + iPhone Ultra折叠屏 · "Awe dropping"</h3>
-      <div class="card-meta">
-        <span>📅 9月9日(北京时间凌晨1点) · Apple Park "Awe dropping" 发布会（已举行 · 9/9 首场特努斯主题演讲）</span>
-        <span>⚡ A20 Pro 2nm · 首款横向折叠屏 iPhone Ultra（7.8" 内屏 / 5.5" 外屏，4:3）</span>
-        <span>📡 自研 C2 基带</span>
-        <span>📷 可变光圈镜头 + 三层堆叠传感器</span>
-        <span>🤖 iOS 27 正式版 9/14 已推送：Siri AI 独立 App + 屏幕感知 + 候补名单机制</span>
-        <span>💰 折叠版预计 1800–2500 美元；标准版 iPhone 18 / Air 2 推迟至 2027 春</span>
-        <span>👤 库克 9/1 卸任 CEO，特努斯接任，本场为其首场秋季发布会</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.apple.com.cn/iphone/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          iPhone官网
-        </a>
-        <a class="link-btn" href="https://www.apple.com/apple-events/" target="_blank">
-          <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
-          发布会回放
-        </a>
-        <a class="report-btn" target="_blank" href="reports/iphone18.html">
-          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          发布会报告
-        </a>
-      </div>
-    </div>
-  </div>
+ <div class="card" data-brand="apple" data-status="released" style="--brand-accent: #888"><div class="brand-icon"><img src="images/logos/apple.svg" alt="苹果"></div>
+ <div class="card-body"><h3>iPhone 18 Pro系列 + iPhone Ultra折叠屏</h3>
+ <div class="card-meta"><span>9月9日(北京时间凌晨1点) · Apple Park "Awe dropping" 发布会（已举行 · 9/9 首场特努斯主题演讲）</span>
+ <span>A20 Pro 2nm · 首款横向折叠屏 iPhone Ultra（7.8" 内屏 / 5.5" 外屏，4:3）</span>
+ <span>自研 C2 基带</span>
+ <span>可变光圈镜头 + 三层堆叠传感器</span>
+ <span>iOS 27 正式版 9/14 已推送：Siri AI 独立 App + 屏幕感知 + 候补名单机制</span>
+ <span>折叠版预计 1800–2500 美元；标准版 iPhone 18 / Air 2 推迟至 2027 春</span>
+ <span>库克 9/1 卸任 CEO，特努斯接任，本场为其首场秋季发布会</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/iphone18.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 发布会报告
+ </a>
+ <a class="link-btn" href="https://www.apple.com.cn/iphone/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ iPhone官网
+ </a>
+ <a class="link-btn" href="https://www.apple.com/apple-events/" target="_blank"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+ 发布会回放
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <div class="card" data-brand="mediatek" data-status="released" style="--brand-accent: #f5a623">
-    <div class="brand-icon"><img src="images/logos/mediatek.svg" alt="联发科"></div>
-    <div class="card-body">
-      <h3>天玑9600 系列 · 首款 2nm 安卓旗舰芯 · 智能体AI芯片</h3>
-      <div class="card-meta">
-        <span>📅 9月15日 14:30 · 深圳 · MediaTek 天玑9600系列发布会（已发布 · 9600 Pro + 9600M 双芯）</span>
-        <span>⚡ 台积电2nm DTCO 联合优化 · 330亿晶体管 · 2+3+3 全大核（2×C2-Ultra 4.55GHz）· 单核+17% / 多核+15% / 多核峰值功耗-61%</span>
-        <span>🧠 双NPU + 天玑AI智能体化引擎3.0：LLM预填充+51% · 每瓦词元+55% · 端侧30B MoE大模型</span>
-        <span>🎮 G2-Ultra NX GPU：性能+27% 功耗-24% 光追+18% · 185帧 · 第三代光追+倍帧4.0</span>
-        <span>📷 Imagiq 1290：4K240 原生慢动作 · 4K120 Log · 17EV 微单级动态范围</span>
-        <span>🚀 首发LPDDR6 + UFS 5.0 · 首发机型：vivo X500 Pro / OPPO Find X10 系列</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.mediatek.com/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          联发科官网
-        </a>
-        <a class="report-btn" target="_blank" href="reports/dimensity9600.html">
-          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          发布会报告
-        </a>
-      </div>
-    </div>
-  </div>
+ <div class="card" data-brand="mediatek" data-status="released" style="--brand-accent: #f5a623"><div class="brand-icon"><img src="images/logos/mediatek.svg" alt="联发科"></div>
+ <div class="card-body"><h3>天玑9600 系列 · 首款 2nm 安卓旗舰芯 · 智能体AI芯片</h3>
+ <div class="card-meta"><span>9月15日 14:30 · 深圳 · MediaTek 天玑9600系列发布会（已发布 · 9600 Pro + 9600M 双芯）</span>
+ <span>台积电2nm DTCO 联合优化 · 330亿晶体管 · 2+3+3 全大核（2×C2-Ultra 4.55GHz）· 单核+17% / 多核+15% / 多核峰值功耗-61%</span>
+ <span>双NPU + 天玑AI智能体化引擎3.0：LLM预填充+51% · 每瓦词元+55% · 端侧30B MoE大模型</span>
+ <span>G2-Ultra NX GPU：性能+27% 功耗-24% 光追+18% · 185帧 · 第三代光追+倍帧4.0</span>
+ <span>Imagiq 1290：4K240 原生慢动作 · 4K120 Log · 17EV 微单级动态范围</span>
+ <span>首发LPDDR6 + UFS 5.0 · 首发机型：vivo X500 Pro / OPPO Find X10 系列</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/dimensity9600.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 发布会报告
+ </a>
+ <a class="link-btn" href="https://www.mediatek.com/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ 联发科官网
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <div class="card" data-brand="vivo" data-status="released" style="--brand-accent: var(--vivo)">
-    <div class="brand-icon"><img src="images/logos/vivo.png" alt="vivo"></div>
-    <div class="card-body">
-      <h3>vivo X500 系列 · 2nm 影像旗舰 · "灭霸500"</h3>
-      <div class="card-meta">
-        <span>📅 9月21日 · vivo X500系列发布会（周杰伦任影像大使 · 已举行 · 注：网传日历标 9/16 实为 OriginOS 7 开发者大会场次）</span>
-        <span>⚡ 标准版天玑9600（3nm）/ Pro·Pro Max 首发天玑9600 Pro（台积电2nm · 主频近5GHz）</span>
-        <span>📷 蓝图×索尼 LOFIC 超动态主摄 17EV · Pro Max 蔡司2亿 APO 潜望（1/1.4" · 400mm增距）· 4K240fps 慢动作直出</span>
-        <span>🔋 全系 7000mAh+（Pro Max 冲 8000mAh）· 100W有线</span>
-        <span>📱 全系直屏 3D超声波指纹 · IP68/IP69 · 首发OriginOS 7（Android 17 · 蓝心智能体）</span>
-        <span>💰 预计 3999–6999 元区间</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-        <a class="report-btn" target="_blank" href="reports/vivox500.html">
-          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          发布会报告
-        </a>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.vivo.com.cn/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          vivo官网
-        </a>
-      </div>
-    </div>
-  </div>
+ <div class="card" data-brand="vivo" data-status="released" style="--brand-accent: var(--vivo)"><div class="brand-icon"><img src="images/logos/vivo.svg" alt="vivo"></div>
+ <div class="card-body"><h3>vivo X500 系列 · 2nm 影像旗舰 · "灭霸500"</h3>
+ <div class="card-meta"><span>9月21日 · vivo X500系列发布会（周杰伦任影像大使 · 已举行 · 注：网传日历标 9/16 实为 OriginOS 7 开发者大会场次）</span>
+ <span>标准版天玑9600（3nm）/ Pro·Pro Max 首发天玑9600 Pro（台积电2nm · 主频近5GHz）</span>
+ <span>蓝图×索尼 LOFIC 超动态主摄 17EV · Pro Max 蔡司2亿 APO 潜望（1/1.4" · 400mm增距）· 4K240fps 慢动作直出</span>
+ <span>全系 7000mAh+（Pro Max 冲 8000mAh）· 100W有线</span>
+ <span>全系直屏 3D超声波指纹 · IP68/IP69 · 首发OriginOS 7（Android 17 · 蓝心智能体）</span>
+ <span>预计 3999–6999 元区间</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/vivox500.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 发布会报告
+ </a>
+ <a class="link-btn" href="https://www.vivo.com.cn/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ vivo官网
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <div class="card" data-brand="oppo" data-status="released" style="--brand-accent: var(--oppo)">
-    <div class="brand-icon"><img src="images/logos/oppo.png" alt="OPPO"></div>
-    <div class="card-body">
-      <h3>OPPO Find X10 系列 · 8K全焦段电影机</h3>
-      <div class="card-meta">
-        <span>📅 9月22日 19:00 · Find X10系列发布会（已发布 · 9/24 上市 · 标准版 ¥4674 起）</span>
-        <span>⚡ 天玑9600 · 8000mAh 大电池 · 80W有线 + 50W无线</span>
-        <span>📷 "8K全焦段电影机"：标准版双2亿像素 · Pro Max 三2亿传感器 · 哈苏联名 + 哈苏增距镜</span>
-        <span>📱 0.99mm 极窄四等边 6.59" 直屏 · 原色光谱发光材料 · 3840Hz 高频PWM</span>
-        <span>🤖 ColorOS 17 AI · 端侧 AndesGPT 已完成大模型备案 · Agent化小布助手</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-        <a class="report-btn" target="_blank" href="reports/oppofindx10.html">
-          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          发布会报告
-        </a>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.oppo.com/cn/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          OPPO官网
-        </a>
-      </div>
-    </div>
-  </div>
+ <div class="card" data-brand="oppo" data-status="released" style="--brand-accent: var(--oppo)"><div class="brand-icon"><img src="images/logos/oppo.svg" alt="OPPO"></div>
+ <div class="card-body"><h3>OPPO Find X10 系列 · 8K全焦段电影机</h3>
+ <div class="card-meta"><span>9月22日 19:00 · Find X10系列发布会（已发布 · 9/24 上市 · 标准版 ¥4674 起）</span>
+ <span>天玑9600 · 8000mAh 大电池 · 80W有线 + 50W无线</span>
+ <span>"8K全焦段电影机"：标准版双2亿像素 · Pro Max 三2亿传感器 · 哈苏联名 + 哈苏增距镜</span>
+ <span>0.99mm 极窄四等边 6.59" 直屏 · 原色光谱发光材料 · 3840Hz 高频PWM</span>
+ <span>ColorOS 17 AI · 端侧 AndesGPT 已完成大模型备案 · Agent化小布助手</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/oppofindx10.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 发布会报告
+ </a>
+ <a class="link-btn" href="https://www.oppo.com/cn/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ OPPO官网
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <div class="card" data-brand="xiaomi" data-status="released" style="--brand-accent: var(--xiaomi)">
-    <div class="brand-icon"><img src="images/logos/xiaomi.png" alt="小米"></div>
-    <div class="card-body">
-      <h3>小米18 Pro系列 · 全球首发骁龙8 Elite Gen6</h3>
-      <div class="card-meta">
-        <span>📅 9月23日 · 小米18 Pro系列发布会（已发布 · Pro ¥5999 / Pro Max ¥6999 起 · 标准版 12 月）</span>
-        <span>⚡ 18 Pro 骁龙8E6 / Pro Max 骁龙8EE6 · 台积电N2P 2nm工艺</span>
-        <span>📷 双2亿像素徕卡主摄 + 2亿潜望长焦（3.2倍光学）</span>
-        <span>📱 6.4"/6.9" OLED · 首次将 Pro 系列推向全球市场</span>
-        <span>🔋 金沙江电池 7000 / 8500mAh · LPDDR6 + UFS4.1</span>
-        <span>🖥️ AI智窗背屏 · 硬件级智能隐私显示</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-        <a class="report-btn" target="_blank" href="reports/mi18pro.html">
-          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          发布会报告
-        </a>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.mi.com/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          小米官网
-        </a>
-      </div>
-    </div>
-  </div>
+ <div class="card" data-brand="xiaomi" data-status="released" style="--brand-accent: var(--xiaomi)"><div class="brand-icon"><img src="images/logos/xiaomi.svg" alt="小米"></div>
+ <div class="card-body"><h3>小米18 Pro系列 · 全球首发骁龙8 Elite Gen6</h3>
+ <div class="card-meta"><span>9月23日 · 小米18 Pro系列发布会（已发布 · Pro ¥5999 / Pro Max ¥6999 起 · 标准版 12 月）</span>
+ <span>18 Pro 骁龙8E6 / Pro Max 骁龙8EE6 · 台积电N2P 2nm工艺</span>
+ <span>双2亿像素徕卡主摄 + 2亿潜望长焦（3.2倍光学）</span>
+ <span>6.4"/6.9" OLED · 首次将 Pro 系列推向全球市场</span>
+ <span>金沙江电池 7000 / 8500mAh · LPDDR6 + UFS4.1</span>
+ <span>AI智窗背屏 · 硬件级智能隐私显示</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/mi18pro.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 发布会报告
+ </a>
+ <a class="link-btn" href="https://www.mi.com/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ 小米官网
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <div class="card" data-brand="honor" data-status="released" style="--brand-accent: var(--honor)">
-    <div class="brand-icon"><img src="images/logos/honor.png" alt="荣耀"></div>
-    <div class="card-body">
-      <h3>荣耀 Magic9 系列 · ARRI电影影像 · 万级电池</h3>
-      <div class="card-meta">
-        <span>📅 9月28日 19:00 · 北京 · 荣耀Magic9系列发布会（已发布 · ¥4499 起）</span>
-        <span>⚡ 骁龙8EE6（2nm）· LPDDR6 + UFS4.1 · IP69</span>
-        <span>📷 ARRI阿莱联名：2亿主摄（1/1.28" f/1.57）+ 2亿潜望长焦 · CIPA 8.0防抖 · LogC3电影曲线</span>
-        <span>🤳 安卓首发前置方形画幅 · 竖握横拍 · 行业首发电影级枪麦</span>
-        <span>🔋 青海湖刀片电池：超能版 11000mAh 行业量产纪录 + 主动风冷风扇</span>
-        <span>🖥️ 至臻黑钻屏：10000nits峰值 · 反射率1.5% · 25倍耐摔</span>
-        <span>🤖 MagicOS 11 · 397B智能体大模型 · 系统级Agent Harness</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-        <a class="report-btn" target="_blank" href="reports/honormagic9.html">
-          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          发布会报告
-        </a>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.honor.cn/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          荣耀官网
-        </a>
-      </div>
-    </div>
-  </div>
+ <div class="card" data-brand="honor" data-status="released" style="--brand-accent: var(--honor)"><div class="brand-icon"><img src="images/logos/honor.svg" alt="荣耀"></div>
+ <div class="card-body"><h3>荣耀 Magic9 系列 · ARRI电影影像 · 万级电池</h3>
+ <div class="card-meta"><span>9月28日 19:00 · 北京 · 荣耀Magic9系列发布会（已发布 · ¥4499 起）</span>
+ <span>骁龙8EE6（2nm）· LPDDR6 + UFS4.1 · IP69</span>
+ <span>ARRI阿莱联名：2亿主摄（1/1.28" f/1.57）+ 2亿潜望长焦 · CIPA 8.0防抖 · LogC3电影曲线</span>
+ <span>安卓首发前置方形画幅 · 竖握横拍 · 行业首发电影级枪麦</span>
+ <span>青海湖刀片电池：超能版 11000mAh 行业量产纪录 + 主动风冷风扇</span>
+ <span>至臻黑钻屏：10000nits峰值 · 反射率1.5% · 25倍耐摔</span>
+ <span>MagicOS 11 · 397B智能体大模型 · 系统级Agent Harness</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/honormagic9.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 发布会报告
+ </a>
+ <a class="link-btn" href="https://www.honor.cn/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ 荣耀官网
+ </a>
+ </div>
+ </div>
+ </div>
 
 
-  <!-- ===== 8月 ===== -->
-  <div class="section-header">
-    <span class="section-title">8 月</span>
-    <div class="section-line"></div>
-  </div>
+ <!-- ===== 8月 ===== -->
+ <div class="section-header"><span class="section-title">8 月</span>
+ <div class="section-line"></div>
+ </div>
 
-  <div class="card" data-brand="vivo" data-status="released" style="--brand-accent: #00f0ff">
-    <div class="brand-icon"><img src="images/logos/vivo.png" alt="iQOO"></div>
-    <div class="card-body">
-      <h3>iQOO Neo11 至尊版 · 性能续航双至尊</h3>
-      <div class="card-meta">
-        <span>📅 8月18日 19:00 · "胜不可挡"发布会（已发布 · 8月18–24首销）</span>
-        <span>⚡ 天玑9500M（iQOO×MediaTek 联合定制，台积电3nm全大核）</span>
-        <span>📱 6.83" 2K 护眼超冠屏（维信诺F2 · 514PPI · 144Hz · 2000nits全屏峰值）</span>
-        <span>🔋 9100mAh 蓝海电池（第四代硅碳 · 886Wh/L）+ 100W闪充 + 全局直驱供电2.0</span>
-        <span>🎮 自研电竞芯片Q2：2K+144FPS 超分超帧并发 · 8K冰穹VC散热</span>
-        <span>🌐 寰宇电竞Wi-Fi三芯片：220米超远连接 · 穿4堵墙 · KPL认证</span>
-        <span>🛡️ IP68&IP69 防水 + 超声波3D指纹 + 磐石玻璃 + 军标抗冲击</span>
-        <span>🤖 出厂 OriginOS 6.0（蓝心小V / 《王者荣耀》原子通知 / 5年持久流畅）</span>
-        <span>💰 首销3399元起（国补到手2899元起）· 4版本 12+256 至 16+512</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.iqoo.com/cn" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          iQOO官网
-        </a>
-        <a class="link-btn" href="https://www.ithome.com/0/991/304.htm" target="_blank">
-          <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
-          发布回放
-        </a>
-        <a class="report-btn" target="_blank" href="reports/iqooneo11.html">
-          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          发布会报告
-        </a>
-      </div>
-    </div>
-  </div>
+ <div class="card" data-brand="vivo" data-status="released" style="--brand-accent: #00f0ff"><div class="brand-icon"><img src="images/logos/vivo.svg" alt="iQOO"></div>
+ <div class="card-body"><h3>iQOO Neo11 至尊版 · 性能续航双至尊</h3>
+ <div class="card-meta"><span>8月18日 19:00 · "胜不可挡"发布会（已发布 · 8月18–24首销）</span>
+ <span>天玑9500M（iQOO×MediaTek 联合定制，台积电3nm全大核）</span>
+ <span>6.83" 2K 护眼超冠屏（维信诺F2 · 514PPI · 144Hz · 2000nits全屏峰值）</span>
+ <span>9100mAh 蓝海电池（第四代硅碳 · 886Wh/L）+ 100W闪充 + 全局直驱供电2.0</span>
+ <span>自研电竞芯片Q2：2K+144FPS 超分超帧并发 · 8K冰穹VC散热</span>
+ <span>寰宇电竞Wi-Fi三芯片：220米超远连接 · 穿4堵墙 · KPL认证</span>
+ <span>IP68&IP69 防水 + 超声波3D指纹 + 磐石玻璃 + 军标抗冲击</span>
+ <span>出厂 OriginOS 6.0（蓝心小V / 《王者荣耀》原子通知 / 5年持久流畅）</span>
+ <span>首销3399元起（国补到手2899元起）· 4版本 12+256 至 16+512</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/iqooneo11.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 发布会报告
+ </a>
+ <a class="link-btn" href="https://www.iqoo.com/cn" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ iQOO官网
+ </a>
+ <a class="link-btn" href="https://www.ithome.com/0/991/304.htm" target="_blank"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+ 发布回放
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <div class="card" data-brand="vivo" data-status="released" style="--brand-accent: #00f0ff">
-    <div class="brand-icon"><img src="images/logos/vivo.png" alt="iQOO"></div>
-    <div class="card-body">
-      <h3>iQOO Z11S · 万级续航小超人</h3>
-      <div class="card-meta">
-        <span>📅 8月18日 · 与 Neo11 同场发布（已发布 · 首销1799元起）</span>
-        <span>🔋 iQOO 首块 10000mAh 超薄蓝海电池 · 续航焦虑终结者</span>
-        <span>⚡ 天玑7500 满血版</span>
-        <span>📱 6.83" 144Hz 护眼电竞屏</span>
-        <span>💰 首销1799元起（国补到手1529.15元起）</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.iqoo.com/cn" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          iQOO官网
-        </a>
-      </div>
-    </div>
-  </div>
+ <div class="card" data-brand="vivo" data-status="released" style="--brand-accent: #00f0ff"><div class="brand-icon"><img src="images/logos/vivo.svg" alt="iQOO"></div>
+ <div class="card-body"><h3>iQOO Z11S · 万级续航小超人</h3>
+ <div class="card-meta"><span>8月18日 · 与 Neo11 同场发布（已发布 · 首销1799元起）</span>
+ <span>iQOO 首块 10000mAh 超薄蓝海电池 · 续航焦虑终结者</span>
+ <span>天玑7500 满血版</span>
+ <span>6.83" 144Hz 护眼电竞屏</span>
+ <span>首销1799元起（国补到手1529.15元起）</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="link-btn" href="https://www.iqoo.com/cn" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ iQOO官网
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <div class="card" data-brand="google" data-status="released" style="--brand-accent: #4285f4">
-    <div class="brand-icon"><img src="images/logos/google.png" alt="Google"></div>
-    <div class="card-body">
-      <h3>Google Pixel 11系列 · Made by Google 2026</h3>
-      <div class="card-meta">
-        <span>📅 8月12日 18:00 ET · 纽约 Made by Google（已发布 · 8月19日正式发货）</span>
-        <span>📱 四款齐发：Pixel 11 / 11 Pro / 11 Pro XL / 11 Pro Fold</span>
-        <span>⚡ Tensor G6 台积电2nm · 1+4+2七核心 · 联发科M90基带（告别三星 modem）</span>
-        <span>📷 Pixel 11 / Pro Fold 换用5000万像素新主摄；Pro / Pro XL 升级主摄+长焦</span>
-        <span>💡 HiLight 通知灯 + Pixel Glow 灯条：指示AI工作状态/Gemini 交互</span>
-        <span>🧠 Gemini Intelligence：跨应用 Agentic 操作 · Rambler 记忆 · Magic Capture 抓拍</span>
-        <span>🎥 超低光视频直出 · 4K Cinematic Blur 30fps · 100x变焦 · Video Relight</span>
-        <span>💾 全系256GB起步 · Pro系列可选1TB · Titan M3 安全芯片</span>
-        <span>💰 $899 / $1099 / $1299 / $1899 起</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://store.google.com/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          Google Store
-        </a>
-        <a class="link-btn" href="https://www.youtube.com/google" target="_blank">
-          <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
-          发布会回放
-        </a>
-        <a class="report-btn" target="_blank" href="reports/googlepixel11.html">
-          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          发布会报告
-        </a>
-      </div>
-    </div>
-  </div>
+ <div class="card" data-brand="google" data-status="released" style="--brand-accent: #4285f4"><div class="brand-icon"><img src="images/logos/google.svg" alt="Google"></div>
+ <div class="card-body"><h3>Google Pixel 11系列 · Made by Google 2026</h3>
+ <div class="card-meta"><span>8月12日 18:00 ET · 纽约 Made by Google（已发布 · 8月19日正式发货）</span>
+ <span>四款齐发：Pixel 11 / 11 Pro / 11 Pro XL / 11 Pro Fold</span>
+ <span>Tensor G6 台积电2nm · 1+4+2七核心 · 联发科M90基带（告别三星 modem）</span>
+ <span>Pixel 11 / Pro Fold 换用5000万像素新主摄；Pro / Pro XL 升级主摄+长焦</span>
+ <span>HiLight 通知灯 + Pixel Glow 灯条：指示AI工作状态/Gemini 交互</span>
+ <span>Gemini Intelligence：跨应用 Agentic 操作 · Rambler 记忆 · Magic Capture 抓拍</span>
+ <span>超低光视频直出 · 4K Cinematic Blur 30fps · 100x变焦 · Video Relight</span>
+ <span>全系256GB起步 · Pro系列可选1TB · Titan M3 安全芯片</span>
+ <span>$899 / $1099 / $1299 / $1899 起</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/googlepixel11.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 发布会报告
+ </a>
+ <a class="link-btn" href="https://store.google.com/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ Google Store
+ </a>
+ <a class="link-btn" href="https://www.youtube.com/google" target="_blank"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+ 发布会回放
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <div class="card" data-brand="honor" data-status="released" style="--brand-accent: var(--honor)">
-    <div class="brand-icon"><img src="images/logos/honor.png" alt="荣耀"></div>
-    <div class="card-body">
-      <h3>荣耀 Robot Phone · 全球首款机器人手机</h3>
-      <div class="card-meta">
-        <span>📅 8月12日 广州发布（已发布 · 8月18日开售）· 荣耀与阿莱ARRI联合研发</span>
-        <span>🤖 行业最小4DoF钛合金机械云台：一键0.8秒弹出，360°旋转追踪+90°/180°智能运镜</span>
-        <span>📷 2亿像素F1.6 4D云台主摄 + 5000万超广角 + 2亿潜望长焦</span>
-        <span>🎬 阿莱Log-C编码 & LUT调色 · 锁焦/锁白平衡/锁AE下放</span>
-        <span>🛡️ CIPA 5.5级防抖 · 步行抖动补偿96% · 跑步跟拍稳定性提升70%</span>
-        <span>⚡ 第五代骁龙8至尊版 · 6.3英寸1.5K四等边直屏 · 120W快充</span>
-        <span>🧠 端侧YOYO大模型 · AgenticOS内核 · 情感感知与主动关怀</span>
-        <span>💰 9999元起（12+512GB）· 1TB顶配15999元</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.honor.com/cn/phones/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          荣耀官网
-        </a>
-        <a class="report-btn" target="_blank" href="reports/honorrobotphone.html">
-          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          发布会报告
-        </a>
-      </div>
-    </div>
-  </div>
+ <div class="card" data-brand="honor" data-status="released" style="--brand-accent: var(--honor)"><div class="brand-icon"><img src="images/logos/honor.svg" alt="荣耀"></div>
+ <div class="card-body"><h3>荣耀 Robot Phone · 全球首款机器人手机</h3>
+ <div class="card-meta"><span>8月12日 广州发布（已发布 · 8月18日开售）· 荣耀与阿莱ARRI联合研发</span>
+ <span>行业最小4DoF钛合金机械云台：一键0.8秒弹出，360°旋转追踪+90°/180°智能运镜</span>
+ <span>2亿像素F1.6 4D云台主摄 + 5000万超广角 + 2亿潜望长焦</span>
+ <span>阿莱Log-C编码 & LUT调色 · 锁焦/锁白平衡/锁AE下放</span>
+ <span>CIPA 5.5级防抖 · 步行抖动补偿96% · 跑步跟拍稳定性提升70%</span>
+ <span>第五代骁龙8至尊版 · 6.3英寸1.5K四等边直屏 · 120W快充</span>
+ <span>端侧YOYO大模型 · AgenticOS内核 · 情感感知与主动关怀</span>
+ <span>9999元起（12+512GB）· 1TB顶配15999元</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/honorrobotphone.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 发布会报告
+ </a>
+ <a class="link-btn" href="https://www.honor.com/cn/phones/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ 荣耀官网
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <div class="card" data-brand="xiaomi" data-status="released" style="--brand-accent: var(--redmi)">
-    <div class="brand-icon"><img src="images/logos/redmi.png" alt="Redmi"></div>
-    <div class="card-body">
-      <h3>Redmi K100 Pro系列 · K系史上最强 · 8月11日已发布</h3>
-      <div class="card-meta">
-        <span>📅 8月11日 19:00（已发布）· K100 Pro / Pro Max 先发 · 标准版稍晚</span>
-        <span>⚡ 骁龙8 Elite Gen5 + 独显芯片 AI独显D2 双芯组合 · 性能/游戏双路优化</span>
-        <span>📱 K100 Pro: 6.59" 1.5K · K100 Pro Max: 6.9" 2K · 185Hz超高刷 M11 直屏</span>
-        <span>📷 2亿像素大底主摄 · Pro Max独享5000万潜望长焦+长焦微距</span>
-        <span>🔋 K100 Pro: 8500mAh · K100 Pro Max: 9070mAh · 100W有线+50W无线</span>
-        <span>🎨 "赤霞珠红"新配色 · 四曲包裹式金属中框 · 一体化金属DECO</span>
-        <span>🔊 Pro Max: Bose调音2.1声道 · 悬浮灯环设计（音乐/通知/来电同步）</span>
-        <span>🏭 3D超声波指纹 · IP68满级防水 · 对称式双扬声器</span>
-        <span>💰 K100 Pro 3999元起 · Pro Max 4499元起 · 首销优惠300元（首销日销量达上代150%）</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.mi.com/redmi" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          Redmi官网
-        </a>
-        <a class="report-btn" target="_blank" href="reports/redmik100pro.html">
-          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          发布会报告
-        </a>
-      </div>
-    </div>
-  </div>
+ <div class="card" data-brand="xiaomi" data-status="released" style="--brand-accent: var(--redmi)"><div class="brand-icon"><img src="images/logos/redmi.svg" alt="Redmi"></div>
+ <div class="card-body"><h3>Redmi K100 Pro系列 · K系史上最强 · 8月11日已发布</h3>
+ <div class="card-meta"><span>8月11日 19:00（已发布）· K100 Pro / Pro Max 先发 · 标准版稍晚</span>
+ <span>骁龙8 Elite Gen5 + 独显芯片 AI独显D2 双芯组合 · 性能/游戏双路优化</span>
+ <span>K100 Pro: 6.59" 1.5K · K100 Pro Max: 6.9" 2K · 185Hz超高刷 M11 直屏</span>
+ <span>2亿像素大底主摄 · Pro Max独享5000万潜望长焦+长焦微距</span>
+ <span>K100 Pro: 8500mAh · K100 Pro Max: 9070mAh · 100W有线+50W无线</span>
+ <span>"赤霞珠红"新配色 · 四曲包裹式金属中框 · 一体化金属DECO</span>
+ <span>Pro Max: Bose调音2.1声道 · 悬浮灯环设计（音乐/通知/来电同步）</span>
+ <span>3D超声波指纹 · IP68满级防水 · 对称式双扬声器</span>
+ <span>K100 Pro 3999元起 · Pro Max 4499元起 · 首销优惠300元（首销日销量达上代150%）</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/redmik100pro.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 发布会报告
+ </a>
+ <a class="link-btn" href="https://www.mi.com/redmi" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ Redmi官网
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <div class="card" data-brand="huawei" data-status="released" style="--brand-accent: var(--huawei)">
-    <div class="brand-icon"><img src="images/logos/huawei.png" alt="华为"></div>
-    <div class="card-body">
-      <h3>华为 nova 16 SE · 巨鲸长续航中端潮机</h3>
-      <div class="card-meta">
-        <span>📅 8月5日 14:30 · 尊界时代旗舰MPV及华为全场景新品发布会（已发布）</span>
-        <span>⚡ 麒麟8020 · 鸿蒙6.1 · 方舟引擎 · 性能提升52%</span>
-        <span>📷 5000万像素RYYB超感知主摄 + 红枫原色镜头 · 前置3200万</span>
-        <span>📱 6.84英寸1.5K OLED直屏 · 峰值8000nit · 120Hz · 1440Hz PWM</span>
-        <span>🔋 8500mAh巨鲸电池 · 66W快充 · 连续通话48小时</span>
-        <span>📏 7.98mm / 198g · IP65防尘抗水 · AI湿手触控</span>
-        <span>🎨 星空黑/破晓橙/天际白/樱雪晴空 四款配色</span>
-        <span>📡 北斗卫星图片消息 · Wi-Fi 7 · 星闪2.0 · 蓝牙6.0</span>
-        <span>💰 128GB 2499元 · 256GB 2699元 · 512GB 3199元 · 国补2124元起</span>
-        <span>📦 8月12日10:08正式开售</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://consumer.huawei.com/cn/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          华为官网
-        </a>
-        <a class="link-btn" href="https://www.vmall.com/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          华为商城
-        </a>
-        <a class="report-btn" target="_blank" href="reports/huaweinova16se.html">
-          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          发布会报告
-        </a>
-      </div>
-    </div>
-  </div>
+ <div class="card" data-brand="huawei" data-status="released" style="--brand-accent: var(--huawei)"><div class="brand-icon"><img src="images/logos/huawei.svg" alt="华为"></div>
+ <div class="card-body"><h3>华为 nova 16 SE · 巨鲸长续航中端潮机</h3>
+ <div class="card-meta"><span>8月5日 14:30 · 尊界时代旗舰MPV及华为全场景新品发布会（已发布）</span>
+ <span>麒麟8020 · 鸿蒙6.1 · 方舟引擎 · 性能提升52%</span>
+ <span>5000万像素RYYB超感知主摄 + 红枫原色镜头 · 前置3200万</span>
+ <span>6.84英寸1.5K OLED直屏 · 峰值8000nit · 120Hz · 1440Hz PWM</span>
+ <span>8500mAh巨鲸电池 · 66W快充 · 连续通话48小时</span>
+ <span>7.98mm / 198g · IP65防尘抗水 · AI湿手触控</span>
+ <span>星空黑/破晓橙/天际白/樱雪晴空 四款配色</span>
+ <span>北斗卫星图片消息 · Wi-Fi 7 · 星闪2.0 · 蓝牙6.0</span>
+ <span>128GB 2499元 · 256GB 2699元 · 512GB 3199元 · 国补2124元起</span>
+ <span>8月12日10:08正式开售</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/huaweinova16se.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 发布会报告
+ </a>
+ <a class="link-btn" href="https://consumer.huawei.com/cn/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ 华为官网
+ </a>
+ <a class="link-btn" href="https://www.vmall.com/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ 华为商城
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <div class="card" data-brand="oppo" data-status="released" style="--brand-accent: var(--oppo)">
-    <div class="brand-icon"><img src="images/logos/oppo.png" alt="OPPO"></div>
-    <div class="card-body">
-      <h3>OPPO A7 Pro Max · 绿厂首款万级电池耐用传奇</h3>
-      <div class="card-meta">
-        <span>📅 8月4日 14:30（已发布）· 8月7日开售</span>
-        <span>🔋 10000mAh硅碳负极单电芯 · 80W闪充 · 27W反向 · 七年长寿</span>
-        <span>🏆 行业首款金标电池+金标一级能耗双认证手机</span>
-        <span>⚡ 骁龙4 Gen5 4nm · 最高24GB内存拓展</span>
-        <span>📱 6.78英寸1.5K OLED直屏 120Hz · 峰值1800nit</span>
-        <span>📷 前后双5000万像素 · 后置OIS · 前置100°超广角AF</span>
-        <span>🛡️ IP69K防水 · 金刚石抗摔架构 · 1.22米跌落 · 航天九项+军标七项测试</span>
-        <span>🤖 全场景AI防诈（通话/换脸/转账识别）· 关怀模式 · 跨品牌家人守护</span>
-        <span>🎨 乘风破浪（蓝）/ 前橙似锦（橙）/ 远山黑 · 3D立体浮雕纹理</span>
-        <span>💰 8+128GB 2199元 · 12+256GB 2699元 · 12+512GB 2999元</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.oppo.com/cn/smartphones/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          OPPO官网
-        </a>
-        <a class="link-btn" href="https://shop.oppo.com/cn/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          OPPO商城
-        </a>
-        <a class="report-btn" target="_blank" href="reports/oppoa7promax.html">
-          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          发布会报告
-        </a>
-      </div>
-    </div>
-  </div>
+ <div class="card" data-brand="oppo" data-status="released" style="--brand-accent: var(--oppo)"><div class="brand-icon"><img src="images/logos/oppo.svg" alt="OPPO"></div>
+ <div class="card-body"><h3>OPPO A7 Pro Max · 绿厂首款万级电池耐用传奇</h3>
+ <div class="card-meta"><span>8月4日 14:30（已发布）· 8月7日开售</span>
+ <span>10000mAh硅碳负极单电芯 · 80W闪充 · 27W反向 · 七年长寿</span>
+ <span>行业首款金标电池+金标一级能耗双认证手机</span>
+ <span>骁龙4 Gen5 4nm · 最高24GB内存拓展</span>
+ <span>6.78英寸1.5K OLED直屏 120Hz · 峰值1800nit</span>
+ <span>前后双5000万像素 · 后置OIS · 前置100°超广角AF</span>
+ <span>IP69K防水 · 金刚石抗摔架构 · 1.22米跌落 · 航天九项+军标七项测试</span>
+ <span>全场景AI防诈（通话/换脸/转账识别）· 关怀模式 · 跨品牌家人守护</span>
+ <span>乘风破浪（蓝）/ 前橙似锦（橙）/ 远山黑 · 3D立体浮雕纹理</span>
+ <span>8+128GB 2199元 · 12+256GB 2699元 · 12+512GB 2999元</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/oppoa7promax.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 发布会报告
+ </a>
+ <a class="link-btn" href="https://www.oppo.com/cn/smartphones/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ OPPO官网
+ </a>
+ <a class="link-btn" href="https://shop.oppo.com/cn/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ OPPO商城
+ </a>
+ </div>
+ </div>
+ </div>
 
 
-  <!-- ===== 7月 ===== -->
-  <div class="section-header">
-    <span class="section-title">7 月</span>
-    <div class="section-line"></div>
-  </div>
+ <!-- ===== 7月 ===== -->
+ <div class="section-header"><span class="section-title">7 月</span>
+ <div class="section-line"></div>
+ </div>
 
-  <div class="card" data-brand="samsung" data-status="released" style="--brand-accent: var(--samsung)">
-    <div class="brand-icon"><img src="images/logos/samsung.png" alt="三星"></div>
-    <div class="card-body">
-      <h3>三星 Galaxy Z Fold 8 系列 + Z Flip 8 · "A New Shape Unfolds"</h3>
-      <div class="card-meta">
-        <span>📅 7月22日 21:00 · 伦敦 Galaxy Unpacked（已发布）</span>
-        <span>📱 三款齐发：Z Fold 8（阔折叠4:3）· Z Fold 8 Ultra（书本式8英寸）· Z Flip 8</span>
-        <span>🎨 Z Fold 8：岩影灰/云凝白/柔薰紫 · Ultra独享松杉绿 · Flip独享粉色</span>
-        <span>📏 Z Fold 8：201g最轻Fold · 展开4.5mm/折叠9.7mm · 7.6英寸4:3内屏 + 5.5英寸16:10外屏</span>
-        <span>📏 Z Fold 8 Ultra：215g · 展开4.1mm史上最薄 · 8英寸内屏 + 6.5英寸外屏 · Flex Titanium铰链</span>
-        <span>⚡ 骁龙8 Elite Gen 5 for Galaxy · 12/16GB · 最高1TB</span>
-        <span>📷 Z Fold 8：双50MP（无长焦）· Ultra：200MP+50MP超广角+10MP 3x长焦 · S Pen回归</span>
-        <span>🔋 Z Fold 8：4800mAh硅碳负极/45W · Ultra：5000mAh/45W · Z Flip 8：4500mAh</span>
-        <span>🤖 Galaxy AI：Gemini Intelligence代理式AI（40+App）· Gemini Notebook · Now Nudge · My FanCam</span>
-        <span>⌚ 同场发布：Galaxy Watch 9 系列(¥2499起) + Watch Ultra 2(¥5299起)</span>
-        <span>💰 Z Fold 8 ¥12999起 · Ultra ¥14999起 · Z Flip 8 ¥8999起 · 海外$1899/$2099/$1199</span>
-        <span>📦 预售进行中(至8月12日) · 8月7日全球开售 · One UI 9出厂预载 · 7年安全更新</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.samsung.com.cn/smartphones/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          三星手机官网
-        </a>
-        <a class="link-btn" href="https://news.samsung.com/za/galaxy-unpacked-july-2026-a-first-look-at-galaxy-z-fold8-ultra-galaxy-z-fold8-galaxy-z-flip8" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          Unpacked回顾
-        </a>
-        <a class="report-btn" target="_blank" href="reports/samsungzfold8.html">
-          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          发布会报告
-        </a>
-      </div>
-    </div>
-  </div>
+ <div class="card" data-brand="samsung" data-status="released" style="--brand-accent: var(--samsung)"><div class="brand-icon"><img src="images/logos/samsung.svg" alt="三星"></div>
+ <div class="card-body"><h3>三星 Galaxy Z Fold 8 系列 + Z Flip 8</h3>
+ <div class="card-meta"><span>7月22日 21:00 · 伦敦 Galaxy Unpacked（已发布）</span>
+ <span>三款齐发：Z Fold 8（阔折叠4:3）· Z Fold 8 Ultra（书本式8英寸）· Z Flip 8</span>
+ <span>Z Fold 8：岩影灰/云凝白/柔薰紫 · Ultra独享松杉绿 · Flip独享粉色</span>
+ <span>Z Fold 8：201g最轻Fold · 展开4.5mm/折叠9.7mm · 7.6英寸4:3内屏 + 5.5英寸16:10外屏</span>
+ <span>Z Fold 8 Ultra：215g · 展开4.1mm史上最薄 · 8英寸内屏 + 6.5英寸外屏 · Flex Titanium铰链</span>
+ <span>骁龙8 Elite Gen 5 for Galaxy · 12/16GB · 最高1TB</span>
+ <span>Z Fold 8：双50MP（无长焦）· Ultra：200MP+50MP超广角+10MP 3x长焦 · S Pen回归</span>
+ <span>Z Fold 8：4800mAh硅碳负极/45W · Ultra：5000mAh/45W · Z Flip 8：4500mAh</span>
+ <span>Galaxy AI：Gemini Intelligence代理式AI（40+App）· Gemini Notebook · Now Nudge · My FanCam</span>
+ <span>同场发布：Galaxy Watch 9 系列(¥2499起) + Watch Ultra 2(¥5299起)</span>
+ <span>Z Fold 8 ¥12999起 · Ultra ¥14999起 · Z Flip 8 ¥8999起 · 海外$1899/$2099/$1199</span>
+ <span>预售进行中(至8月12日) · 8月7日全球开售 · One UI 9出厂预载 · 7年安全更新</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/samsungzfold8.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 发布会报告
+ </a>
+ <a class="link-btn" href="https://www.samsung.com.cn/smartphones/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ 三星手机官网
+ </a>
+ <a class="link-btn" href="https://news.samsung.com/za/galaxy-unpacked-july-2026-a-first-look-at-galaxy-z-fold8-ultra-galaxy-z-fold8-galaxy-z-flip8" target="_blank"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ Unpacked回顾
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <div class="card" data-brand="honor" data-status="released" style="--brand-accent: var(--honor)">
-    <div class="brand-icon"><img src="images/logos/honor.png" alt="荣耀"></div>
-    <div class="card-body">
-      <h3>荣耀 Magic V Flip3 · 性能向竖折旗舰</h3>
-      <div class="card-meta">
-        <span>📅 7月29日 19:00 · 线上发布（已发布）</span>
-        <span>⚡ 骁龙8 Elite Gen5（第五代骁龙8至尊版）</span>
-        <span>📷 2亿像素超大底主摄 + 5000万像素超广角</span>
-        <span>📱 内屏6.85" LTPO 120Hz · 外屏4.0" LTPO 全域低功耗</span>
-        <span>🔋 7000mAh青海湖硅碳负极（解决上代续航短板）</span>
-        <span>⚡ 66W有线 + 20W反向无线补能</span>
-        <span>📏 展开6.9mm/折叠14.2mm · 195g</span>
-        <span>🛡️ IP68防尘防水 · 鲁班盾构钢铰链（折痕几乎淡化）</span>
-        <span>💰 起售价5499元（12+256GB）· 高配6599元</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.honor.com/cn/phones/honor-magic-v-flip/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          荣耀Magic V Flip
-        </a>
-        <a class="report-btn" target="_blank" href="reports/magicvflip3.html">
-          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          发布会报告
-        </a>
-      </div>
-    </div>
-  </div>
+ <div class="card" data-brand="honor" data-status="released" style="--brand-accent: var(--honor)"><div class="brand-icon"><img src="images/logos/honor.svg" alt="荣耀"></div>
+ <div class="card-body"><h3>荣耀 Magic V Flip3 · 性能向竖折旗舰</h3>
+ <div class="card-meta"><span>7月29日 19:00 · 线上发布（已发布）</span>
+ <span>骁龙8 Elite Gen5（第五代骁龙8至尊版）</span>
+ <span>2亿像素超大底主摄 + 5000万像素超广角</span>
+ <span>内屏6.85" LTPO 120Hz · 外屏4.0" LTPO 全域低功耗</span>
+ <span>7000mAh青海湖硅碳负极（解决上代续航短板）</span>
+ <span>66W有线 + 20W反向无线补能</span>
+ <span>展开6.9mm/折叠14.2mm · 195g</span>
+ <span>IP68防尘防水 · 鲁班盾构钢铰链（折痕几乎淡化）</span>
+ <span>起售价5499元（12+256GB）· 高配6599元</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/magicvflip3.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 发布会报告
+ </a>
+ <a class="link-btn" href="https://www.honor.com/cn/phones/honor-magic-v-flip/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ 荣耀Magic V Flip
+ </a>
+ </div>
+ </div>
+ </div>
 
 
-  <!-- ===== 6月 ===== -->
-  <div class="section-header">
-    <span class="section-title">6 月</span>
-    <div class="section-line"></div>
-  </div>
+ <!-- ===== 6月 ===== -->
+ <div class="section-header"><span class="section-title">6 月</span>
+ <div class="section-line"></div>
+ </div>
 
-  <div class="card" data-brand="xiaomi" data-status="released" style="--brand-accent: var(--redmi)">
-    <div class="brand-icon"><img src="images/logos/redmi.png" alt="Redmi"></div>
-    <div class="card-body">
-      <h3>Redmi K90 至尊版 · 3K档性能全能王</h3>
-      <div class="card-meta">
-        <span>📅 6月30日 · 线上发布</span>
-        <span>⚡ 骁龙8至尊版 + AI独显D2"狂暴双芯"</span>
-        <span>🌬️ 行业旗舰级风冷散热 · 18.1mm风扇 + 6000mm²冷泵</span>
-        <span>📱 6.83英寸 1.5K 165Hz M10直屏 · 3500nits峰值</span>
-        <span>🔋 8550mAh小米金沙江电池 · 100W快充</span>
-        <span>📷 50MP光影猎人800主摄OIS + 8MP超广角</span>
-        <span>🔊 1115X双扬+Bose调音 · IP68/IP69满级防水</span>
-        <span>💰 2999元起 · 首销特惠2799元</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.mi.com/redmi" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          Redmi官网
-        </a>
-      </div>
-    </div>
-  </div>
+ <div class="card" data-brand="xiaomi" data-status="released" style="--brand-accent: var(--redmi)"><div class="brand-icon"><img src="images/logos/redmi.svg" alt="Redmi"></div>
+ <div class="card-body"><h3>Redmi K90 至尊版 · 3K档性能全能王</h3>
+ <div class="card-meta"><span>6月30日 · 线上发布</span>
+ <span>骁龙8至尊版 + AI独显D2"狂暴双芯"</span>
+ <span>行业旗舰级风冷散热 · 18.1mm风扇 + 6000mm²冷泵</span>
+ <span>6.83英寸 1.5K 165Hz M10直屏 · 3500nits峰值</span>
+ <span>8550mAh小米金沙江电池 · 100W快充</span>
+ <span>50MP光影猎人800主摄OIS + 8MP超广角</span>
+ <span>1115X双扬+Bose调音 · IP68/IP69满级防水</span>
+ <span>2999元起 · 首销特惠2799元</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="link-btn" href="https://www.mi.com/redmi" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ Redmi官网
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <div class="card" data-brand="vivo" data-status="released" style="--brand-accent: var(--vivo)">
-    <div class="brand-icon"><img src="images/logos/vivo.png" alt="vivo"></div>
-    <div class="card-body">
-      <h3>vivo X Fold6 · AI轻办公折叠旗舰</h3>
-      <div class="card-meta">
-        <span>📅 6月26日 19:00 · 上海西岸艺术中心</span>
-        <span>⚡ 天玑9500超能版</span>
-        <span>📷 蔡司2亿像素+APO超级长焦</span>
-        <span>🔋 7000mAh蓝海电池 · 80W有线+40W无线</span>
-        <span>📱 8.02英寸内屏 · 6.51英寸外屏</span>
-        <span>🖥️ 首发OriginOS 6 Fold · 原子工作台一屏四用</span>
-        <span>💰 7999元起</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.vivo.com.cn/vivo/xfold6/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          vivo官网
-        </a>
-        <a class="link-btn" href="https://shop.vivo.com.cn/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          vivo商城
-        </a>
-        <a class="link-btn" href="https://live.bilibili.com/22800623" target="_blank">
-          <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
-          回放
-        </a>
-        <a class="report-btn" target="_blank" href="reports/vivoxfold6.html">
-          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          报告
-        </a>
-      </div>
-    </div>
-  </div>
+ <div class="card" data-brand="vivo" data-status="released" style="--brand-accent: var(--vivo)"><div class="brand-icon"><img src="images/logos/vivo.svg" alt="vivo"></div>
+ <div class="card-body"><h3>vivo X Fold6 · AI轻办公折叠旗舰</h3>
+ <div class="card-meta"><span>6月26日 19:00 · 上海西岸艺术中心</span>
+ <span>天玑9500超能版</span>
+ <span>蔡司2亿像素+APO超级长焦</span>
+ <span>7000mAh蓝海电池 · 80W有线+40W无线</span>
+ <span>8.02英寸内屏 · 6.51英寸外屏</span>
+ <span>首发OriginOS 6 Fold · 原子工作台一屏四用</span>
+ <span>7999元起</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/vivoxfold6.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 报告
+ </a>
+ <a class="link-btn" href="https://www.vivo.com.cn/vivo/xfold6/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ vivo官网
+ </a>
+ <a class="link-btn" href="https://shop.vivo.com.cn/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ vivo商城
+ </a>
+ <a class="link-btn" href="https://live.bilibili.com/22800623" target="_blank"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+ 回放
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <div class="card" data-brand="honor" data-status="released" style="--brand-accent: var(--honor)">
-    <div class="brand-icon"><img src="images/logos/honor.png" alt="荣耀"></div>
-    <div class="card-body">
-      <h3>荣耀 X80 Pro Max · 续航到顶耐用到底</h3>
-      <div class="card-meta">
-        <span>📅 6月22日 19:00 · 线上发布</span>
-        <span>🔋 11000mAh第四代青海湖电池</span>
-        <span>📱 6.8英寸10000nits高亮护眼屏</span>
-        <span>🛡️ IP68/69/69K满级防水 · 3米抗摔</span>
-        <span>💰 国补1699.15元起</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.honor.com/cn/phones/honor-x80-pro-max/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          荣耀官网
-        </a>
-        <a class="link-btn" href="https://www.honor.com/cn/activity/honor-x80-pro-max-launch/" target="_blank">
-          <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
-          发布会回放
-        </a>
-        <a class="report-btn" target="_blank" href="reports/honorx80promax.html">
-          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          报告
-        </a>
-      </div>
-    </div>
-  </div>
+ <div class="card" data-brand="honor" data-status="released" style="--brand-accent: var(--honor)"><div class="brand-icon"><img src="images/logos/honor.svg" alt="荣耀"></div>
+ <div class="card-body"><h3>荣耀 X80 Pro Max · 续航到顶耐用到底</h3>
+ <div class="card-meta"><span>6月22日 19:00 · 线上发布</span>
+ <span>11000mAh第四代青海湖电池</span>
+ <span>6.8英寸10000nits高亮护眼屏</span>
+ <span>IP68/69/69K满级防水 · 3米抗摔</span>
+ <span>国补1699.15元起</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/honorx80promax.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 报告
+ </a>
+ <a class="link-btn" href="https://www.honor.com/cn/phones/honor-x80-pro-max/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ 荣耀官网
+ </a>
+ <a class="link-btn" href="https://www.honor.com/cn/activity/honor-x80-pro-max-launch/" target="_blank"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+ 发布会回放
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <div class="card" data-brand="huawei" data-status="released" style="--brand-accent: var(--huawei)">
-    <div class="brand-icon"><img src="images/logos/huawei.png" alt="华为"></div>
-    <div class="card-body">
-      <h3>华为 HDC 2026 开发者大会</h3>
-      <div class="card-meta">
-        <span>📅 6月12日–14日 · 东莞松山湖</span>
-        <span>🖥️ 鸿蒙7.0 Developer Beta</span>
-        <span>🤖 鸿蒙智能体框架2.0 + Agent架构</span>
-        <span>📊 6600万+装机量</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已举行</span>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://developer.huawei.com/consumer/cn/hdc/2026" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          HDC官网
-        </a>
-        <a class="link-btn" href="https://consumer.huawei.com/cn/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          华为官网
-        </a>
-        <a class="link-btn" href="https://www.bilibili.com/video/BV11aE16XEmi/" target="_blank">
-          <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
-          回放
-        </a>
-        <a class="report-btn" target="_blank" href="reports/hdc2026.html">
-          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          报告
-        </a>
-      </div>
-    </div>
-  </div>
+ <div class="card" data-brand="huawei" data-status="released" style="--brand-accent: var(--huawei)"><div class="brand-icon"><img src="images/logos/huawei.svg" alt="华为"></div>
+ <div class="card-body"><h3>华为 HDC 2026 开发者大会</h3>
+ <div class="card-meta"><span>6月12日–14日 · 东莞松山湖</span>
+ <span>鸿蒙7.0 Developer Beta</span>
+ <span>鸿蒙智能体框架2.0 + Agent架构</span>
+ <span>6600万+装机量</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已举行</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/hdc2026.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 报告
+ </a>
+ <a class="link-btn" href="https://developer.huawei.com/consumer/cn/hdc/2026" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ HDC官网
+ </a>
+ <a class="link-btn" href="https://consumer.huawei.com/cn/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ 华为官网
+ </a>
+ <a class="link-btn" href="https://www.bilibili.com/video/BV11aE16XEmi/" target="_blank"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+ 回放
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <div class="card" data-brand="apple" data-status="released" style="--brand-accent: #888">
-    <div class="brand-icon"><img src="images/logos/apple.png" alt="苹果"></div>
-    <div class="card-body">
-      <h3>Apple WWDC 2026</h3>
-      <div class="card-meta">
-        <span>📅 6月9日–13日</span>
-        <span>💻 iOS 27 · Siri AI · Apple Intelligence</span>
-        <span>⚠️ 库克最后一届WWDC</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已举行</span>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://developer.apple.com/wwdc26/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          WWDC官网
-        </a>
-        <a class="link-btn" href="https://www.apple.com.cn/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          Apple中国
-        </a>
-        <a class="link-btn" href="https://www.apple.com/apple-events/" target="_blank">
-          <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
-          主题演讲回放
-        </a>
-        <a class="report-btn" target="_blank" href="reports/wwdc2026.html">
-          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          报告
-        </a>
-      </div>
-    </div>
-  </div>
+ <div class="card" data-brand="apple" data-status="released" style="--brand-accent: #888"><div class="brand-icon"><img src="images/logos/apple.svg" alt="苹果"></div>
+ <div class="card-body"><h3>Apple WWDC 2026</h3>
+ <div class="card-meta"><span>6月9日–13日</span>
+ <span>iOS 27 · Siri AI · Apple Intelligence</span>
+ <span>库克最后一届WWDC</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已举行</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/wwdc2026.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 报告
+ </a>
+ <a class="link-btn" href="https://developer.apple.com/wwdc26/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ WWDC官网
+ </a>
+ <a class="link-btn" href="https://www.apple.com.cn/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ Apple中国
+ </a>
+ <a class="link-btn" href="https://www.apple.com/apple-events/" target="_blank"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+ 主题演讲回放
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <div class="card" data-brand="xiaomi" data-status="released" style="--brand-accent: var(--xiaomi)">
-    <div class="brand-icon"><img src="images/logos/xiaomi.png" alt="小米"></div>
-    <div class="card-body">
-      <h3>小米17T系列 · T系列首次回国</h3>
-      <div class="card-meta">
-        <span>📅 6月8日 14:00</span>
-        <span>⚡ 天玑9500 / 8500U</span>
-        <span>📷 徕卡5倍潜望长焦</span>
-        <span>🔋 7000mAh + 100W</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.mi.com/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          小米官网
-        </a>
-        <a class="link-btn" href="https://www.mi.com/shop/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          小米商城
-        </a>
-        <a class="link-btn" href="https://live.bilibili.com/545342" target="_blank">
-          <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
-          B站直播
-        </a>
-        <a class="report-btn" target="_blank" href="reports/mi17t.html">
-          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          报告
-        </a>
-      </div>
-    </div>
-  </div>
+ <div class="card" data-brand="xiaomi" data-status="released" style="--brand-accent: var(--xiaomi)"><div class="brand-icon"><img src="images/logos/xiaomi.svg" alt="小米"></div>
+ <div class="card-body"><h3>小米17T系列 · T系列首次回国</h3>
+ <div class="card-meta"><span>6月8日 14:00</span>
+ <span>天玑9500 / 8500U</span>
+ <span>徕卡5倍潜望长焦</span>
+ <span>7000mAh + 100W</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/mi17t.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 报告
+ </a>
+ <a class="link-btn" href="https://www.mi.com/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ 小米官网
+ </a>
+ <a class="link-btn" href="https://www.mi.com/shop/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ 小米商城
+ </a>
+ <a class="link-btn" href="https://live.bilibili.com/545342" target="_blank"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+ B站直播
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <div class="card" data-brand="huawei" data-status="released" style="--brand-accent: var(--huawei)">
-    <div class="brand-icon"><img src="images/logos/huawei.png" alt="华为"></div>
-    <div class="card-body">
-      <h3>华为 nova 16系列 · 十周年</h3>
-      <div class="card-meta">
-        <span>📅 6月1日 14:30 · 成都</span>
-        <span>🎉 四款齐发</span>
-        <span>⚡ 麒麟9010S</span>
-        <span>📷 2亿红枫影像</span>
-        <span>🔋 7000mAh + 100W</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://consumer.huawei.com/cn/phones/nova16-pro/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          华为官网
-        </a>
-        <a class="link-btn" href="https://www.vmall.com/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          华为商城
-        </a>
-        <a class="link-btn" href="https://www.bilibili.com/video/BV1jBGezuEQC/" target="_blank">
-          <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
-          回放
-        </a>
-        <a class="report-btn" target="_blank" href="reports/huaweinova16.html">
-          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          报告
-        </a>
-      </div>
-    </div>
-  </div>
+ <div class="card" data-brand="huawei" data-status="released" style="--brand-accent: var(--huawei)"><div class="brand-icon"><img src="images/logos/huawei.svg" alt="华为"></div>
+ <div class="card-body"><h3>华为 nova 16系列 · 十周年</h3>
+ <div class="card-meta"><span>6月1日 14:30 · 成都</span>
+ <span>四款齐发</span>
+ <span>麒麟9010S</span>
+ <span>2亿红枫影像</span>
+ <span>7000mAh + 100W</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/huaweinova16.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 报告
+ </a>
+ <a class="link-btn" href="https://consumer.huawei.com/cn/phones/nova16-pro/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ 华为官网
+ </a>
+ <a class="link-btn" href="https://www.vmall.com/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ 华为商城
+ </a>
+ <a class="link-btn" href="https://www.bilibili.com/video/BV1jBGezuEQC/" target="_blank"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+ 回放
+ </a>
+ </div>
+ </div>
+ </div>
 
 
-  <!-- ===== 5月 ===== -->
-  <div class="section-header">
-    <span class="section-title">5 月</span>
-    <div class="section-line"></div>
-  </div>
+ <!-- ===== 5月 ===== -->
+ <div class="section-header"><span class="section-title">5 月</span>
+ <div class="section-line"></div>
+ </div>
 
-  <div class="card" data-brand="vivo" data-status="released" style="--brand-accent: var(--vivo)">
-    <div class="brand-icon"><img src="images/logos/vivo.png" alt="vivo"></div>
-    <div class="card-body">
-      <h3>vivo S60系列</h3>
-      <div class="card-meta">
-        <span>📅 5月29日 · 三亚</span>
-        <span>⚡ 骁龙8s Gen3</span>
-        <span>🔋 7200mAh蓝海电池</span>
-        <span>👆 3D超声波指纹2.0</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.vivo.com.cn/vivo/s60/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          vivo官网
-        </a>
-        <a class="link-btn" href="https://shop.vivo.com.cn/product/10012053" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          vivo商城
-        </a>
-        <a class="report-btn" target="_blank" href="reports/vivs60.html">
-          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          报告
-        </a>
-      </div>
-    </div>
-  </div>
+ <div class="card" data-brand="vivo" data-status="released" style="--brand-accent: var(--vivo)"><div class="brand-icon"><img src="images/logos/vivo.svg" alt="vivo"></div>
+ <div class="card-body"><h3>vivo S60系列</h3>
+ <div class="card-meta"><span>5月29日 · 三亚</span>
+ <span>骁龙8s Gen3</span>
+ <span>7200mAh蓝海电池</span>
+ <span>3D超声波指纹2.0</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/vivs60.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 报告
+ </a>
+ <a class="link-btn" href="https://www.vivo.com.cn/vivo/s60/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ vivo官网
+ </a>
+ <a class="link-btn" href="https://shop.vivo.com.cn/product/10012053" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ vivo商城
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <div class="card" data-brand="honor" data-status="released" style="--brand-accent: var(--honor)">
-    <div class="brand-icon"><img src="images/logos/honor.png" alt="荣耀"></div>
-    <div class="card-body">
-      <h3>荣耀600系列</h3>
-      <div class="card-meta">
-        <span>📅 5月25日 19:00 · 厦门</span>
-        <span>📷 2亿像素4K闪光微单</span>
-        <span>🔋 8600mAh</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.honor.com/cn/activity/honor-600-series-launch/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          发布会官网
-        </a>
-        <a class="link-btn" href="https://www.honor.com/cn/phones/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          荣耀商城
-        </a>
-        <a class="link-btn" href="https://www.bilibili.com/video/BV1nXGW6MEUa/" target="_blank">
-          <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
-          回放
-        </a>
-        <a class="report-btn" target="_blank" href="reports/honor600.html">
-          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          报告
-        </a>
-      </div>
-    </div>
-  </div>
+ <div class="card" data-brand="honor" data-status="released" style="--brand-accent: var(--honor)"><div class="brand-icon"><img src="images/logos/honor.svg" alt="荣耀"></div>
+ <div class="card-body"><h3>荣耀600系列</h3>
+ <div class="card-meta"><span>5月25日 19:00 · 厦门</span>
+ <span>2亿像素4K闪光微单</span>
+ <span>8600mAh</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/honor600.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 报告
+ </a>
+ <a class="link-btn" href="https://www.honor.com/cn/activity/honor-600-series-launch/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ 发布会官网
+ </a>
+ <a class="link-btn" href="https://www.honor.com/cn/phones/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ 荣耀商城
+ </a>
+ <a class="link-btn" href="https://www.bilibili.com/video/BV1nXGW6MEUa/" target="_blank"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+ 回放
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <div class="card" data-brand="oppo" data-status="released" style="--brand-accent: var(--oppo)">
-    <div class="brand-icon"><img src="images/logos/oppo.png" alt="OPPO"></div>
-    <div class="card-body">
-      <h3>OPPO Reno16系列</h3>
-      <div class="card-meta">
-        <span>📅 5月25日 18:00 · "Reno Land奇幻夜"</span>
-        <span>📷 实况影像+3D悬浮星球</span>
-        <span>🎨 半夏青新色 7月3日上市</span>
-        <span>💰 国补后2999起</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.oppo.com/cn/smartphones/series/reno/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          OPPO官网
-        </a>
-        <a class="link-btn" href="https://shop.oppo.com/cn/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          OPPO商城
-        </a>
-        <a class="report-btn" target="_blank" href="reports/opporeno16.html">
-          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          报告
-        </a>
-      </div>
-    </div>
-  </div>
+ <div class="card" data-brand="oppo" data-status="released" style="--brand-accent: var(--oppo)"><div class="brand-icon"><img src="images/logos/oppo.svg" alt="OPPO"></div>
+ <div class="card-body"><h3>OPPO Reno16系列</h3>
+ <div class="card-meta"><span>5月25日 18:00 · "Reno Land奇幻夜"</span>
+ <span>实况影像+3D悬浮星球</span>
+ <span>半夏青新色 7月3日上市</span>
+ <span>国补后2999起</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/opporeno16.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 报告
+ </a>
+ <a class="link-btn" href="https://www.oppo.com/cn/smartphones/series/reno/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ OPPO官网
+ </a>
+ <a class="link-btn" href="https://shop.oppo.com/cn/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ OPPO商城
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <div class="card" data-brand="xiaomi" data-status="released" style="--brand-accent: var(--xiaomi)">
-    <div class="brand-icon"><img src="images/logos/xiaomi.png" alt="小米"></div>
-    <div class="card-body">
-      <h3>小米17 Max</h3>
-      <div class="card-meta">
-        <span>📅 5月21日</span>
-        <span>📷 徕卡2亿像素主摄</span>
-        <span>🔋 8000mAh</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.mi.com/prod/xiaomi-17-max" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          小米官网
-        </a>
-        <a class="link-btn" href="https://live.bilibili.com/545342" target="_blank">
-          <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
-          B站直播
-        </a>
-        <a class="report-btn" target="_blank" href="reports/mi17max.html">
-          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          报告
-        </a>
-      </div>
-    </div>
-  </div>
+ <div class="card" data-brand="xiaomi" data-status="released" style="--brand-accent: var(--xiaomi)"><div class="brand-icon"><img src="images/logos/xiaomi.svg" alt="小米"></div>
+ <div class="card-body"><h3>小米17 Max</h3>
+ <div class="card-meta"><span>5月21日</span>
+ <span>徕卡2亿像素主摄</span>
+ <span>8000mAh</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/mi17max.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 报告
+ </a>
+ <a class="link-btn" href="https://www.mi.com/prod/xiaomi-17-max" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ 小米官网
+ </a>
+ <a class="link-btn" href="https://live.bilibili.com/545342" target="_blank"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+ B站直播
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <div class="card" data-brand="vivo" data-status="released" style="--brand-accent: var(--vivo)">
-    <div class="brand-icon"><img src="images/logos/vivo.png" alt="iQOO"></div>
-    <div class="card-body">
-      <h3>iQOO 15T</h3>
-      <div class="card-meta">
-        <span>📅 5月20日</span>
-        <span>⚡ 天玑9500 Monster版</span>
-        <span>🔋 8000mAh</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.vivo.com.cn/vivo/iqoo15t/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          官网
-        </a>
-        <a class="link-btn" href="https://www.iqoo.com/cn" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          iQOO商城
-        </a>
-        <a class="link-btn" href="https://www.bilibili.com/video/BV1usLm6xEnG/" target="_blank">
-          <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
-          回放
-        </a>
-        <a class="report-btn" target="_blank" href="reports/iqoo15t.html">
-          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          报告
-        </a>
-      </div>
-    </div>
-  </div>
+ <div class="card" data-brand="vivo" data-status="released" style="--brand-accent: var(--vivo)"><div class="brand-icon"><img src="images/logos/vivo.svg" alt="iQOO"></div>
+ <div class="card-body"><h3>iQOO 15T</h3>
+ <div class="card-meta"><span>5月20日</span>
+ <span>天玑9500 Monster版</span>
+ <span>8000mAh</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/iqoo15t.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 报告
+ </a>
+ <a class="link-btn" href="https://www.vivo.com.cn/vivo/iqoo15t/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ 官网
+ </a>
+ <a class="link-btn" href="https://www.iqoo.com/cn" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ iQOO商城
+ </a>
+ <a class="link-btn" href="https://www.bilibili.com/video/BV1usLm6xEnG/" target="_blank"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+ 回放
+ </a>
+ </div>
+ </div>
+ </div>
 
 
-  <!-- ===== 2月 ===== -->
-  <div class="section-header">
-    <span class="section-title">2 月</span>
-    <div class="section-line"></div>
-  </div>
+ <!-- ===== 2月 ===== -->
+ <div class="section-header"><span class="section-title">2 月</span>
+ <div class="section-line"></div>
+ </div>
 
-  <div class="card" data-brand="samsung" data-status="released" style="--brand-accent: var(--samsung)">
-    <div class="brand-icon"><img src="images/logos/samsung.png" alt="三星"></div>
-    <div class="card-body">
-      <h3>三星 Galaxy S26系列</h3>
-      <div class="card-meta">
-        <span>📅 2月26日 · Galaxy Unpacked</span>
-        <span>⚡ 骁龙8至尊for Galaxy</span>
-        <span>🤖 Galaxy AI</span>
-      </div>
-      <div class="tags">
-        <span class="tag tag-released">已发布</span>
-      </div>
-      <div class="links">
-        <a class="link-btn" href="https://www.samsung.com.cn/smartphones/" target="_blank">
-          <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          三星手机官网
-        </a>
-        <a class="link-btn" href="https://www.samsung.com.cn/dotcom/20260226-global-unpack/" target="_blank">
-          <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
-          Unpacked回放
-        </a>
-        <a class="report-btn" target="_blank" href="reports/samsungs26.html">
-          <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          报告
-        </a>
-      </div>
-    </div>
-  </div>
+ <div class="card" data-brand="samsung" data-status="released" style="--brand-accent: var(--samsung)"><div class="brand-icon"><img src="images/logos/samsung.svg" alt="三星"></div>
+ <div class="card-body"><h3>三星 Galaxy S26系列</h3>
+ <div class="card-meta"><span>2月26日 · Galaxy Unpacked</span>
+ <span>骁龙8至尊for Galaxy</span>
+ <span>Galaxy AI</span>
+ </div>
+ <div class="tags"><span class="tag tag-released">已发布</span>
+ </div>
+ <div class="links"><a class="report-btn" target="_blank" href="reports/samsungs26.html"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+ 报告
+ </a>
+ <a class="link-btn" href="https://www.samsung.com.cn/smartphones/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+ 三星手机官网
+ </a>
+ <a class="link-btn" href="https://www.samsung.com.cn/dotcom/20260226-global-unpack/" target="_blank"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+ Unpacked回放
+ </a>
+ </div>
+ </div>
+ </div>
 
-  <div class="update-hint">
-    <strong>持续更新中</strong> · 已发布机型可点击渐变「报告」按钮查看完整深度分析报告<br>
-    数据来源：各品牌官方、科技媒体 · 截至 2026-11-23 · 具体信息以官方为准
-  </div>
+ <div class="update-hint"><strong>持续更新中</strong>· 已发布机型可点击渐变「报告」按钮查看完整深度分析报告<br>
+ 数据来源：各品牌官方、科技媒体 · 截至 2026-11-23 · 具体信息以官方为准
+ </div>
 
 </div><!-- /.main-wrap -->
 
 <!-- Lightbox -->
-<div class="lightbox" id="lightbox" onclick="this.classList.remove('show')">
-  <img id="lightboxImg" src="" alt="">
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('show')"><img id="lightboxImg" src="" alt="">
 </div>
 
 <script>
 // === Lightbox ===
 function openLightbox(src) {
-  document.getElementById('lightboxImg').src = src;
-  document.getElementById('lightbox').classList.add('show');
+ document.getElementById('lightboxImg').src = src;
+ document.getElementById('lightbox').classList.add('show');
 }
 function closeLightbox() {
-  document.getElementById('lightbox').classList.remove('show');
+ document.getElementById('lightbox').classList.remove('show');
 }
 document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') closeLightbox();
+ if (e.key === 'Escape') closeLightbox();
 });
 
 // === 筛选逻辑 ===
 (function() {
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const cards = document.querySelectorAll('.card');
-  const sectionHeaders = document.querySelectorAll('.section-header');
-  const dividers = document.querySelectorAll('.divider');
+ const filterBtns = document.querySelectorAll('.filter-btn');
+ const cards = document.querySelectorAll('.card');
+ const sectionHeaders = document.querySelectorAll('.section-header');
+ const dividers = document.querySelectorAll('.divider');
 
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const filter = btn.dataset.filter;
-      let visibleCount = 0;
+ filterBtns.forEach(btn =>{
+ btn.addEventListener('click', () =>{
+ filterBtns.forEach(b =>b.classList.remove('active'));
+ btn.classList.add('active');
+ const filter = btn.dataset.filter;
+ let visibleCount = 0;
 
-      cards.forEach(card => {
-        const status = card.dataset.status;
-        const show = filter === 'all' || status === filter;
-        card.classList.toggle('hidden', !show);
-        if (show) visibleCount++;
-      });
+ cards.forEach(card =>{
+ const status = card.dataset.status;
+ const show = filter === 'all' || status === filter;
+ card.classList.toggle('hidden', !show);
+ if (show) visibleCount++;
+ });
 
-      // Hide empty section headers and dividers
-      sectionHeaders.forEach(header => {
-        let el = header.nextElementSibling;
-        let hasVisible = false;
-        while (el && !el.classList.contains('section-header') && !el.classList.contains('divider')) {
-          if (el.classList.contains('card') && !el.classList.contains('hidden')) {
-            hasVisible = true;
-            break;
-          }
-          el = el.nextElementSibling;
-        }
-        header.style.display = hasVisible ? '' : 'none';
-      });
+ // Hide empty section headers and dividers
+ sectionHeaders.forEach(header =>{
+ let el = header.nextElementSibling;
+ let hasVisible = false;
+ while (el && !el.classList.contains('section-header') && !el.classList.contains('divider')) {
+ if (el.classList.contains('card') && !el.classList.contains('hidden')) {
+ hasVisible = true;
+ break;
+ }
+ el = el.nextElementSibling;
+ }
+ header.style.display = hasVisible ? '' : 'none';
+ });
 
-      dividers.forEach(div => {
-        // Show divider if there are visible cards after it
-        let el = div.nextElementSibling;
-        let hasVisibleAfter = false;
-        while (el) {
-          if (el.classList.contains('card') && !el.classList.contains('hidden')) {
-            hasVisibleAfter = true;
-            break;
-          }
-          if (el.classList.contains('section-header')) break;
-          el = el.nextElementSibling;
-        }
-        // Also check if there are visible cards before it
-        let prevEl = div.previousElementSibling;
-        let hasVisibleBefore = false;
-        while (prevEl) {
-          if (prevEl.classList.contains('card') && !prevEl.classList.contains('hidden')) {
-            hasVisibleBefore = true;
-            break;
-          }
-          if (prevEl.classList.contains('section-header')) break;
-          prevEl = prevEl.previousElementSibling;
-        }
-        div.style.display = (hasVisibleAfter && hasVisibleBefore) ? '' : 'none';
-      });
-    });
-  });
+ dividers.forEach(div =>{
+ // Show divider if there are visible cards after it
+ let el = div.nextElementSibling;
+ let hasVisibleAfter = false;
+ while (el) {
+ if (el.classList.contains('card') && !el.classList.contains('hidden')) {
+ hasVisibleAfter = true;
+ break;
+ }
+ if (el.classList.contains('section-header')) break;
+ el = el.nextElementSibling;
+ }
+ // Also check if there are visible cards before it
+ let prevEl = div.previousElementSibling;
+ let hasVisibleBefore = false;
+ while (prevEl) {
+ if (prevEl.classList.contains('card') && !prevEl.classList.contains('hidden')) {
+ hasVisibleBefore = true;
+ break;
+ }
+ if (prevEl.classList.contains('section-header')) break;
+ prevEl = prevEl.previousElementSibling;
+ }
+ div.style.display = (hasVisibleAfter && hasVisibleBefore) ? '' : 'none';
+ });
+ });
+ });
 })();
-document.querySelectorAll('.report-btn[href*="reports/"]').forEach(a => {
-  const m = a.getAttribute('href').match(/reports\/([^/.]+)\.html/);
-  if (!m) return;
-  const alias = { wwdc2026: 'iphone18', hdc2026: 'huaweimatext2' };
-  const id = alias[m[1]] || m[1];
-  if (id === 'dimensity9600') return;
-  if (a.parentElement.querySelector('[data-feat-link]')) return;
-  const link = document.createElement('a');
-  link.className = 'report-btn';
-  link.dataset.featLink = '1';
-  link.href = 'app-features.html?phone=' + id;
-  link.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>功能清单';
-  a.parentElement.appendChild(link);
+document.querySelectorAll('.report-btn[href*="reports/"]').forEach(a =>{
+ const m = a.getAttribute('href').match(/reports\/([^/.]+)\.html/);
+ if (!m) return;
+ const alias = { wwdc2026: 'iphone18', hdc2026: 'huaweimatext2' };
+ const id = alias[m[1]] || m[1];
+ if (id === 'dimensity9600') return;
+ const row = a.closest('.links') || a.parentElement;
+ if (row.querySelector('[data-feat-link]')) return;
+ const link = document.createElement('a');
+ link.className = 'report-btn';
+ link.dataset.featLink = '1';
+ link.href = 'app-features.html?phone=' + id;
+ link.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>功能清单';
+ // keep order: 报告 → 功能清单 → 官网
+ a.insertAdjacentElement('afterend', link);
 });
 </script>
 </body>

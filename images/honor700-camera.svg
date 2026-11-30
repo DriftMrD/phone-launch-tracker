@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" role="img" aria-label="2亿像素影像系统">
+<defs>
+<linearGradient id="bgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="0.55" stop-color="#111a29"/><stop offset="1" stop-color="#0b1018"/></linearGradient>
+<radialGradient id="glowB" cx="0.5" cy="0.42" r="0.62"><stop offset="0" stop-color="#1a6fe8" stop-opacity="0.30"/><stop offset="0.55" stop-color="#1a6fe8" stop-opacity="0.07"/><stop offset="1" stop-color="#1a6fe8" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowG" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#d4a853" stop-opacity="0.28"/><stop offset="1" stop-color="#d4a853" stop-opacity="0"/></radialGradient>
+<linearGradient id="blueG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4d9bff"/><stop offset="0.5" stop-color="#1a6fe8"/><stop offset="1" stop-color="#0e4396"/></linearGradient>
+<linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d28a"/><stop offset="0.5" stop-color="#d4a853"/><stop offset="1" stop-color="#8a6a25"/></linearGradient>
+<linearGradient id="steelG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c2940"/><stop offset="0.5" stop-color="#0e1624"/><stop offset="1" stop-color="#1b2942"/></linearGradient>
+<linearGradient id="glassG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ec2ff" stop-opacity="0.55"/><stop offset="0.45" stop-color="#1a6fe8" stop-opacity="0.18"/><stop offset="1" stop-color="#0d1117" stop-opacity="0.6"/></linearGradient>
+<filter id="blur12" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="12"/></filter>
+<filter id="blur26" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="26"/></filter>
+<filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="700" fill="url(#bgG)"/>
+<ellipse cx="600" cy="300" rx="620" ry="440" fill="url(#glowB)"/>
+<line x1="0" y1="0" x2="0" y2="700" stroke="#2b4a7a" stroke-width="1" opacity="0.09"/>
+<line x1="100" y1="0" x2="100" y2="700" stroke="#2b4a7a" stroke-width="1" opacity="0.05"/>
+<line x1="200" y1="0" x2="200" y2="700" stroke="#2b4a7a" stroke-width="1" opacity="0.09"/>
+<line x1="300" y1="0" x2="300" y2="700" stroke="#2b4a7a" stroke-width="1" opacity="0.05"/>
+<line x1="400" y1="0" x2="400" y2="700" stroke="#2b4a7a" stroke-width="1" opacity="0.09"/>
+<line x1="500" y1="0" x2="500" y2="700" stroke="#2b4a7a" stroke-width="1" opacity="0.05"/>
+<line x1="600" y1="0" x2="600" y2="700" stroke="#2b4a7a" stroke-width="1" opacity="0.09"/>
+<line x1="700" y1="0" x2="700" y2="700" stroke="#2b4a7a" stroke-width="1" opacity="0.05"/>
+<line x1="800" y1="0" x2="800" y2="700" stroke="#2b4a7a" stroke-width="1" opacity="0.09"/>
+<line x1="900" y1="0" x2="900" y2="700" stroke="#2b4a7a" stroke-width="1" opacity="0.05"/>
+<line x1="1000" y1="0" x2="1000" y2="700" stroke="#2b4a7a" stroke-width="1" opacity="0.09"/>
+<line x1="1100" y1="0" x2="1100" y2="700" stroke="#2b4a7a" stroke-width="1" opacity="0.05"/>
+<line x1="1200" y1="0" x2="1200" y2="700" stroke="#2b4a7a" stroke-width="1" opacity="0.09"/>
+<line x1="0" y1="0" x2="1200" y2="0" stroke="#2b4a7a" stroke-width="1" opacity="0.09"/>
+<line x1="0" y1="100" x2="1200" y2="100" stroke="#2b4a7a" stroke-width="1" opacity="0.05"/>
+<line x1="0" y1="200" x2="1200" y2="200" stroke="#2b4a7a" stroke-width="1" opacity="0.09"/>
+<line x1="0" y1="300" x2="1200" y2="300" stroke="#2b4a7a" stroke-width="1" opacity="0.05"/>
+<line x1="0" y1="400" x2="1200" y2="400" stroke="#2b4a7a" stroke-width="1" opacity="0.09"/>
+<line x1="0" y1="500" x2="1200" y2="500" stroke="#2b4a7a" stroke-width="1" opacity="0.05"/>
+<line x1="0" y1="600" x2="1200" y2="600" stroke="#2b4a7a" stroke-width="1" opacity="0.09"/>
+<line x1="0" y1="700" x2="1200" y2="700" stroke="#2b4a7a" stroke-width="1" opacity="0.05"/>
+<circle cx="360" cy="216" r="1.6" fill="#8ec2ff" opacity="0.43"/>
+<circle cx="683" cy="25" r="2.0" fill="#f0d28a" opacity="0.49"/>
+<circle cx="344" cy="266" r="1.2" fill="#8ec2ff" opacity="0.4"/>
+<circle cx="384" cy="656" r="2.0" fill="#8ec2ff" opacity="0.27"/>
+<circle cx="833" cy="264" r="0.8" fill="#f0d28a" opacity="0.52"/>
+<circle cx="765" cy="585" r="1.6" fill="#8ec2ff" opacity="0.48"/>
+<circle cx="1180" cy="54" r="1.6" fill="#8ec2ff" opacity="0.17"/>
+<circle cx="182" cy="190" r="2.0" fill="#8ec2ff" opacity="0.5"/>
+<circle cx="797" cy="69" r="1.6" fill="#8ec2ff" opacity="0.31"/>
+<circle cx="466" cy="339" r="2.0" fill="#8ec2ff" opacity="0.29"/>
+<circle cx="637" cy="523" r="1.6" fill="#8ec2ff" opacity="0.22"/>
+<circle cx="832" cy="206" r="2.0" fill="#8ec2ff" opacity="0.21"/>
+<circle cx="62" cy="480" r="1.6" fill="#f0d28a" opacity="0.15"/>
+<circle cx="913" cy="679" r="1.2" fill="#f0d28a" opacity="0.52"/>
+<circle cx="448" cy="567" r="1.0" fill="#8ec2ff" opacity="0.41"/>
+<circle cx="172" cy="428" r="1.0" fill="#8ec2ff" opacity="0.27"/>
+<circle cx="364" cy="513" r="1.2" fill="#f0d28a" opacity="0.41"/>
+<circle cx="878" cy="139" r="0.8" fill="#f0d28a" opacity="0.41"/>
+<circle cx="790" cy="354" r="1.0" fill="#8ec2ff" opacity="0.33"/>
+<circle cx="986" cy="197" r="2.0" fill="#8ec2ff" opacity="0.16"/>
+<circle cx="288" cy="47" r="1.2" fill="#8ec2ff" opacity="0.49"/>
+<circle cx="889" cy="158" r="1.2" fill="#8ec2ff" opacity="0.53"/>
+<circle cx="33" cy="388" r="2.0" fill="#8ec2ff" opacity="0.37"/>
+<circle cx="1131" cy="339" r="1.6" fill="#8ec2ff" opacity="0.24"/>
+<circle cx="341" cy="277" r="1.0" fill="#8ec2ff" opacity="0.37"/>
+<circle cx="426" cy="323" r="0.8" fill="#8ec2ff" opacity="0.44"/>
+<circle cx="1145" cy="493" r="1.0" fill="#8ec2ff" opacity="0.24"/>
+<circle cx="338" cy="492" r="1.2" fill="#8ec2ff" opacity="0.38"/>
+<circle cx="624" cy="119" r="0.8" fill="#f0d28a" opacity="0.51"/>
+<circle cx="610" cy="97" r="2.0" fill="#8ec2ff" opacity="0.45"/>
+<circle cx="482" cy="505" r="0.8" fill="#8ec2ff" opacity="0.53"/>
+<circle cx="875" cy="105" r="1.2" fill="#8ec2ff" opacity="0.51"/>
+<circle cx="1036" cy="179" r="2.0" fill="#8ec2ff" opacity="0.42"/>
+<circle cx="1172" cy="671" r="0.8" fill="#8ec2ff" opacity="0.17"/>
+<circle cx="819" cy="522" r="2.0" fill="#8ec2ff" opacity="0.15"/>
+<circle cx="817" cy="278" r="1.2" fill="#8ec2ff" opacity="0.4"/>
+<circle cx="457" cy="155" r="1.6" fill="#8ec2ff" opacity="0.5"/>
+<circle cx="389" cy="485" r="1.6" fill="#8ec2ff" opacity="0.22"/>
+<circle cx="226" cy="360" r="1.2" fill="#f0d28a" opacity="0.38"/>
+<circle cx="309" cy="635" r="1.6" fill="#8ec2ff" opacity="0.28"/>
+<circle cx="635" cy="41" r="0.8" fill="#f0d28a" opacity="0.49"/>
+<circle cx="43" cy="151" r="1.6" fill="#8ec2ff" opacity="0.32"/>
+<circle cx="1012" cy="217" r="1.2" fill="#8ec2ff" opacity="0.27"/>
+<circle cx="1172" cy="370" r="1.6" fill="#f0d28a" opacity="0.28"/>
+<circle cx="802" cy="83" r="1.6" fill="#8ec2ff" opacity="0.45"/>
+<circle cx="1101" cy="543" r="1.0" fill="#8ec2ff" opacity="0.4"/>
+<line x1="70" y1="46" x2="210" y2="46" stroke="url(#goldG)" stroke-width="2"/>
+<line x1="990" y1="46" x2="1130" y2="46" stroke="url(#goldG)" stroke-width="2"/>
+<text x="70" y="96" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="34" fill="#e8f1ff" text-anchor="start" font-weight="600" >2 亿像素影像系统</text>
+<text x="70" y="126" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="16" fill="#8ec2ff" text-anchor="start" font-weight="500" >全系 1/1.56 英寸主摄 · 700 / Pro 另有 5000 万潜望长焦</text>
+<circle cx="360" cy="350" r="150" fill="#1c2940" stroke="none" stroke-width="2"/>
+<circle cx="360" cy="350" r="132" fill="url(#goldG)" stroke="url(#goldG)" stroke-width="2.5"/>
+<circle cx="360" cy="350" r="120" fill="#060b14" stroke="none" stroke-width="1"/>
+<circle cx="360" cy="350" r="96" fill="url(#blueG)" stroke="url(#blueG)" stroke-width="2"/>
+<circle cx="360" cy="350" r="70" fill="#0e4396" stroke="none" stroke-width="1.5"/>
+<circle cx="360" cy="350" r="44" fill="#4d9bff" stroke="none" stroke-width="1"/>
+<circle cx="360" cy="350" r="132" fill="none" stroke="url(#goldG)" stroke-width="2.5"/>
+<circle cx="360" cy="350" r="120" fill="#060b14" stroke="#1a6fe8" stroke-width="1"/>
+<circle cx="360" cy="350" r="96" fill="url(#blueG)" opacity="0.9"/>
+<circle cx="360" cy="350" r="70" fill="#0e4396" opacity="0.9"/>
+<circle cx="360" cy="350" r="44" fill="#4d9bff" opacity="0.85" filter="url(#glow)"/>
+<circle cx="320" cy="305" r="18" fill="#8ec2ff" opacity="0.55"/>
+<circle cx="660" cy="330" r="92" fill="#1c2940" stroke="none"/>
+<circle cx="660" cy="330" r="78" fill="url(#goldG)" stroke="none"/>
+<circle cx="660" cy="330" r="66" fill="#060b14" stroke="none"/>
+<circle cx="660" cy="330" r="50" fill="url(#blueG)" stroke="none"/>
+<circle cx="660" cy="330" r="30" fill="#0e4396" stroke="none"/>
+<circle cx="660" cy="330" r="78" fill="none" stroke="url(#goldG)" stroke-width="2"/>
+<circle cx="660" cy="330" r="66" fill="#060b14" stroke="#1a6fe8" stroke-width="1.5"/>
+<circle cx="660" cy="330" r="50" fill="url(#blueG)" opacity="0.9"/>
+<circle cx="660" cy="330" r="30" fill="#0e4396"/>
+<path d="M770 260 L700 330" fill="none" stroke="#f0d28a" stroke-width="1" opacity="0.35" stroke-dasharray="5 6"/>
+<path d="M770 295 L700 330" fill="none" stroke="#f0d28a" stroke-width="1" opacity="0.35" stroke-dasharray="5 6"/>
+<path d="M770 330 L700 330" fill="none" stroke="#f0d28a" stroke-width="1" opacity="0.35" stroke-dasharray="5 6"/>
+<path d="M770 365 L700 330" fill="none" stroke="#f0d28a" stroke-width="1" opacity="0.35" stroke-dasharray="5 6"/>
+<path d="M770 400 L700 330" fill="none" stroke="#f0d28a" stroke-width="1" opacity="0.35" stroke-dasharray="5 6"/>
+<text x="660" y="470" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="11" fill="#d4a853" text-anchor="middle" font-weight="600" letter-spacing="3">PERISCOPE</text>
+<rect x="70" y="536" width="230" height="70" rx="12" fill="#101a2b" stroke="#2b4a7a" stroke-width="1"/>
+<text x="88" y="564" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="18" fill="#8ec2ff" text-anchor="start" font-weight="600" >2 亿像素</text>
+<text x="88" y="588" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12" fill="#8ea6c8" text-anchor="start" font-weight="400" >主摄 · 1/1.56 英寸</text>
+<rect x="330" y="536" width="230" height="70" rx="12" fill="#101a2b" stroke="#2b4a7a" stroke-width="1"/>
+<text x="348" y="564" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="18" fill="#8ec2ff" text-anchor="start" font-weight="600" >5000 万</text>
+<text x="348" y="588" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12" fill="#8ea6c8" text-anchor="start" font-weight="400" >潜望长焦 · 700 / Pro</text>
+<rect x="590" y="536" width="230" height="70" rx="12" fill="#101a2b" stroke="#2b4a7a" stroke-width="1"/>
+<text x="608" y="564" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="18" fill="#8ec2ff" text-anchor="start" font-weight="600" >3.5x 光学</text>
+<text x="608" y="588" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12" fill="#8ea6c8" text-anchor="start" font-weight="400" >120x 数字变焦</text>
+<rect x="850" y="536" width="230" height="70" rx="12" fill="#101a2b" stroke="#2b4a7a" stroke-width="1"/>
+<text x="868" y="564" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="18" fill="#8ec2ff" text-anchor="start" font-weight="600" >4K Live</text>
+<text x="868" y="588" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12" fill="#8ea6c8" text-anchor="start" font-weight="400" >全焦段电影感直出</text>
+<circle cx="970" cy="200" r="54" fill="url(#glowG)" filter="url(#blur12)"/>
+<text x="970" y="200" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="16" fill="#f0d28a" text-anchor="middle" font-weight="600" >柔光环</text>
+<text x="970" y="224" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12" fill="#8ea6c8" text-anchor="middle" font-weight="400" >2 亿柔光自拍</text>
+<g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+<text x="600" y="660" font-size="21" fill="#e8f1ff" text-anchor="middle" opacity="0.92" letter-spacing="2">全焦段 4K 电影感 Live · 2 亿柔光自拍系统</text>
+<text x="600" y="684" font-size="12" fill="#8ea6c8" text-anchor="middle" letter-spacing="3">HONOR 700 SERIES · 本地矢量重绘 · 手机发布会追踪器</text>
+</g>
+</svg>

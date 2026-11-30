@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" role="img" aria-label="9000mAh 第五代青海湖电池">
+<defs>
+<linearGradient id="bgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="0.55" stop-color="#111a29"/><stop offset="1" stop-color="#0b1018"/></linearGradient>
+<radialGradient id="glowB" cx="0.5" cy="0.42" r="0.62"><stop offset="0" stop-color="#1a6fe8" stop-opacity="0.30"/><stop offset="0.55" stop-color="#1a6fe8" stop-opacity="0.07"/><stop offset="1" stop-color="#1a6fe8" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowG" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#d4a853" stop-opacity="0.28"/><stop offset="1" stop-color="#d4a853" stop-opacity="0"/></radialGradient>
+<linearGradient id="blueG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4d9bff"/><stop offset="0.5" stop-color="#1a6fe8"/><stop offset="1" stop-color="#0e4396"/></linearGradient>
+<linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d28a"/><stop offset="0.5" stop-color="#d4a853"/><stop offset="1" stop-color="#8a6a25"/></linearGradient>
+<linearGradient id="steelG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c2940"/><stop offset="0.5" stop-color="#0e1624"/><stop offset="1" stop-color="#1b2942"/></linearGradient>
+<linearGradient id="glassG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ec2ff" stop-opacity="0.55"/><stop offset="0.45" stop-color="#1a6fe8" stop-opacity="0.18"/><stop offset="1" stop-color="#0d1117" stop-opacity="0.6"/></linearGradient>
+<filter id="blur12" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="12"/></filter>
+<filter id="blur26" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="26"/></filter>
+<filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="700" fill="url(#bgG)"/>
+<ellipse cx="600" cy="300" rx="620" ry="440" fill="url(#glowB)"/>
+<line x1="0" y1="0" x2="0" y2="700" stroke="#2b4a7a" stroke-width="1" opacity="0.09"/>
+<line x1="100" y1="0" x2="100" y2="700" stroke="#2b4a7a" stroke-width="1" opacity="0.05"/>
+<line x1="200" y1="0" x2="200" y2="700" stroke="#2b4a7a" stroke-width="1" opacity="0.09"/>
+<line x1="300" y1="0" x2="300" y2="700" stroke="#2b4a7a" stroke-width="1" opacity="0.05"/>
+<line x1="400" y1="0" x2="400" y2="700" stroke="#2b4a7a" stroke-width="1" opacity="0.09"/>
+<line x1="500" y1="0" x2="500" y2="700" stroke="#2b4a7a" stroke-width="1" opacity="0.05"/>
+<line x1="600" y1="0" x2="600" y2="700" stroke="#2b4a7a" stroke-width="1" opacity="0.09"/>
+<line x1="700" y1="0" x2="700" y2="700" stroke="#2b4a7a" stroke-width="1" opacity="0.05"/>
+<line x1="800" y1="0" x2="800" y2="700" stroke="#2b4a7a" stroke-width="1" opacity="0.09"/>
+<line x1="900" y1="0" x2="900" y2="700" stroke="#2b4a7a" stroke-width="1" opacity="0.05"/>
+<line x1="1000" y1="0" x2="1000" y2="700" stroke="#2b4a7a" stroke-width="1" opacity="0.09"/>
+<line x1="1100" y1="0" x2="1100" y2="700" stroke="#2b4a7a" stroke-width="1" opacity="0.05"/>
+<line x1="1200" y1="0" x2="1200" y2="700" stroke="#2b4a7a" stroke-width="1" opacity="0.09"/>
+<line x1="0" y1="0" x2="1200" y2="0" stroke="#2b4a7a" stroke-width="1" opacity="0.09"/>
+<line x1="0" y1="100" x2="1200" y2="100" stroke="#2b4a7a" stroke-width="1" opacity="0.05"/>
+<line x1="0" y1="200" x2="1200" y2="200" stroke="#2b4a7a" stroke-width="1" opacity="0.09"/>
+<line x1="0" y1="300" x2="1200" y2="300" stroke="#2b4a7a" stroke-width="1" opacity="0.05"/>
+<line x1="0" y1="400" x2="1200" y2="400" stroke="#2b4a7a" stroke-width="1" opacity="0.09"/>
+<line x1="0" y1="500" x2="1200" y2="500" stroke="#2b4a7a" stroke-width="1" opacity="0.05"/>
+<line x1="0" y1="600" x2="1200" y2="600" stroke="#2b4a7a" stroke-width="1" opacity="0.09"/>
+<line x1="0" y1="700" x2="1200" y2="700" stroke="#2b4a7a" stroke-width="1" opacity="0.05"/>
+<circle cx="360" cy="216" r="1.6" fill="#8ec2ff" opacity="0.43"/>
+<circle cx="683" cy="25" r="2.0" fill="#f0d28a" opacity="0.49"/>
+<circle cx="344" cy="266" r="1.2" fill="#8ec2ff" opacity="0.4"/>
+<circle cx="384" cy="656" r="2.0" fill="#8ec2ff" opacity="0.27"/>
+<circle cx="833" cy="264" r="0.8" fill="#f0d28a" opacity="0.52"/>
+<circle cx="765" cy="585" r="1.6" fill="#8ec2ff" opacity="0.48"/>
+<circle cx="1180" cy="54" r="1.6" fill="#8ec2ff" opacity="0.17"/>
+<circle cx="182" cy="190" r="2.0" fill="#8ec2ff" opacity="0.5"/>
+<circle cx="797" cy="69" r="1.6" fill="#8ec2ff" opacity="0.31"/>
+<circle cx="466" cy="339" r="2.0" fill="#8ec2ff" opacity="0.29"/>
+<circle cx="637" cy="523" r="1.6" fill="#8ec2ff" opacity="0.22"/>
+<circle cx="832" cy="206" r="2.0" fill="#8ec2ff" opacity="0.21"/>
+<circle cx="62" cy="480" r="1.6" fill="#f0d28a" opacity="0.15"/>
+<circle cx="913" cy="679" r="1.2" fill="#f0d28a" opacity="0.52"/>
+<circle cx="448" cy="567" r="1.0" fill="#8ec2ff" opacity="0.41"/>
+<circle cx="172" cy="428" r="1.0" fill="#8ec2ff" opacity="0.27"/>
+<circle cx="364" cy="513" r="1.2" fill="#f0d28a" opacity="0.41"/>
+<circle cx="878" cy="139" r="0.8" fill="#f0d28a" opacity="0.41"/>
+<circle cx="790" cy="354" r="1.0" fill="#8ec2ff" opacity="0.33"/>
+<circle cx="986" cy="197" r="2.0" fill="#8ec2ff" opacity="0.16"/>
+<circle cx="288" cy="47" r="1.2" fill="#8ec2ff" opacity="0.49"/>
+<circle cx="889" cy="158" r="1.2" fill="#8ec2ff" opacity="0.53"/>
+<circle cx="33" cy="388" r="2.0" fill="#8ec2ff" opacity="0.37"/>
+<circle cx="1131" cy="339" r="1.6" fill="#8ec2ff" opacity="0.24"/>
+<circle cx="341" cy="277" r="1.0" fill="#8ec2ff" opacity="0.37"/>
+<circle cx="426" cy="323" r="0.8" fill="#8ec2ff" opacity="0.44"/>
+<circle cx="1145" cy="493" r="1.0" fill="#8ec2ff" opacity="0.24"/>
+<circle cx="338" cy="492" r="1.2" fill="#8ec2ff" opacity="0.38"/>
+<circle cx="624" cy="119" r="0.8" fill="#f0d28a" opacity="0.51"/>
+<circle cx="610" cy="97" r="2.0" fill="#8ec2ff" opacity="0.45"/>
+<circle cx="482" cy="505" r="0.8" fill="#8ec2ff" opacity="0.53"/>
+<circle cx="875" cy="105" r="1.2" fill="#8ec2ff" opacity="0.51"/>
+<circle cx="1036" cy="179" r="2.0" fill="#8ec2ff" opacity="0.42"/>
+<circle cx="1172" cy="671" r="0.8" fill="#8ec2ff" opacity="0.17"/>
+<circle cx="819" cy="522" r="2.0" fill="#8ec2ff" opacity="0.15"/>
+<circle cx="817" cy="278" r="1.2" fill="#8ec2ff" opacity="0.4"/>
+<circle cx="457" cy="155" r="1.6" fill="#8ec2ff" opacity="0.5"/>
+<circle cx="389" cy="485" r="1.6" fill="#8ec2ff" opacity="0.22"/>
+<circle cx="226" cy="360" r="1.2" fill="#f0d28a" opacity="0.38"/>
+<circle cx="309" cy="635" r="1.6" fill="#8ec2ff" opacity="0.28"/>
+<circle cx="635" cy="41" r="0.8" fill="#f0d28a" opacity="0.49"/>
+<circle cx="43" cy="151" r="1.6" fill="#8ec2ff" opacity="0.32"/>
+<circle cx="1012" cy="217" r="1.2" fill="#8ec2ff" opacity="0.27"/>
+<circle cx="1172" cy="370" r="1.6" fill="#f0d28a" opacity="0.28"/>
+<circle cx="802" cy="83" r="1.6" fill="#8ec2ff" opacity="0.45"/>
+<circle cx="1101" cy="543" r="1.0" fill="#8ec2ff" opacity="0.4"/>
+<line x1="70" y1="46" x2="210" y2="46" stroke="url(#goldG)" stroke-width="2"/>
+<line x1="990" y1="46" x2="1130" y2="46" stroke="url(#goldG)" stroke-width="2"/>
+<text x="70" y="96" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="34" fill="#e8f1ff" text-anchor="start" font-weight="600" >9000mAh 青海湖电池</text>
+<text x="70" y="126" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="16" fill="#8ec2ff" text-anchor="start" font-weight="500" >第五代 · 能量密度 962.5Wh/L · 机身仅 7.96mm</text>
+<rect x="250" y="180" width="470" height="300" rx="40" fill="url(#steelG)" stroke="url(#goldG)" stroke-width="2.5"/>
+<rect x="720" y="285" width="26" height="90" rx="10" fill="url(#goldG)"/>
+<rect x="268" y="198" width="410" height="264" rx="28" fill="#050a12" stroke="#1a6fe8" stroke-width="1"/>
+<rect x="278" y="208" width="390" height="244" rx="22" fill="url(#blueG)" opacity="0.9"/>
+<path d="M278 300 Q 380 260 480 300 T 668 300 L668 452 L278 452 Z" fill="#4d9bff" opacity="0.55"/>
+<path d="M278 330 Q 380 290 480 330 T 668 330 L668 452 L278 452 Z" fill="#8ec2ff" opacity="0.35"/>
+<text x="473" y="320" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="96" fill="#e8f1ff" text-anchor="middle" font-weight="700" letter-spacing="-4">9000</text>
+<text x="473" y="360" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="30" fill="#f0d28a" text-anchor="middle" font-weight="600" letter-spacing="8">mAh</text>
+<path d="M473 230 L448 288 L470 288 L455 340 L505 272 L480 272 L500 230 Z" fill="url(#goldG)" filter="url(#glow)" opacity="0.95"/>
+<rect x="800" y="200" width="320" height="90" rx="16" fill="url(#steelG)" stroke="#1a6fe8" stroke-width="1.2" opacity="0.92"/>
+<text x="820" y="236" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="21" fill="#8ec2ff" text-anchor="start" font-weight="600" >80W 有线快充</text>
+<text x="820" y="266" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" fill="#8ea6c8" text-anchor="start" font-weight="400" >Pro 另支持 50W 无线充电</text>
+<rect x="800" y="310" width="320" height="90" rx="16" fill="url(#steelG)" stroke="#1a6fe8" stroke-width="1.2" opacity="0.92"/>
+<text x="820" y="346" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="21" fill="#f0d28a" text-anchor="start" font-weight="600" >7.96mm 轻薄机身</text>
+<text x="820" y="376" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" fill="#8ea6c8" text-anchor="start" font-weight="400" >IP68 / IP69 / IP69K 防护</text>
+<rect x="250" y="520" width="210" height="74" rx="12" fill="#101a2b" stroke="#2b4a7a" stroke-width="1"/>
+<text x="355" y="552" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="19" fill="#8ec2ff" text-anchor="middle" font-weight="600" >962.5Wh/L</text>
+<text x="355" y="576" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12" fill="#8ea6c8" text-anchor="middle" font-weight="400" >能量密度</text>
+<rect x="480" y="520" width="210" height="74" rx="12" fill="#101a2b" stroke="#2b4a7a" stroke-width="1"/>
+<text x="585" y="552" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="19" fill="#8ec2ff" text-anchor="middle" font-weight="600" >第五代</text>
+<text x="585" y="576" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12" fill="#8ea6c8" text-anchor="middle" font-weight="400" >青海湖电池</text>
+<rect x="710" y="520" width="210" height="74" rx="12" fill="#101a2b" stroke="#2b4a7a" stroke-width="1"/>
+<text x="815" y="552" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="19" fill="#8ec2ff" text-anchor="middle" font-weight="600" >全系标配</text>
+<text x="815" y="576" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="12" fill="#8ea6c8" text-anchor="middle" font-weight="400" >9000mAh</text>
+<g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+<text x="600" y="660" font-size="21" fill="#e8f1ff" text-anchor="middle" opacity="0.92" letter-spacing="2">大电池 + 薄机身 + 高防护 · 三者同时兼顾</text>
+<text x="600" y="684" font-size="12" fill="#8ea6c8" text-anchor="middle" letter-spacing="3">HONOR 700 SERIES · 本地矢量重绘 · 手机发布会追踪器</text>
+</g>
+</svg>

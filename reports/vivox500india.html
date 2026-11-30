@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>vivo X500 系列印度发布会报告 · 蔡司旗舰出海 · 手机发布会追踪器</title>
+<style>
+  :root {
+    --bg: #12091a;
+    --surface: #180d26;
+    --card: #1c112c;
+    --card-hover: #27173c;
+    --border: #34224d;
+    --border-light: #5c4088;
+    --text: #f6efff;
+    --text-secondary: #c8b6de;
+    --text-muted: #907bab;
+    --violet: #415fff;
+    --rose: #ff7eb3;
+    --zeiss: #4fe0e8;
+    --gold: #d9b97a;
+    --grad-accent: linear-gradient(135deg, #415fff 0%, #ff7eb3 100%);
+    --font-sans: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+    --font-serif: Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    min-height:100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .report-page { max-width:900px; margin:0 auto; padding:0 40px 110px; position:relative; }
+
+  /* ===== HERO ===== */
+  .hero {
+    position:relative; min-height:86vh; display:flex; flex-direction:column;
+    justify-content:center; align-items:center; text-align:center;
+    padding:80px 40px 70px; margin:0 -40px; overflow:hidden;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 32%, rgba(65,95,255,.18) 0%, transparent 62%),
+      radial-gradient(ellipse 45% 40% at 78% 58%, rgba(255,126,179,.12) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 35% at 12% 78%, rgba(79,224,232,.08) 0%, transparent 60%),
+      linear-gradient(180deg, #12091a 0%, #1a0e2a 52%, #12091a 100%);
+  }
+  .hero::after {
+    content:''; position:absolute; bottom:0; left:0; right:0; height:260px;
+    background:linear-gradient(to top, var(--bg), transparent); z-index:1;
+  }
+  .hero > * { position:relative; z-index:2; }
+  .hero-eyebrow {
+    font-size:13px; letter-spacing:.24em; text-transform:uppercase;
+    color:var(--zeiss); border:1px solid var(--border-light); border-radius:100px;
+    padding:9px 22px; margin-bottom:38px; background:rgba(65,95,255,.10);
+  }
+  .hero-title {
+    font-family:var(--font-serif); font-size:clamp(46px,7.5vw,86px); line-height:1.08;
+    letter-spacing:-.02em; margin-bottom:24px;
+    background:linear-gradient(125deg,#ffffff 0%,#ff9cc7 34%,#8f9dff 68%,#4fe0e8 100%);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .hero-sub { font-size:clamp(16px,2.2vw,21px); color:var(--text-secondary); max-width:660px; margin:0 auto 42px; }
+  .chips { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; max-width:760px; }
+  .chip {
+    font-size:13px; padding:9px 17px; border-radius:9px;
+    background:rgba(65,95,255,.10); border:1px solid var(--border-light); color:var(--text-secondary);
+  }
+  .chip b { color:var(--rose); font-weight:700; }
+  .hero-hint { margin-top:56px; font-size:12px; letter-spacing:.16em; color:var(--text-muted); }
+
+  /* ===== BENTO ===== */
+  .bento { display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:14px; margin:0 0 82px; }
+  .bento-main {
+    grid-column:1 / -1; padding:32px 34px; border-radius:20px;
+    background:linear-gradient(135deg,rgba(65,95,255,.20),rgba(255,126,179,.06));
+    border:1px solid var(--border-light); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  }
+  .bento-main .b-kicker { font-size:12px; letter-spacing:.18em; color:var(--rose); text-transform:uppercase; }
+  .bento-main h2 { font-family:var(--font-serif); font-size:29px; margin:12px 0 10px; font-weight:600; }
+  .bento-main p { color:var(--text-secondary); font-size:15px; }
+  .bento-cell {
+    padding:24px; border-radius:16px; background:var(--card);
+    border:1px solid var(--border); transition:.25s;
+    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  }
+  .bento-cell:hover { background:var(--card-hover); border-color:var(--border-light); transform:translateY(-3px); }
+  .bento-cell .num { font-family:var(--font-serif); font-size:36px; color:var(--rose); line-height:1; }
+  .bento-cell .lbl { font-size:13px; color:var(--text-secondary); margin-top:10px; }
+
+  /* ===== CHAPTER ===== */
+  .chapter { margin:0 0 92px; }
+  .chapter-badge { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+  .chapter-dot { width:9px; height:9px; border-radius:50%; background:var(--grad-accent); box-shadow:0 0 18px rgba(255,126,179,.5); }
+  .chapter-num { font-family:var(--font-serif); font-size:20px; color:var(--zeiss); }
+  .chapter-kicker { font-size:11px; letter-spacing:.2em; color:var(--text-muted); text-transform:uppercase; }
+  .chapter-title { font-family:var(--font-serif); font-size:clamp(32px,5vw,46px); font-weight:600; line-height:1.2; margin-bottom:18px; letter-spacing:-.01em; }
+  .chapter-lead { font-size:16px; color:var(--text-secondary); max-width:760px; margin-bottom:34px; }
+
+  /* ===== FEAT ===== */
+  .feat {
+    display:grid; grid-template-columns:52px 1fr; gap:20px;
+    padding:26px 0; border-top:1px solid var(--border);
+  }
+  .feat:last-child { border-bottom:1px solid var(--border); }
+  .feat-no { font-family:var(--font-serif); font-size:26px; color:var(--rose); opacity:.75; }
+  .feat-tag { display:inline-block; font-size:11px; letter-spacing:.1em; color:var(--bg); background:var(--rose); padding:3px 10px; border-radius:5px; margin-bottom:9px; font-weight:700; }
+  .feat-tag.alt { background:var(--violet); color:#fff; }
+  .feat h3 { font-family:var(--font-serif); font-size:23px; font-weight:600; margin-bottom:10px; }
+  .feat p { color:var(--text-secondary); font-size:15px; }
+
+  /* ===== FIGURES ===== */
+  .r-fig { margin:30px 0; }
+  .r-fig img {
+    width:100%; border-radius:16px; border:1px solid var(--border);
+    cursor:zoom-in; display:block; transition:.25s;
+  }
+  .r-fig img:hover { border-color:var(--border-light); }
+  .r-fig figcaption { font-size:12px; color:var(--text-muted); margin-top:11px; text-align:center; letter-spacing:.03em; }
+  .r-cols { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:30px 0; }
+  .r-cols figure { margin:0; }
+  .r-cols img { width:100%; border-radius:14px; border:1px solid var(--border); cursor:zoom-in; display:block; }
+  .r-cols figcaption { font-size:12px; color:var(--text-muted); margin-top:9px; text-align:center; }
+
+  /* ===== NOTES ===== */
+  .note-c, .note-a {
+    padding:24px 28px; border-radius:14px; margin:26px 0; font-size:15px;
+  }
+  .note-c { background:rgba(65,95,255,.10); border:1px solid var(--border-light); border-left:3px solid var(--zeiss); }
+  .note-a { background:rgba(217,185,122,.07); border:1px solid #453524; border-left:3px solid var(--gold); }
+  .note-c b, .note-a b { display:block; margin-bottom:8px; font-size:13px; letter-spacing:.08em; color:var(--zeiss); }
+  .note-a b { color:var(--gold); }
+  .note-c p, .note-a p { color:var(--text-secondary); }
+
+  /* ===== TAKEAWAYS ===== */
+  .takeaway { display:grid; grid-template-columns:12px 1fr; gap:18px; padding:18px 0; border-bottom:1px solid var(--border); }
+  .takeaway:last-of-type { border-bottom:none; }
+  .takeaway-dot { width:10px; height:10px; border-radius:50%; margin-top:9px; background:var(--rose); }
+  .takeaway h3 { font-family:var(--font-serif); font-size:20px; font-weight:600; margin-bottom:6px; }
+  .takeaway p { color:var(--text-secondary); font-size:15px; }
+
+  .page-footer {
+    margin-top:80px; padding-top:28px; border-top:1px solid var(--border);
+    text-align:center; font-size:13px; color:var(--text-muted); line-height:2;
+  }
+  .page-footer a { color:var(--rose); text-decoration:none; }
+  .page-footer a:hover { text-decoration:underline; }
+
+  /* ===== LIGHTBOX ===== */
+  .lightbox {
+    position:fixed; inset:0; z-index:9999; background:rgba(9,4,16,.94);
+    display:none; align-items:center; justify-content:center; cursor:zoom-out; backdrop-filter:blur(10px);
+  }
+  .lightbox.show { display:flex; }
+  .lightbox img { max-width:92vw; max-height:88vh; border-radius:10px; }
+
+  @media (max-width: 720px) {
+    .report-page { padding:0 20px 80px; }
+    .hero { min-height:78vh; padding:64px 20px 56px; margin:0 -20px; }
+    .chips { gap:7px; }
+    .chip { font-size:11px; padding:7px 12px; }
+    .bento { grid-template-columns:1fr 1fr; gap:10px; }
+    .bento-main { grid-column:1 / -1; padding:24px; }
+    .bento-cell { padding:18px; }
+    .bento-cell .num { font-size:28px; }
+    .feat { grid-template-columns:34px 1fr; gap:12px; }
+    .feat h3 { font-size:19px; }
+    .r-cols { grid-template-columns:1fr; }
+    .chapter { margin-bottom:70px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="report-page">
+
+  <section class="hero">
+    <div class="hero-eyebrow">2026.11.26 · 印度 · vivo X500 系列印度发布会 · 出海专题</div>
+    <h1 class="hero-title">X500 系列<br>蔡司旗舰，正式出海</h1>
+    <p class="hero-sub">9 月 21 日中国首发，11 月 26 日在印度发布 X500 / X500 Pro / X500 Pro Max 三款机型。2nm 天玑 9600 Pro、200MP 蔡司 APO 长焦、7800mAh 电池与蔡司增距镜一起出海——但价格、电池与市场覆盖，和国行并不完全一致。</p>
+    <div class="chips">
+      <span class="chip">📅 <b>11/26</b> 发布 · <b>12/3</b> 开售</span>
+      <span class="chip">🇮🇳 印度 <b>₹119,999</b> 起</span>
+      <span class="chip">📷 Pro Max <b>200MP</b> 蔡司 APO</span>
+      <span class="chip">⚡ 天玑 <b>9600 Pro 2nm</b></span>
+      <span class="chip">🔋 <b>7800mAh</b> · 90W / 40W</span>
+      <span class="chip">🌏 仅<b>中国 / 印度</b>发售</span>
+    </div>
+    <div class="hero-hint">SCROLL TO EXPLORE ↓</div>
+  </section>
+
+  <section class="bento">
+    <div class="bento-main">
+      <div class="b-kicker">核心结论 / EXECUTIVE SUMMARY</div>
+      <h2>出海即顶配，但三处取舍写在明面上</h2>
+      <p>vivo 把 9 月国内首发的 X500 系列原样带到印度：三款齐发，Pro Max 独占 200MP 蔡司 APO 长焦、V3+ 与 VS1 双影像芯片。海外媒体同时点出三个现实问题——印度定价较上一代明显上涨、Pro Max 电池从国行 8000mAh 变成 7800mAh、标准版 X500 不再是最便宜的 X 系入口。这份报告按「好用在哪、坑在哪」逐项拆开，不做美化。</p>
+    </div>
+    <div class="bento-cell"><div class="num">₹119,999</div><div class="lbl">X500 12+256 起售价；Pro Max 从 ₹164,999 起</div></div>
+    <div class="bento-cell"><div class="num">200MP</div><div class="lbl">Pro Max 蔡司 APO 长焦 + V3+ / VS1 双影像芯片</div></div>
+    <div class="bento-cell"><div class="num">2nm</div><div class="lbl">天玑 9600 Pro · 4.55GHz + Mali G2-Ultra NX</div></div>
+    <div class="bento-cell"><div class="num">7800mAh</div><div class="lbl">Pro Max 电池，较国行 8000mAh 略缩水</div></div>
+  </section>
+
+  <figure class="r-fig">
+    <img src="../images/x500india-hero.svg" alt="vivo X500 系列印度发布会主视觉与 Tideline 潮线设计" onclick="openLightbox(this.src)">
+    <figcaption>图：vivo X500 系列印度发布会主视觉 · Tideline 潮线设计（本地矢量重绘）</figcaption>
+  </figure>
+
+  <!-- CH01 -->
+  <div class="chapter">
+    <div class="chapter-badge"><span class="chapter-dot"></span><span class="chapter-num">01</span><span class="chapter-kicker">PRICING &amp; AVAILABILITY · 出海定价</span></div>
+    <h2 class="chapter-title">三款齐发，价格集体上探</h2>
+    <p class="chapter-lead">9 月 21 日国内首发，11 月 26 日印度落地。这不是国内价格表的简单换算：预购窗口、渠道和权益都重新排了一遍，海外媒体对涨价幅度也有明确意见。</p>
+
+    <div class="feat">
+      <div class="feat-no">01</div>
+      <div>
+        <span class="feat-tag">价格</span>
+        <h3>价格逐档看：X500 ₹119,999 起，摄影师套装 ₹229,999</h3>
+        <p>X500 12+256 为 ₹119,999；X500 Pro 12+256 为 ₹149,999；X500 Pro Max 12+256 为 ₹164,999、12+512 为 ₹179,999；Pro Max Photographer Kit 12+512 为 ₹229,999。好处是三档差价把「标准版 / 紧凑 Pro / 影像顶配」分得很清楚，按预算对号入座不难；坑在于海外媒体直接指出，印度定价比上一代明显上涨——如果你的参照是上一代 X 系价格，心理价位需要上调。</p>
+      </div>
+    </div>
+    <div class="feat">
+      <div class="feat-no">02</div>
+      <div>
+        <span class="feat-tag alt">权益</span>
+        <h3>预购 11/26–12/2、12/3 开售：EMI ₹4999/月起 + 最高 10% 返现</h3>
+        <p>预购窗口从 11 月 26 日持续到 12 月 2 日，12 月 3 日在 Amazon、Flipkart、vivo 印度在线商城与线下渠道同步开售。预购权益包括 EMI ₹4999/月起、最高 10% 返现、换机补贴，以及 3 个月 Google AI Pro。实用建议：如果你的注意力在影像配件上，先把整机与增距镜的价格一起算进预算——返现和换机补贴是短期促销，不该成为长期购机理由。同场发布的 Watch GT 2 售价 ₹14,999。</p>
+      </div>
+    </div>
+    <div class="feat">
+      <div class="feat-no">03</div>
+      <div>
+        <span class="feat-tag">覆盖</span>
+        <h3>只在中国与印度发售：北美、英国没有窗口</h3>
+        <p>vivo 目前仅在中国与印度发售 X500 系列，官方明确表示暂无北美 / 英国发售计划，也没有给出英国价格与上市时间。对海外用户的真实影响是：别按「全球旗舰」的预期安排购买与保修；在印度以外地区，渠道、频段与售后都不该默认与国行或印度版一致。</p>
+      </div>
+    </div>
+
+    <div class="r-cols">
+      <figure><img src="../images/x500india-price.svg" alt="X500 系列印度价格阶梯与预购时间轴" onclick="openLightbox(this.src)"><figcaption>印度价格阶梯与预购时间轴（本地矢量重绘）</figcaption></figure>
+      <figure><img src="../images/x500india-lineup.svg" alt="X500 / Pro / Pro Max 三款定位对照" onclick="openLightbox(this.src)"><figcaption>X500 / Pro / Pro Max 三款定位对照（本地矢量重绘）</figcaption></figure>
+    </div>
+
+    <div class="note-a">
+      <b>需要留意 / CAUTION</b>
+      <p>海外媒体对涨价的表述很直接：印度定价较上一代明显上涨，而 X500 标准版已经不再是最便宜的 X 系入口。更重要的是覆盖缺口——官方暂无北美 / 英国发售计划，也不提供英国价格与上市窗口。我们如实标注，不推测「以后可能会有」。</p>
+    </div>
+  </div>
+
+  <!-- CH02 -->
+  <div class="chapter">
+    <div class="chapter-badge"><span class="chapter-dot"></span><span class="chapter-num">02</span><span class="chapter-kicker">DESIGN &amp; DISPLAY · Tideline 潮线</span></div>
+    <h2 class="chapter-title">镜头模组沉进机身，屏幕按价位拉开</h2>
+    <p class="chapter-lead">三款共用「Tideline（潮线）」设计语言——摄像头模组平滑下沉入机身，而不是凸起方块；玻璃前板 + 铝中框 + IP68/IP69。</p>
+
+    <div class="feat">
+      <div class="feat-no">04</div>
+      <div>
+        <span class="feat-tag">设计</span>
+        <h3>Tideline 潮线：好看之外，握持和耐用都照顾到了</h3>
+        <p>摄像头模组平滑下沉入机身，最直接的体验收益是整机背面更利落，横握拍照时不再被凸起方块硌手，放在桌面上也不晃。配色上，标准版是 Ember Red / Titanium Black，Pro 与 Pro Max 是 Apex Orange / Eternal Black——两档配色刻意区分，别指望标准版也能买到顶配的橙色。玻璃前板 + 铝中框 + IP68/IP69 把耐用底线拉高；但 Pro Max 在 Eternal Black 下重 225g、Apex Orange 下 229g，长时间单手拍视频是实打实的负担。</p>
+      </div>
+    </div>
+    <div class="feat">
+      <div class="feat-no">05</div>
+      <div>
+        <span class="feat-tag alt">屏幕</span>
+        <h3>Pro Max 6.85″ 2K LTPO：1–144Hz、5000nits、507ppi</h3>
+        <p>Pro Max 的 6.85 英寸 LTPO AMOLED 分辨率为 3168×1440，507ppi，1–144Hz 自适应刷新，峰值亮度 5000nits；Pro 是 6.36 英寸 1.5K LTPO AMOLED 144Hz；标准版是 6.59 英寸 1.5K AMOLED 144Hz。好用之处在于：自适应刷新让刷网页和看静态照片时不必一直跑满 144Hz，而 5000nits 峰值在印度户外强光下看取景框更轻松；屏下超声波指纹湿手也比光学指纹可靠。坑在于 2K + 高刷同时开启更耗电，再大的电池也要为它留余量。</p>
+      </div>
+    </div>
+
+    <div class="note-c">
+      <b>值得借鉴 / PRODUCT VIEW</b>
+      <p>Tideline 把「摄像头凸起」这个老问题当成结构问题来解决，而不是靠装饰圈掩盖；IP68 + IP69 对旅行、海边与多尘场景比多一档像素更实际。自有产品若做影像旗舰，优先级应是：先解决模组手感与整机防护，再谈焦段数量。</p>
+    </div>
+  </div>
+
+  <!-- CH03 -->
+  <div class="chapter">
+    <div class="chapter-badge"><span class="chapter-dot"></span><span class="chapter-num">03</span><span class="chapter-kicker">IMAGING · ZEISS</span></div>
+    <h2 class="chapter-title">200MP APO 长焦 + 两颗自研影像芯片</h2>
+    <p class="chapter-lead">Pro Max 是这套影像系统的完全体：200MP 蔡司 APO 长焦，加上 vivo 自研 V3+ 与 VS1 双影像芯片；Pro 用 64MP 长焦（Sony LYTIA 610），标准版用 64MP 蔡司长焦。</p>
+
+    <div class="feat">
+      <div class="feat-no">06</div>
+      <div>
+        <span class="feat-tag">长焦</span>
+        <h3>200MP 蔡司 APO 长焦：顶配独占，别把预期带错机型</h3>
+        <p>Pro Max 的 200MP 蔡司 APO 长焦是这次影像叙事的核心。APO（复消色差）的价值在高反差边缘减少紫边，200MP 的高像素则给后期裁切留下余量——拍远处舞台、比赛或建筑时，这两点比「数字大」更实际。坑在于它只属于 Pro Max：Pro 是 64MP 长焦（Sony LYTIA 610），标准版是 64MP 蔡司长焦。如果你为长焦而来，预算必须直接对准顶配，否则实际拿到的是另一套镜头。</p>
+      </div>
+    </div>
+    <div class="feat">
+      <div class="feat-no">07</div>
+      <div>
+        <span class="feat-tag alt">芯片</span>
+        <h3>V3+ + VS1 双影像芯片：把算力从 SoC 上挪开</h3>
+        <p>vivo 自研的 V3+ 与 VS1 两颗影像芯片负责影像管线中的专用处理，让长焦成片、夜景与视频不必全部压给天玑 9600 Pro。好用之处是连拍、高像素长焦与 2K 取景同时工作时更稳，发热也更可控；坑在于这套双芯片同样是 Pro Max 的完全体配置，而且「有芯片」不等于「成片一定好」，光线极差时物理限制仍在。</p>
+      </div>
+    </div>
+    <div class="feat">
+      <div class="feat-no">08</div>
+      <div>
+        <span class="feat-tag">配件</span>
+        <h3>蔡司增距镜 Gen 2 / Gen 2 Ultra：200mm ₹15,999，400mm ₹27,999</h3>
+        <p>ZEISS Telephoto Extender Gen 2（200mm）售价 ₹15,999，Gen 2 Ultra（400mm）售价 ₹27,999；Pro Max 另有 Photographer Kit 12+512 版本，₹229,999。好用之处是把远摄从「靠数码裁切」变成光学端的选项，演唱会和野生动物场景差距明显；坑是配件单独收费，而且价格不低——别把「能拍 400mm」误当成手机标配能力，买之前先确认自己是否真的需要这段焦段。</p>
+      </div>
+    </div>
+
+    <div class="r-cols">
+      <figure><img src="../images/x500india-camera.svg" alt="Pro Max 200MP 蔡司 APO 长焦与双影像芯片" onclick="openLightbox(this.src)"><figcaption>200MP 蔡司 APO 长焦与双影像芯片（本地矢量重绘）</figcaption></figure>
+      <figure><img src="../images/x500india-extender.svg" alt="蔡司增距镜 200mm / 400mm 与摄影师套装" onclick="openLightbox(this.src)"><figcaption>蔡司增距镜 200mm / 400mm 与摄影师套装（本地矢量重绘）</figcaption></figure>
+    </div>
+
+    <div class="note-c">
+      <b>值得借鉴 / PRODUCT VIEW</b>
+      <p>影像旗舰的差异不在主摄像素数字，而在长焦 + 专用芯片 + 配件生态这三件套。但对用户来说，三件套里只有一件是标配：把增距镜和摄影师套装的价格一起算进总预算，才是真实持有成本。</p>
+    </div>
+  </div>
+
+  <!-- CH04 -->
+  <div class="chapter">
+    <div class="chapter-badge"><span class="chapter-dot"></span><span class="chapter-num">04</span><span class="chapter-kicker">PERFORMANCE &amp; BATTERY · 2nm</span></div>
+    <h2 class="chapter-title">2nm 全大核 + 7800mAh，但电池比国行小了</h2>
+    <p class="chapter-lead">Pro 与 Pro Max 用天玑 9600 Pro（2nm，4.55GHz）+ Mali G2-Ultra NX，配 12GB LPDDR5X Ultra 与 UFS 4.1；标准版是天玑 9600M（非 Pro）。</p>
+
+    <div class="feat">
+      <div class="feat-no">09</div>
+      <div>
+        <span class="feat-tag">芯片</span>
+        <h3>天玑 9600 Pro：性能有余，但三款并不「满血齐平」</h3>
+        <p>2nm 工艺与 4.55GHz 主频，加上 Mali G2-Ultra NX，让 Pro / Pro Max 在高帧游戏和 2K 取景录制时更从容；12GB LPDDR5X Ultra + UFS 4.1 则保证了载入与连拍写入不拖后腿。坑在标准版：它用的是天玑 9600M（非 Pro），不是同一颗芯片。看重 2nm 与端侧算力的用户要直接锁定 Pro 系；只刷社媒、拍日常的话，标准版已经够用。</p>
+      </div>
+    </div>
+    <div class="feat">
+      <div class="feat-no">10</div>
+      <div>
+        <span class="feat-tag alt">续航</span>
+        <h3>7800mAh + 90W 有线 / 40W 无线：包装里直接给充电器</h3>
+        <p>Pro Max 电池为 7800mAh，90W 有线 + 40W 无线，包装内含充电器、线材与保护壳。在仍普遍不附充电器的海外市场，这点很实用。诚实地说：7800mAh 比国行的 8000mAh 略缩水，海外媒体也点出了这个取舍——虽然差距不大，但把国行参数表照搬到印度版会误导决策。全系还有 IP68 + IP69 与屏下超声波指纹，OriginOS 7 基于 Android 17。</p>
+      </div>
+    </div>
+
+    <figure class="r-fig">
+      <img src="../images/x500india-chip.svg" alt="天玑 9600 Pro（2nm）与 LPDDR5X Ultra / UFS 4.1" onclick="openLightbox(this.src)">
+      <figcaption>图：天玑 9600 Pro（2nm）与 LPDDR5X Ultra / UFS 4.1（本地矢量重绘）</figcaption>
+    </figure>
+
+    <div class="note-a">
+      <b>需要留意 / CAUTION</b>
+      <p>两处硬伤不要回避：印度定价较上一代明显上涨；Pro Max 电池 7800mAh 比国行 8000mAh 略缩水。加上标准版 X500 不再是最便宜的 X 系入口，这三点正是海外媒体反复提到的取舍——买之前先看自己是否接受，而不是等参数被「出海叙事」冲淡。</p>
+    </div>
+  </div>
+
+  <!-- CH05 -->
+  <div class="chapter">
+    <div class="chapter-badge"><span class="chapter-dot"></span><span class="chapter-num">05</span><span class="chapter-kicker">KEY TAKEAWAYS · 核心要点</span></div>
+    <h2 class="chapter-title">一句话结论</h2>
+    <p class="chapter-lead">把上面每个功能的「好用」与「坑」拆开后，真正影响购买决策的是这几条。</p>
+    <div class="takeaway">
+      <div class="takeaway-dot" style="background:#ff7eb3"></div>
+      <div><h3>出海即顶配，但只到 Pro Max</h3><p>200MP 蔡司 APO 长焦、V3+ / VS1 双影像芯片、2K LTPO 屏、7800mAh 与 90W / 40W 一起带到印度；标准版与 Pro 在芯片、长焦上各有让步。</p></div>
+    </div>
+    <div class="takeaway">
+      <div class="takeaway-dot" style="background:#415fff"></div>
+      <div><h3>涨价与电池缩水是两处硬伤</h3><p>海外媒体明确指出印度定价比上一代明显上涨；Pro Max 7800mAh 较国行 8000mAh 略缩水。别照搬国行参数与心理价位。</p></div>
+    </div>
+    <div class="takeaway">
+      <div class="takeaway-dot" style="background:#4fe0e8"></div>
+      <div><h3>标准版不再是「便宜的 X 系入口」</h3><p>₹119,999 的 X500 用天玑 9600M 与 64MP 蔡司长焦；想要 2nm 和 APO 长焦必须加钱，入门价已经上移。</p></div>
+    </div>
+    <div class="takeaway">
+      <div class="takeaway-dot" style="background:#d9b97a"></div>
+      <div><h3>覆盖仍只有中国与印度</h3><p>官方暂无北美 / 英国发售计划，也不给英国价格与上市窗口；海外购买前先确认渠道、频段与售后，别默认它是全球机型。</p></div>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <p>手机发布会追踪器 · vivo X500 系列印度发布会报告（出海专题）<br>
+    数据截至 2026 年 11 月 30 日 · 来源：Gloz News、Phone Opinions（海外媒体）<br>
+    与国内 9/21 首发的 vivox500.html 为两份独立报告</p>
+  </footer>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('show')">
+  <img id="lightboxImg" src="" alt="查看大图">
+</div>
+<script>
+function openLightbox(src){document.getElementById('lightboxImg').src=src;document.getElementById('lightbox').classList.add('show');}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('lightbox').classList.remove('show');});
+</script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12091a"/><stop offset=".55" stop-color="#1d1031"/><stop offset="1" stop-color="#0b0614"/>
+    </linearGradient>
+    <radialGradient id="gV" cx="82%" cy="16%" r="64%">
+      <stop offset="0" stop-color="#415fff" stop-opacity=".42"/><stop offset="1" stop-color="#415fff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gR" cx="12%" cy="88%" r="58%">
+      <stop offset="0" stop-color="#ff7eb3" stop-opacity=".26"/><stop offset="1" stop-color="#ff7eb3" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gC" cx="50%" cy="112%" r="55%">
+      <stop offset="0" stop-color="#4fe0e8" stop-opacity=".20"/><stop offset="1" stop-color="#4fe0e8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#415fff"/><stop offset=".52" stop-color="#9a6bff"/><stop offset="1" stop-color="#ff7eb3"/>
+    </linearGradient>
+    <linearGradient id="accentV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#415fff"/><stop offset="1" stop-color="#ff7eb3"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".16"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#ffffff" stop-opacity=".09"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9a83c4"/><stop offset=".5" stop-color="#2b1b40"/><stop offset="1" stop-color="#c1a9e0"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1a30"/><stop offset=".45" stop-color="#21446f"/><stop offset="1" stop-color="#060e1a"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#33205a"/><stop offset=".5" stop-color="#141026"/><stop offset="1" stop-color="#45205d"/>
+    </linearGradient>
+
+    <linearGradient id="barrel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a2a58"/><stop offset=".5" stop-color="#141024"/><stop offset="1" stop-color="#2c1e48"/>
+    </linearGradient>
+
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#gV)"/>
+  <rect width="1600" height="900" fill="url(#gR)"/>
+  <rect width="1600" height="900" fill="url(#gC)"/>
+  <g stroke="#c9b6ff" stroke-opacity=".055" stroke-width="1">
+  <line x1="0" y1="0" x2="0" y2="900"/>
+  <line x1="100" y1="0" x2="100" y2="900"/>
+  <line x1="200" y1="0" x2="200" y2="900"/>
+  <line x1="300" y1="0" x2="300" y2="900"/>
+  <line x1="400" y1="0" x2="400" y2="900"/>
+  <line x1="500" y1="0" x2="500" y2="900"/>
+  <line x1="600" y1="0" x2="600" y2="900"/>
+  <line x1="700" y1="0" x2="700" y2="900"/>
+  <line x1="800" y1="0" x2="800" y2="900"/>
+  <line x1="900" y1="0" x2="900" y2="900"/>
+  <line x1="1000" y1="0" x2="1000" y2="900"/>
+  <line x1="1100" y1="0" x2="1100" y2="900"/>
+  <line x1="1200" y1="0" x2="1200" y2="900"/>
+  <line x1="1300" y1="0" x2="1300" y2="900"/>
+  <line x1="1400" y1="0" x2="1400" y2="900"/>
+  <line x1="1500" y1="0" x2="1500" y2="900"/>
+  <line x1="1600" y1="0" x2="1600" y2="900"/>
+  <line x1="0" y1="0" x2="1600" y2="0"/>
+  <line x1="0" y1="100" x2="1600" y2="100"/>
+  <line x1="0" y1="200" x2="1600" y2="200"/>
+  <line x1="0" y1="300" x2="1600" y2="300"/>
+  <line x1="0" y1="400" x2="1600" y2="400"/>
+  <line x1="0" y1="500" x2="1600" y2="500"/>
+  <line x1="0" y1="600" x2="1600" y2="600"/>
+  <line x1="0" y1="700" x2="1600" y2="700"/>
+  <line x1="0" y1="800" x2="1600" y2="800"/>
+  <line x1="0" y1="900" x2="1600" y2="900"/>
+  </g>
+  <text x="80" y="112" fill="#ff7eb3" font-family="Arial" font-size="25" letter-spacing="7" font-weight="bold">ZEISS TELEPHOTO EXTENDER · 影像配件</text>
+  <rect x="80" y="134" width="380" height="8" rx="4" fill="url(#accent)"/>
+  <g transform="translate(560,180)">
+    <rect x="0" y="0" width="280" height="560" rx="42" fill="url(#metal)" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/>
+    <rect x="14" y="14" width="252" height="532" rx="32" fill="url(#screen)"/>
+    <path d="M16 40 Q140 18 264 40 L264 194 Q140 216 16 194 Z" fill="#160e28" opacity=".92"/>
+    <path d="M16 40 Q140 18 264 40" fill="none" stroke="url(#accent)" stroke-width="3"/>
+    <g transform="translate(80,108)"><circle r="38" fill="url(#lens)" stroke="#415fff" stroke-width="2.5"/><circle r="21" fill="#0a1a30" stroke="#4fe0e8" stroke-opacity=".6"/></g>
+    <g transform="translate(140,108)"><circle r="38" fill="url(#lens)" stroke="#415fff" stroke-width="2.5"/><circle r="21" fill="#0a1a30" stroke="#4fe0e8" stroke-opacity=".6"/></g>
+    <g transform="translate(200,108)"><circle r="38" fill="url(#lens)" stroke="#415fff" stroke-width="2.5"/><circle r="21" fill="#0a1a30" stroke="#4fe0e8" stroke-opacity=".6"/></g>
+    <text x="140" y="180" text-anchor="middle" fill="#9a86c0" font-family="Arial" font-size="13" letter-spacing="4">TIDELINE</text>
+  </g>
+  <!-- clip-on extender barrel -->
+  <g transform="translate(900,360)">
+    <rect x="0" y="90" width="120" height="110" rx="16" fill="url(#barrel)" stroke="#ff7eb3" stroke-opacity=".5" stroke-width="2"/>
+    <ellipse cx="120" cy="145" rx="30" ry="58" fill="url(#barrel)" stroke="url(#accent)" stroke-opacity="0.80" stroke-width="2"/>
+    <ellipse cx="146" cy="145" rx="34" ry="65" fill="url(#barrel)" stroke="url(#accent)" stroke-opacity="0.68" stroke-width="2"/>
+    <ellipse cx="172" cy="145" rx="38" ry="72" fill="url(#barrel)" stroke="url(#accent)" stroke-opacity="0.56" stroke-width="2"/>
+    <ellipse cx="198" cy="145" rx="42" ry="79" fill="url(#barrel)" stroke="url(#accent)" stroke-opacity="0.44" stroke-width="2"/>
+    <ellipse cx="228" cy="145" rx="64" ry="112" fill="#07101d" stroke="#4fe0e8" stroke-width="3"/>
+    <ellipse cx="228" cy="145" rx="42" ry="78" fill="url(#lens)" stroke="#ff7eb3" stroke-width="2"/>
+    <ellipse cx="228" cy="145" rx="20" ry="38" fill="#122a4d" stroke="#4fe0e8" stroke-opacity=".6"/>
+    <text x="228" y="152" text-anchor="middle" fill="#e8f6ff" font-family="Arial" font-size="22" font-weight="bold">ZEISS</text>
+  </g>
+  <g font-family="Arial, sans-serif">
+    <text x="80" y="300" fill="#8fe9ee" font-size="22" letter-spacing="3">Gen 2 · 200mm</text>
+    <text x="80" y="348" fill="#ffffff" font-size="40" font-weight="bold">₹15,999</text>
+    <text x="80" y="386" fill="#b9a9d6" font-size="18">蔡司增距镜 · 远摄一档</text>
+    <text x="1320" y="300" fill="#ffb8d4" font-size="22" letter-spacing="3">Gen 2 Ultra · 400mm</text>
+    <text x="1320" y="348" text-anchor="end" fill="#ffffff" font-size="40" font-weight="bold">₹27,999</text>
+    <text x="1320" y="386" text-anchor="end" fill="#b9a9d6" font-size="18">超长焦 · 单独购买</text>
+    <text x="80" y="790" fill="#ffffff" font-size="24" font-weight="bold">Pro Max Photographer Kit · 12+512 · ₹229,999</text>
+    <text x="80" y="834" fill="#cbb8e6" font-size="20">同场发布：Watch GT 2 · ₹14,999</text>
+  </g>
+  <g stroke="url(#accent)" stroke-width="2" fill="none" opacity=".7">
+    <path d="M300 320 H560"/><path d="M900 320 H1300"/>
+    <path d="M300 806 H1500"/>
+  </g>
+  <g fill="#ff7eb3">
+  <circle cx="80" cy="500" r="1.9" opacity="0.05"/>
+  <circle cx="106" cy="500" r="1.9" opacity="0.08"/>
+  <circle cx="132" cy="500" r="1.9" opacity="0.11"/>
+  <circle cx="158" cy="500" r="1.9" opacity="0.13"/>
+  <circle cx="184" cy="500" r="1.9" opacity="0.16"/>
+  <circle cx="210" cy="500" r="1.9" opacity="0.05"/>
+  <circle cx="80" cy="526" r="1.9" opacity="0.08"/>
+  <circle cx="106" cy="526" r="1.9" opacity="0.11"/>
+  <circle cx="132" cy="526" r="1.9" opacity="0.13"/>
+  <circle cx="158" cy="526" r="1.9" opacity="0.16"/>
+  <circle cx="184" cy="526" r="1.9" opacity="0.05"/>
+  <circle cx="210" cy="526" r="1.9" opacity="0.08"/>
+  <circle cx="80" cy="552" r="1.9" opacity="0.11"/>
+  <circle cx="106" cy="552" r="1.9" opacity="0.13"/>
+  <circle cx="132" cy="552" r="1.9" opacity="0.16"/>
+  <circle cx="158" cy="552" r="1.9" opacity="0.05"/>
+  <circle cx="184" cy="552" r="1.9" opacity="0.08"/>
+  <circle cx="210" cy="552" r="1.9" opacity="0.11"/>
+  <circle cx="80" cy="578" r="1.9" opacity="0.13"/>
+  <circle cx="106" cy="578" r="1.9" opacity="0.16"/>
+  <circle cx="132" cy="578" r="1.9" opacity="0.05"/>
+  <circle cx="158" cy="578" r="1.9" opacity="0.08"/>
+  <circle cx="184" cy="578" r="1.9" opacity="0.11"/>
+  <circle cx="210" cy="578" r="1.9" opacity="0.13"/>
+  <circle cx="80" cy="604" r="1.9" opacity="0.16"/>
+  <circle cx="106" cy="604" r="1.9" opacity="0.05"/>
+  <circle cx="132" cy="604" r="1.9" opacity="0.08"/>
+  <circle cx="158" cy="604" r="1.9" opacity="0.11"/>
+  <circle cx="184" cy="604" r="1.9" opacity="0.13"/>
+  <circle cx="210" cy="604" r="1.9" opacity="0.16"/>
+  <circle cx="80" cy="630" r="1.9" opacity="0.05"/>
+  <circle cx="106" cy="630" r="1.9" opacity="0.08"/>
+  <circle cx="132" cy="630" r="1.9" opacity="0.11"/>
+  <circle cx="158" cy="630" r="1.9" opacity="0.13"/>
+  <circle cx="184" cy="630" r="1.9" opacity="0.16"/>
+  <circle cx="210" cy="630" r="1.9" opacity="0.05"/>
+  </g>
+  <g fill="#c9b6ff">
+  <circle cx="1280" cy="560" r="1.9" opacity="0.05"/>
+  <circle cx="1304" cy="560" r="1.9" opacity="0.08"/>
+  <circle cx="1328" cy="560" r="1.9" opacity="0.11"/>
+  <circle cx="1352" cy="560" r="1.9" opacity="0.13"/>
+  <circle cx="1376" cy="560" r="1.9" opacity="0.16"/>
+  <circle cx="1400" cy="560" r="1.9" opacity="0.05"/>
+  <circle cx="1424" cy="560" r="1.9" opacity="0.08"/>
+  <circle cx="1448" cy="560" r="1.9" opacity="0.11"/>
+  <circle cx="1280" cy="584" r="1.9" opacity="0.08"/>
+  <circle cx="1304" cy="584" r="1.9" opacity="0.11"/>
+  <circle cx="1328" cy="584" r="1.9" opacity="0.13"/>
+  <circle cx="1352" cy="584" r="1.9" opacity="0.16"/>
+  <circle cx="1376" cy="584" r="1.9" opacity="0.05"/>
+  <circle cx="1400" cy="584" r="1.9" opacity="0.08"/>
+  <circle cx="1424" cy="584" r="1.9" opacity="0.11"/>
+  <circle cx="1448" cy="584" r="1.9" opacity="0.13"/>
+  <circle cx="1280" cy="608" r="1.9" opacity="0.11"/>
+  <circle cx="1304" cy="608" r="1.9" opacity="0.13"/>
+  <circle cx="1328" cy="608" r="1.9" opacity="0.16"/>
+  <circle cx="1352" cy="608" r="1.9" opacity="0.05"/>
+  <circle cx="1376" cy="608" r="1.9" opacity="0.08"/>
+  <circle cx="1400" cy="608" r="1.9" opacity="0.11"/>
+  <circle cx="1424" cy="608" r="1.9" opacity="0.13"/>
+  <circle cx="1448" cy="608" r="1.9" opacity="0.16"/>
+  <circle cx="1280" cy="632" r="1.9" opacity="0.13"/>
+  <circle cx="1304" cy="632" r="1.9" opacity="0.16"/>
+  <circle cx="1328" cy="632" r="1.9" opacity="0.05"/>
+  <circle cx="1352" cy="632" r="1.9" opacity="0.08"/>
+  <circle cx="1376" cy="632" r="1.9" opacity="0.11"/>
+  <circle cx="1400" cy="632" r="1.9" opacity="0.13"/>
+  <circle cx="1424" cy="632" r="1.9" opacity="0.16"/>
+  <circle cx="1448" cy="632" r="1.9" opacity="0.05"/>
+  </g>
+</svg>

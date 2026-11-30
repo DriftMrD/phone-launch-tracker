@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>华为 Mate X8 大折叠发布会报告 · 手机发布会追踪器</title>
+<style>
+  :root {
+    --bg: #0a0612;
+    --surface: #0e0819;
+    --card: #120a1f;
+    --card-hover: #1a0e2b;
+    --border: #241338;
+    --border-light: #432563;
+    --text: #f3ecf7;
+    --text-secondary: #b7a6cb;
+    --text-muted: #8878a1;
+    --red: #c4161c;
+    --purple: #7b2ff7;
+    --gold: #d4a853;
+    --star: #c9b6ff;
+    --grad-accent: linear-gradient(135deg, #c4161c 0%, #7b2ff7 55%, #d4a853 120%);
+    --font-sans: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+    --font-serif: Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .report-page { max-width:900px; margin:0 auto; padding:0 40px 110px; position:relative; }
+
+  /* ===== HERO ===== */
+  .hero {
+    position:relative; min-height:86vh; display:flex; flex-direction:column;
+    justify-content:center; align-items:center; text-align:center;
+    padding:80px 40px 70px; margin:0 -40px; overflow:hidden;
+    background:
+      radial-gradient(1px 1px at 12% 18%, rgba(201,182,255,.85), transparent),
+      radial-gradient(1px 1px at 24% 62%, rgba(212,168,83,.7), transparent),
+      radial-gradient(1px 1px at 38% 12%, rgba(201,182,255,.6), transparent),
+      radial-gradient(1px 1px at 63% 24%, rgba(255,255,255,.55), transparent),
+      radial-gradient(1px 1px at 78% 68%, rgba(201,182,255,.75), transparent),
+      radial-gradient(1px 1px at 88% 30%, rgba(212,168,83,.6), transparent),
+      radial-gradient(1px 1px at 7% 80%, rgba(201,182,255,.5), transparent),
+      radial-gradient(ellipse 72% 56% at 50% 34%, rgba(123,47,247,.19) 0%, transparent 62%),
+      radial-gradient(ellipse 50% 42% at 84% 60%, rgba(196,22,28,.15) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 32% at 16% 72%, rgba(212,168,83,.08) 0%, transparent 60%),
+      linear-gradient(180deg, #0a0612 0%, #120a22 52%, #0a0612 100%);
+  }
+  .hero::before {
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background:repeating-linear-gradient(0deg,transparent,transparent 68px,rgba(201,182,255,.022) 68px,rgba(201,182,255,.022) 69px);
+  }
+  .hero::after {
+    content:''; position:absolute; bottom:0; left:0; right:0; height:260px;
+    background:linear-gradient(to top, var(--bg), transparent); z-index:1;
+  }
+  .hero > * { position:relative; z-index:2; }
+  .hero-eyebrow {
+    font-size:12px; letter-spacing:.24em; text-transform:uppercase;
+    color:var(--gold); border:1px solid rgba(212,168,83,.34); border-radius:100px;
+    padding:9px 22px; margin-bottom:38px; background:rgba(212,168,83,.07);
+    font-weight:700;
+  }
+  .hero-title {
+    font-family:var(--font-serif); font-size:clamp(46px,7.5vw,86px); line-height:1.08;
+    letter-spacing:-.02em; margin-bottom:24px; font-weight:800;
+    background:linear-gradient(135deg,#ffffff 0%,#d4a853 20%,#c9b6ff 44%,#7b2ff7 70%,#c4161c 100%);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 30px rgba(123,47,247,.28));
+  }
+  .hero-sub { font-size:clamp(16px,2.2vw,21px); color:var(--text-secondary); max-width:680px; margin:0 auto 42px; }
+  .chips { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; max-width:780px; }
+  .chip {
+    font-size:13px; padding:9px 17px; border-radius:9px;
+    background:rgba(123,47,247,.10); border:1px solid var(--border-light); color:var(--star);
+  }
+  .chip b { color:var(--gold); font-weight:700; }
+  .hero-hint { margin-top:56px; font-size:12px; letter-spacing:.16em; color:var(--text-muted); }
+
+  /* ===== BENTO ===== */
+  .bento { display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:14px; margin:0 0 82px; }
+  .bento-main {
+    grid-column:1 / -1; padding:32px 34px; border-radius:20px;
+    background:linear-gradient(135deg,rgba(196,22,28,.14),rgba(123,47,247,.09) 55%,rgba(212,168,83,.05));
+    border:1px solid var(--border-light);
+    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  }
+  .bento-main .b-kicker { font-size:12px; letter-spacing:.18em; color:var(--gold); text-transform:uppercase; font-weight:700; }
+  .bento-main h2 { font-family:var(--font-serif); font-size:29px; margin:12px 0 10px; font-weight:700; line-height:1.35; }
+  .bento-main p { color:var(--text-secondary); font-size:15px; }
+  .bento-cell {
+    padding:24px; border-radius:16px;
+    background:linear-gradient(135deg,rgba(255,255,255,.045),rgba(123,47,247,.06));
+    border:1px solid var(--border); transition:.25s;
+    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  }
+  .bento-cell:hover { background:var(--card-hover); border-color:var(--border-light); transform:translateY(-3px); }
+  .bento-cell .num { font-family:var(--font-serif); font-size:36px; color:var(--gold); line-height:1; font-weight:800; }
+  .bento-cell .lbl { font-size:13px; color:var(--text-secondary); margin-top:10px; }
+
+  /* ===== CHAPTER ===== */
+  .chapter { margin:0 0 92px; }
+  .chapter-badge { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+  .chapter-dot { width:9px; height:9px; border-radius:50%; background:var(--grad-accent); box-shadow:0 0 18px rgba(123,47,247,.65); }
+  .chapter-num { font-family:var(--font-serif); font-size:20px; color:var(--gold); font-weight:700; }
+  .chapter-kicker { font-size:11px; letter-spacing:.2em; color:var(--text-muted); text-transform:uppercase; }
+  .chapter-title { font-family:var(--font-serif); font-size:clamp(32px,5vw,46px); font-weight:700; line-height:1.2; margin-bottom:18px; letter-spacing:-.01em; }
+  .chapter-lead { font-size:16px; color:var(--text-secondary); max-width:760px; margin-bottom:34px; }
+
+  /* ===== FEAT ===== */
+  .feat {
+    display:grid; grid-template-columns:52px 1fr; gap:20px;
+    padding:26px 0; border-top:1px solid var(--border);
+  }
+  .feat:last-child { border-bottom:1px solid var(--border); }
+  .feat-no { font-family:var(--font-serif); font-size:26px; color:var(--gold); opacity:.75; }
+  .feat-tag { display:inline-block; font-size:11px; letter-spacing:.1em; color:#150a10; background:var(--gold); padding:3px 10px; border-radius:5px; margin-bottom:9px; font-weight:700; }
+  .feat-tag.alt { background:var(--red); color:#fff; }
+  .feat h3 { font-family:var(--font-serif); font-size:23px; font-weight:700; margin-bottom:10px; line-height:1.4; }
+  .feat p { color:var(--text-secondary); font-size:15px; }
+
+  /* ===== FIGURES ===== */
+  .r-fig { margin:30px 0; }
+  .r-fig img {
+    width:100%; border-radius:16px; border:1px solid var(--border);
+    cursor:zoom-in; display:block; transition:.25s;
+  }
+  .r-fig img:hover { border-color:var(--border-light); }
+  .r-fig figcaption { font-size:12px; color:var(--text-muted); margin-top:11px; text-align:center; letter-spacing:.03em; }
+  .r-cols { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:30px 0; }
+  .r-cols figure { margin:0; }
+  .r-cols img { width:100%; border-radius:14px; border:1px solid var(--border); cursor:zoom-in; display:block; }
+  .r-cols figcaption { font-size:12px; color:var(--text-muted); margin-top:9px; text-align:center; }
+
+  /* ===== NOTES ===== */
+  .note-c, .note-a {
+    padding:24px 28px; border-radius:14px; margin:26px 0; font-size:15px;
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  }
+  .note-c { background:rgba(212,168,83,.07); border:1px solid rgba(212,168,83,.26); border-left:3px solid var(--gold); }
+  .note-a { background:rgba(196,22,28,.07); border:1px solid rgba(196,22,28,.26); border-left:3px solid var(--red); }
+  .note-c b, .note-a b { display:block; margin-bottom:8px; font-size:13px; letter-spacing:.08em; color:var(--gold); }
+  .note-a b { color:#ff818a; }
+  .note-c p, .note-a p { color:var(--text-secondary); }
+
+  /* ===== TAKEAWAYS ===== */
+  .takeaway { display:grid; grid-template-columns:12px 1fr; gap:18px; padding:18px 0; border-bottom:1px solid var(--border); }
+  .takeaway:last-of-type { border-bottom:none; }
+  .takeaway-dot { width:10px; height:10px; border-radius:50%; margin-top:9px; background:var(--gold); box-shadow:0 0 14px rgba(212,168,83,.5); }
+  .takeaway h3 { font-family:var(--font-serif); font-size:20px; font-weight:700; margin-bottom:6px; }
+  .takeaway p { color:var(--text-secondary); font-size:15px; }
+
+  .page-footer {
+    margin-top:80px; padding-top:28px; border-top:1px solid var(--border);
+    text-align:center; font-size:13px; color:var(--text-muted); line-height:2;
+  }
+
+  /* ===== LIGHTBOX ===== */
+  .lightbox {
+    position:fixed; inset:0; z-index:9999; background:rgba(5,3,11,.94);
+    display:none; align-items:center; justify-content:center; cursor:zoom-out; backdrop-filter:blur(10px);
+  }
+  .lightbox.show { display:flex; }
+  .lightbox img { max-width:92vw; max-height:88vh; border-radius:10px; }
+
+  @media (max-width: 720px) {
+    .report-page { padding:0 20px 80px; }
+    .hero { min-height:78vh; padding:64px 20px 56px; margin:0 -20px; }
+    .chips { gap:7px; }
+    .chip { font-size:11px; padding:7px 12px; }
+    .bento { grid-template-columns:1fr 1fr; gap:10px; }
+    .bento-main { grid-column:1 / -1; padding:24px; }
+    .bento-cell { padding:18px; }
+    .bento-cell .num { font-size:28px; }
+    .feat { grid-template-columns:34px 1fr; gap:12px; }
+    .feat h3 { font-size:19px; }
+    .r-cols { grid-template-columns:1fr; }
+    .chapter { margin-bottom:70px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="report-page">
+
+  <section class="hero">
+    <div class="hero-eyebrow">2026.11.24 下午 · 华为 Mate X8 及全场景新品发布会</div>
+    <h1 class="hero-title">华为 Mate X8<br>大折叠，做成主力机</h1>
+    <p class="hero-sub">Mate X 系列第八代大折叠旗舰，主打「更大、更薄、更强」。展开 4.2mm、内屏 8.2 英寸，配上首发虚拟触控板——华为这次要解决的不是「折起来能看」，而是「展开后天天能用」。</p>
+    <div class="chips">
+      <span class="chip">第八代大折叠 · <b>更大 / 更薄 / 更强</b></span>
+      <span class="chip">外屏 <b>6.54″</b> · 内屏 <b>8.2″</b></span>
+      <span class="chip">展开 <b>4.2mm</b> · 折叠 <b>8.95mm</b></span>
+      <span class="chip">麒麟 <b>9050 Pro</b> · 性能 <b>+31%</b></span>
+      <span class="chip"><b>四卡三待</b> · 大折叠首发</span>
+      <span class="chip"><b>¥12999</b> 起 · <b>12/4</b> 开售</span>
+    </div>
+    <div class="hero-hint">SCROLL TO EXPLORE ↓</div>
+  </section>
+
+  <section class="bento">
+    <div class="bento-main">
+      <div class="b-kicker">核心结论 / EXECUTIVE SUMMARY</div>
+      <h2>平整、轻薄、单手可操作——大折叠的三道坎，这次一起迈过去</h2>
+      <p>Mate X8 的升级不是把屏幕做大，而是把大屏长板变成日常可用：三段式高强钢支撑 + 磁控展平解决「久用不平」，4.2mm 展开 / 8.95mm 折叠解决「厚重」，虚拟触控板解决「单手够不到」。余承东在现场给出两个坐标：华为折叠手机国内市场份额 70%，大折叠全球发货量突破 1200 万——大折叠正在从尝鲜走向主力机。</p>
+    </div>
+    <div class="bento-cell"><div class="num">4.2mm</div><div class="lbl">展开态厚度，华为史上最薄大折叠（折叠态 8.95mm）</div></div>
+    <div class="bento-cell"><div class="num">8.2″</div><div class="lbl">内屏；合上外屏 6.54″，握持接近直板旗舰</div></div>
+    <div class="bento-cell"><div class="num">+31%</div><div class="lbl">整机性能较上代；全系麒麟 9050 Pro</div></div>
+    <div class="bento-cell"><div class="num">1200 万</div><div class="lbl">大折叠全球发货量；国内折叠份额 70%（余承东现场数据）</div></div>
+  </section>
+
+  <!-- CH01 -->
+  <div class="chapter">
+    <div class="chapter-badge"><span class="chapter-dot"></span><span class="chapter-num">01</span><span class="chapter-kicker">FORM · 形态与平整</span></div>
+    <h2 class="chapter-title">展开 4.2mm：大折叠终于不再「厚重」</h2>
+    <p class="chapter-lead">合上是一台接近直板旗舰的 Pro Max，展开是两块 Pro Max 并排的 8.2 英寸大屏。形态数字之外，这代真正想解决的是折叠屏的老毛病——用久了中间拱起、手感变厚。</p>
+
+    <div class="feat">
+      <div class="feat-no">01</div>
+      <div>
+        <span class="feat-tag">形态</span>
+        <h3>6.54″ 外屏 + 8.2″ 内屏：合上能单手，展开能干活</h3>
+        <p>外屏 6.54 英寸，合上后握持接近直板旗舰，扫码、回消息、刷短视频不必展开；内屏 8.2 英寸，展开相当于两个 Pro Max 并排，分屏、看文档、看视频的视野是实打实的。机身约 237g（雪域白京东页，电商页参数），在这个尺寸段属于可接受范围——但长时间单手举着 8.2 英寸大屏，手腕压力依然存在，它更适合双手或支撑场景。</p>
+      </div>
+    </div>
+    <div class="feat">
+      <div class="feat-no">02</div>
+      <div>
+        <span class="feat-tag alt">平整</span>
+        <h3>三段式高强钢 + 磁控展平：把「久用平整」做成结构能力</h3>
+        <p>内屏采用三段式高强钢支撑结构，并在轴区首创磁控展平技术——引入超薄磁控复合材料与航天级超薄钢叠层，目标是让屏幕在反复开合后依然平整。这是折叠屏最容易被忽视的体验点：新机平整不难，难的是半年后折不折、拱不拱。华为把平整度从「调校」做成「结构 + 材料」的组合，方向是对的；但长期效果仍需时间验证，发布会数据不能替代半年后的实际手感。</p>
+      </div>
+    </div>
+    <div class="feat">
+      <div class="feat-no">03</div>
+      <div>
+        <span class="feat-tag">可靠</span>
+        <h3>玄武架构 + 天工铰链：抗冲击与抗跌落数字</h3>
+        <p>新一代超可靠折叠玄武架构带来内屏抗冲击 +200%、抗跌落 +40%，天工铰链抗冲击 +100%。对大折叠来说，铰链与内屏是最贵的两个部件，这两项提升直接对应维修焦虑。需要注意的是，百分比是相对上代的实验室口径，不等于「摔不坏」；日常仍建议避免沙尘环境反复折叠——轴区异物是折叠屏最常见的物理损伤来源。</p>
+      </div>
+    </div>
+
+    <div class="r-cols">
+      <figure><img src="../images/matex8-hero.svg" alt="华为 Mate X8 主视觉" onclick="openLightbox(this.src)"><figcaption>Mate X8 主视觉 · 更大 / 更薄 / 更强（本地矢量重绘）</figcaption></figure>
+      <figure><img src="../images/matex8-fold.svg" alt="外屏与内屏形态及厚度对比示意" onclick="openLightbox(this.src)"><figcaption>6.54″ / 8.2″ 双屏 · 4.2mm / 8.95mm 厚度（本地矢量重绘）</figcaption></figure>
+    </div>
+
+    <div class="note-c">
+      <b>值得借鉴 / PRODUCT VIEW</b>
+      <p>折叠屏的体验瓶颈已经从「能不能折」转到「折完之后像不像正常手机」。Mate X8 用磁控展平 + 玄武架构去补结构短板，比单纯把屏幕做大更有价值。对自有产品而言，平整度、铰链寿命、异物防护这类「慢变量」才是长期口碑的来源，值得优先投入。</p>
+    </div>
+  </div>
+
+  <!-- CH02 -->
+  <div class="chapter">
+    <div class="chapter-badge"><span class="chapter-dot"></span><span class="chapter-num">02</span><span class="chapter-kicker">SILICON · 芯片与通信</span></div>
+    <h2 class="chapter-title">麒麟 9050 Pro + 四卡三待：性能与连接一次给足</h2>
+    <p class="chapter-lead">全系麒麟 9050 Pro，配合新一代鸿蒙系统与鸿蒙生态软硬芯云深度协同，整机性能较上代 +31%。通信侧首发四卡三待，这是大折叠品类里第一次出现的能力。</p>
+
+    <div class="feat">
+      <div class="feat-no">04</div>
+      <div>
+        <span class="feat-tag">性能</span>
+        <h3>全系麒麟 9050 Pro：+31% 是可感知的整机提升</h3>
+        <p>Mate X8 全系搭载麒麟 9050 Pro，不再按标准版与 Pro 版做芯片分级。官方口径是整机性能较上代 +31%，配合新一代鸿蒙系统与软硬芯云深度协同。对大折叠而言，性能提升不只是跑分——8.2 英寸大屏上的多任务、分屏、游戏，才是真正吃性能的场景。需要留意的是，+31% 来自官方发布会，实际持续性能还要看散热与系统调度；展开态大面积机身理论上更利于散热，但真机高负载表现仍需上市评测验证。</p>
+      </div>
+    </div>
+    <div class="feat">
+      <div class="feat-no">05</div>
+      <div>
+        <span class="feat-tag alt">通信</span>
+        <h3>四卡三待：2 实体 SIM + 1 eSIM，或 1 实体 SIM + 2 eSIM</h3>
+        <p>这是首款支持四卡三待的大折叠：可选 2 实体 SIM + 1 eSIM，或 1 实体 SIM + 2 eSIM，三卡均可通话、上网、收发短信。对双持多号、跨境出行、直播带货用备用号的用户，这是能把多台手机压成一台的实用能力。坑在于 eSIM 的开通与号码携带在国内仍受运营商流程限制，换机时要把 eSIM 迁移步骤算进成本；另外三卡同时待机会增加功耗，续航敏感用户要有所预期。</p>
+      </div>
+    </div>
+
+    <figure class="r-fig">
+      <img src="../images/matex8-chip.svg" alt="麒麟 9050 Pro 与四卡三待示意" onclick="openLightbox(this.src)">
+      <figcaption>图：麒麟 9050 Pro · 整机性能 +31% · 四卡三待（本地矢量重绘）</figcaption>
+    </figure>
+  </div>
+
+  <!-- CH03 -->
+  <div class="chapter">
+    <div class="chapter-badge"><span class="chapter-dot"></span><span class="chapter-num">03</span><span class="chapter-kicker">IMAGING · 影像</span></div>
+    <h2 class="chapter-title">全焦段原生光学 + 后置直播：把镜头对准创作者</h2>
+    <p class="chapter-lead">影像这次不堆「一英寸」这类硬件数字，而是强调全焦段原生光学能力，以及一个非常具体的功能——业界首创后置直播体验。</p>
+
+    <div class="feat">
+      <div class="feat-no">06</div>
+      <div>
+        <span class="feat-tag">光学</span>
+        <h3>全焦段原生光学：广角风光、人像肖像、长焦远景</h3>
+        <p>Mate X8 具备全焦段原生光学能力，覆盖广角风光到人像肖像、长焦远景，并且全系支持睿影 Z10 模块相机（可选配）。原生光学的意义在于不靠主摄裁切冒充长焦——焦段之间的画质更连贯。坑点在「可选配」三个字：睿影 Z10 不是标配，想要完整焦段体验需要额外预算，且外接模块带来携带与装卸成本，买了不用是常见结局，建议先明确自己是否真有长焦刚需再决定。</p>
+      </div>
+    </div>
+    <div class="feat">
+      <div class="feat-no">07</div>
+      <div>
+        <span class="feat-tag alt">直播</span>
+        <h3>业界首创后置直播：外屏就是监看屏</h3>
+        <p>这是本次影像里最有功能价值的一项：直播时可通过外屏实时查看直播画面，画质更清晰、色彩更真实。对直播、自拍、Vlog 用户是刚需——过去用后置直播只能盲拍或另接监视器，现在合上手机就能在外屏里看构图与色彩。实际好不好用取决于外屏精度、延迟与直播 App 的适配；官方未公布延迟数据，我们不做推测，建议现场试用后再下单。另外，长时间直播的发热与耗电是大屏机型的天然挑战，外接供电更稳妥。</p>
+      </div>
+    </div>
+
+    <figure class="r-fig">
+      <img src="../images/matex8-camera.svg" alt="全焦段光学与后置直播外屏监看示意" onclick="openLightbox(this.src)">
+      <figcaption>图：全焦段原生光学 · 睿影 Z10 可选配 · 后置直播外屏监看（本地矢量重绘）</figcaption>
+    </figure>
+
+    <div class="note-c">
+      <b>值得借鉴 / PRODUCT VIEW</b>
+      <p>影像的差异化从「参数最大」转向「场景最顺」。Mate X8 的后置直播 + 外屏监看是一个明确的功能级创新——它没有改变传感器，却改变了直播这件事的操作方式。自有产品做影像差异化时，优先找这类「用户已经在做、但过程很别扭」的场景，比堆硬件更容易形成口碑。</p>
+    </div>
+  </div>
+
+  <!-- CH04 -->
+  <div class="chapter">
+    <div class="chapter-badge"><span class="chapter-dot"></span><span class="chapter-num">04</span><span class="chapter-kicker">INTERACTION · 独占交互与生态</span></div>
+    <h2 class="chapter-title">虚拟触控板：单手够不到的地方，让手过去</h2>
+    <p class="chapter-lead">大折叠最大的交互矛盾是屏幕大、手不够长。Mate X8 首发的虚拟触控板把远端操作区域映射到单手可触达位置；配合控显分离，展开态还能变掌上游戏机。</p>
+
+    <div class="feat">
+      <div class="feat-no">08</div>
+      <div>
+        <span class="feat-tag">交互</span>
+        <h3>虚拟触控板：把远端操作搬到手边</h3>
+        <p>虚拟触控板的作用是把屏幕远端的操作区域映射到单手可触达的位置，单手也能操控 8.2 英寸大屏。这在地铁、排队、拎东西等场景下很实用——不用换手、不用调整握姿就能点到对面。潜在坑点是映射区的视觉提示是否足够清楚、是否会与系统手势或其他悬浮控件冲突；这类交互的成败往往在细节，官方未公布跨应用适配清单，实际覆盖范围需真机验证。</p>
+      </div>
+    </div>
+    <div class="feat">
+      <div class="feat-no">09</div>
+      <div>
+        <span class="feat-tag alt">游戏</span>
+        <h3>控显分离：上看游戏大局，下控虚拟手柄</h3>
+        <p>控显分离让屏幕上半部分显示游戏全景大局，下半部分变成虚拟手柄，折叠机变掌上游戏机。相比外接手柄，它省去了携带配件；相比触屏虚拟按键，它把显示与操作分区，视野不被手指遮挡。需要注意这是一项「首发」交互，依赖游戏与系统的适配——主流重度游戏是否都支持、竞技类游戏的触控精度是否足够，需要实测；休闲与策略类游戏会比硬核射击类更受益。</p>
+      </div>
+    </div>
+
+    <figure class="r-fig">
+      <img src="../images/matex8-virtualpad.svg" alt="虚拟触控板与控显分离示意" onclick="openLightbox(this.src)">
+      <figcaption>图：虚拟触控板映射 · 控显分离 · 鸿蒙星河互联（本地矢量重绘）</figcaption>
+    </figure>
+
+    <div class="note-a">
+      <b>需要留意 / CAUTION</b>
+      <p>鸿蒙星河互联支持跨系统连接，余承东现场称 iPhone 搭配 Mate X8 双持体验更进一步。需要注意的是，这类跨系统能力通常受系统版本、App 权限与厂商策略影响，实际可用功能以双方系统更新为准。另外如实标注信息缺口：华为折叠主要在国内市场，海外深度吐槽与长期反馈较少，本报告不编造海外用户反馈；所有参数以华为官方发布会为准。</p>
+    </div>
+  </div>
+
+  <!-- CH05 -->
+  <div class="chapter">
+    <div class="chapter-badge"><span class="chapter-dot"></span><span class="chapter-num">05</span><span class="chapter-kicker">PRICING · 价格与选购</span></div>
+    <h2 class="chapter-title">¥12999 起：五档配置，2TB 典藏版最后开售</h2>
+    <p class="chapter-lead">价格分两条线：标准版 12+256 为 ¥12999、12+512 为 ¥13999；典藏版 16+512 ¥15999、16+1TB ¥16999、16+2TB ¥20999。预售与开售时间错开，2TB 版最晚。</p>
+
+    <div class="feat">
+      <div class="feat-no">10</div>
+      <div>
+        <span class="feat-tag">价格</span>
+        <h3>标准版与典藏版：差的是内存和身份，不是芯片</h3>
+        <p>全系麒麟 9050 Pro，所以档位差异主要体现在存储与版本定位。12+256 ¥12999 是入门，12+512 ¥13999 多花一千换来一倍存储，对影像与游戏用户更划算；典藏版从 16+512 ¥15999 起，16+1TB ¥16999，顶配 16+2TB ¥20999。选购建议：把大折叠当主力机、会长期留存照片视频的，直接上 512GB 起；只是尝鲜大屏，256GB 版本也能满足。</p>
+      </div>
+    </div>
+    <div class="feat">
+      <div class="feat-no">11</div>
+      <div>
+        <span class="feat-tag alt">开售</span>
+        <h3>时间线：11/24 18:08 预售，12/4 10:08 开售，2TB 版 12/20</h3>
+        <p>11 月 24 日 18:08 开启预售，12 月 4 日 10:08 正式开售；顶配 16+2TB 典藏版要等到 12 月 20 日。想第一时间上手主流配置的用户盯 12/4，想要 2TB 顶配的要多等两周。另外，雪域白为京东在售配色，机身 6200mAh、66W 有线 / 50W 无线来自电商页参数，并非发布会口径，引用时请注明「电商页参数」。</p>
+      </div>
+    </div>
+
+    <figure class="r-fig">
+      <img src="../images/matex8-price.svg" alt="五档价格与开售时间线示意" onclick="openLightbox(this.src)">
+      <figcaption>图：五档价格阶梯 · 11/24 预售 / 12/4 开售 / 12/20 2TB 版开售（本地矢量重绘）</figcaption>
+    </figure>
+  </div>
+
+  <!-- CH06 -->
+  <div class="chapter">
+    <div class="chapter-badge"><span class="chapter-dot"></span><span class="chapter-num">06</span><span class="chapter-kicker">KEY TAKEAWAYS · 核心要点</span></div>
+    <h2 class="chapter-title">一句话结论</h2>
+    <div class="takeaway">
+      <div class="takeaway-dot" style="background:#d4a853"></div>
+      <div><h3>大折叠从「能折」走向「能用」</h3><p>展开 4.2mm / 折叠 8.95mm、6.54″ 外屏 + 8.2″ 内屏、约 237g（电商页参数）解决厚重，三段式高强钢 + 磁控展平解决久用平整——这才是日常主力机的前提。</p></div>
+    </div>
+    <div class="takeaway">
+      <div class="takeaway-dot" style="background:#c9b6ff"></div>
+      <div><h3>虚拟触控板是最值得单独说的功能</h3><p>把远端操作映射到单手可触达位置，配合控显分离把折叠机变成掌上游戏机；成败在跨应用适配与映射提示等细节，需真机验证。</p></div>
+    </div>
+    <div class="takeaway">
+      <div class="takeaway-dot" style="background:#7b2ff7"></div>
+      <div><h3>性能与通信一次性给足</h3><p>全系麒麟 9050 Pro、整机性能 +31%，四卡三待大折叠首发；eSIM 迁移流程与三卡待机功耗是主要坑点。</p></div>
+    </div>
+    <div class="takeaway">
+      <div class="takeaway-dot" style="background:#c4161c"></div>
+      <div><h3>影像差异化在场景，不在参数</h3><p>全焦段原生光学 + 可选配睿影 Z10，真正亮点是后置直播外屏监看；海外信息缺口如实标注，不编造海外用户反馈。</p></div>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <p>手机发布会追踪器 · 华为 Mate X8 深度分析报告<br>
+    数据来源：中国证券网 · 南方+ · 腾讯新闻 · 北京商报（2026-11-30 检索）｜参数以华为官方发布会为准<br>
+    电商页参数（雪域白配色 / 约 237g / 6200mAh / 66W 有线 / 50W 无线）来自京东商品页，非发布会口径</p>
+  </footer>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('show')">
+  <img id="lightboxImg" src="" alt="查看大图">
+</div>
+<script>
+function openLightbox(src){document.getElementById('lightboxImg').src=src;document.getElementById('lightbox').classList.add('show');}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('lightbox').classList.remove('show');});
+</script>
+</body>
+</html>
