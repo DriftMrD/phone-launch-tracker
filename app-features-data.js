@@ -550,6 +550,14 @@ FEATURES: [
   note: '海外没有夸克这套。tOS 应同步 Chrome 书签/阅读列表到笔记或助手，避免自有浏览器成为孤岛。',
   source: { kind: 'update', label: '系统更新 · ColorOS 16', href: 'updates/oppo-coloros16.html', url: 'https://www.coloros.com/article/A00000108/' }
 },
+{
+  name: 'Samsung Browser 31：平板 Split view + URL 跳已开标签',
+  product: 'browser',
+  brands: ['samsung'],
+  desc: '稳定版 31.0.0.81：平板可从菜单开 Split view 左右分栏并排两页；任意机型在 URL 栏搜索已打开页面时可直达对应标签、不重新加载。相对 30.0.5.27 主线从 Smart Shopping / Manage windows 换档。',
+  note: '分栏是平板浏览器的桌面化动作，手机侧真正日用的是「别再开一个重复标签」。自有浏览器可把「搜索命中已开页 → 回跳」做成默认，比再堆一个信息流首页更接近系统浏览器定位。',
+  source: { kind: 'update', label: '系统更新 · Samsung Browser 31', href: 'updates/samsung-browser.html', url: 'https://samupdater.com/samsung-browser-31-update/' }
+},
 
 /* ========== 相册 ========== */
 {
@@ -1168,6 +1176,33 @@ FEATURES: [
   note: '「一句话修图」的价值在降低操作门槛，但要守住两条底线：不牺牲画质（2K/HDR 保留）和不把人修失真（避免磨皮糊五官）。自有产品做对话式修图，建议把「改了什么」以可撤销的步骤呈现，让用户能回退而不是只能重来。',
   source: { kind: 'update', label: '系统更新 · ColorOS 17', href: 'updates/oppo-coloros17.html', url: 'https://www.sina.cn/news/detail/5363070467576981.html' }
 },
+{
+  name: 'ColorOS 17 Photos：Flexible Image Export',
+  product: 'gallery',
+  brands: ['oppo'],
+  phones: ['oppofindx10', 'opporeno17'],
+  desc: '十一月 ColorOS 17 相册编辑保存路径提供 Small/Medium/Large/Original 与 Custom 长边像素，质量 Lowest→Best 五档，面板显示 Estimated file size；适合发群聊压体积或打印前保画质。',
+  note: '导出前看见体积，比事后发现文件过大更符合分享场景。自有相册做「保存/分享前调尺寸」应默认显示预估体积，并记住用户上次档位。',
+  source: { kind: 'update', label: '系统更新 · OPPO 相册', href: 'updates/oppo-photos.html', url: 'https://www.fonearena.com/blog/497429/oppo-coloros-17-november-update-features.html' }
+},
+{
+  name: 'ColorOS 17 Photos：本地/云端可勾选删除',
+  product: 'gallery',
+  brands: ['oppo'],
+  phones: ['oppofindx10', 'opporeno17'],
+  desc: '删除确认可勾选 Also delete from the cloud；不勾则清本地留云端。Recently deleted：已备份 60 天、未备份 30 天，写在对话框正文。',
+  note: '「腾空间但不丢云备份」是相册删除的高频纠结。确认框必须把本地/云后果写死，并标明回收站天数，否则用户会以为照片没了。',
+  source: { kind: 'update', label: '系统更新 · OPPO 相册', href: 'updates/oppo-photos.html', url: 'https://gadgets.beebom.com/news/coloros-17-november-2026-update-features-eligible-devices' }
+},
+{
+  name: 'Google Play System：Wallet CVV 自动填充 + Quick Share 预览',
+  product: 'labs',
+  brands: ['google'],
+  desc: 'Play services v26.46：Quick Share 接收 YouTube 链接前展示 URI 预览；Wallet 在屏锁认证后可于卡片验证屏自动填充 CVV/CVC。Play Store v54.2 增加年龄范围应用级分享控制与 Play Achievements。',
+  note: '系统级支付与分享能力往往藏在「看不懂的 Play 服务更新」里。自有产品若做卡包/快传，预览与二次认证要成对出现，changelog 也要用人话写清。',
+  source: { kind: 'update', label: '系统更新 · Google Play System', href: 'updates/google-play-system.html', url: 'https://9to5google.com/2026/11/23/november-2026-google-system-updates/' }
+},
+
 {
   name: 'ColorOS 17 一站式 AI 笔记与 AI 闪记',
   product: 'notes',

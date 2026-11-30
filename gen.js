@@ -333,30 +333,33 @@ const entries = [
     id: 'google-play-system', status: 'released', brand: 'google',
     title: 'Google Play System · 月度更新公开',
     appType: '系统级 · 月度公开', aiNote: '',
-    date: '每月发布 · 8月更新 (8/10)',
+    date: '每月发布 · 11月更新 (11/23 v26.46)',
     verdict: 'good', label: '好评主导',
-    gist: '唯一每月公开系统级 Release Notes 的厂商；8月 Wear OS 运动路线精度提升',
+    gist: '唯一每月公开系统级 Release Notes 的厂商；11/23 Play services v26.46 / Store v54.2：Quick Share YouTube 预览、Wallet CVV 自动填充、Play Achievements',
     tags: [{t:'系统级',c:'tag-app'},{t:'月度公开',c:'tag-month'}],
     pros: [
-      '唯一月度公开：三条线 Release Notes 全公开',
-      '透明可追踪：9to5Google 每月整理发布',
-      '覆盖广：Wi-Fi / Wear OS / Android TV 均含',
-      '【8月更新】Wear OS 运动路线精度提升：服务端处理原始定位数据，跑步/骑行轨迹更准（无蜂窝手表连回 Wi-Fi/手机后同步）'
+      '唯一月度公开：Play services / Play Store / 系统服务 Release Notes 全公开，可按版本追踪',
+      '透明可追踪：官方支持页 + 9to5Google 每月整理',
+      '【11月 v26.46】Quick Share：接收 YouTube 链接前展示 URI 预览（Phone）',
+      '【11月 v26.46】Wallet：屏锁认证后可在卡片验证屏自动填充已存 CVV/CVC；印度 Google Pay You 页可访问 passes / ID cards',
+      '【11月 Store v54.2】Play Settings 应用级年龄范围分享控制；Play Achievements 跨 Play 追踪游戏里程碑；Auto 商店导航与 Apps/Games 主页精简'
     ],
     cons: [
-      '非独立 App 更新：属系统底层，用户感知弱',
-      '碎片化：实际落地因机型/OEM 而异',
-      '大屏专属功能：Top Charts 直接打开详情页仅平板/折叠屏可用'
+      '非独立 App 更新：属系统底层，用户感知弱；功能出现在 changelog 不代表已广泛可用',
+      '碎片化：实际落地因机型/OEM/地区而异；官方未写清 CVV 自动填充覆盖哪些 App/网站',
+      '本轮洞察未拆包、无核对过的用户原话；AICore / WebView 同周更新偏开发者向'
     ],
     quotes: [],
     monthly: [
-      { ver:'Play Services v26.31', date:'2026-08-10', note:'🎉 Wear OS 运动路线精度提升（服务端处理原始定位数据）+ 账号管理开发者新功能（手机/Wear）+ 开发者服务/系统管理Bug修复；Play Store v52.7：大屏(平板/折叠)可从 Top Charts 直接打开应用详情页；Android AICore 音频流/效率/诊断优化' },
+      { ver:'Play Services v26.46 + Store v54.2', date:'2026-11-23', note:'🎉 Quick Share YouTube URI 预览；Wallet CVV/CVC 屏锁后自动填充；Google Pay India You 页卡券/证件；Play Settings 年龄范围应用级控制；Play Achievements；Auto 商店导航/主页。同周 AICore v26.11.12（11-25）、WebView v159（11-18）。来源：Google System Services Release Notes / 9to5Google' },
+      { ver:'Play Services v26.45 + Store v54.1', date:'2026-11-16', note:'账号存储清理进度与大文件滑动审阅；手表可用手机 GNSS 户外定位省电；Store 表盘沉浸预览、无结果时推荐相关 App、Pixel Fold 虚拟手柄' },
+      { ver:'Play Services v26.31', date:'2026-08-10', note:'Wear OS 运动路线精度提升（服务端处理原始定位数据）+ 账号管理开发者新功能；Play Store v52.7：大屏可从 Top Charts 直接打开应用详情页；Android AICore 音频流/效率/诊断优化' },
       { ver:'Play Services v26.30 + Store v52.6', date:'2026-08-03', note:'Wallet 卡券体验优化；Play Store 影音搜索发现增强 + HOPA 品牌更新；体育赛事联赛轮播（ICC 女子 T20 世界杯首发案例）' }
     ],
     links: [
-      { label:'August 2026 Notes (AA)', url:'https://www.androidauthority.com/wear-os-workout-routes-google-play-services-update-3696760/' },
-      { label:'June 2026 Notes', url:'https://9to5google.com/2026/06/29/june-2026-google-system-updates/' },
-      { label:'Gemini 追踪', url:'https://9to5google.com/guides/gemini-app/' }
+      { label:'Google System Release Notes', url:'https://support.google.com/product-documentation/answer/14343500?hl=en' },
+      { label:'Nov 2026 Notes (9to5Google)', url:'https://9to5google.com/2026/11/23/november-2026-google-system-updates/' },
+      { label:'August 2026 Notes (AA)', url:'https://www.androidauthority.com/wear-os-workout-routes-google-play-services-update-3696760/' }
     ]
   },
   {
@@ -852,13 +855,72 @@ const entries = [
     quotes: [],
     monthly: [
       { ver:'ColorOS 17 正式版推送', date:'2026-11-05', note:'🎉 ColorOS 17 正式版 11/5 起分批推送，14 款老机型进入升级名单；11/17 首批 8 款 OPPO/一加设备升级。核心：流体设计（凝光视效/柔性触控/极光渲染引擎）、潮汐引擎（保活 +55.6%、启动稳定性 +35%、相册滑动 +50%）、AI 修图师、一站式 AI 笔记、小布建议 700+ 场景、AI 一键闪记、关怀模式重设计、智能读屏适配第三方 App' },
-      { ver:'Reno17 系列首发搭载', date:'2026-11-16', note:'🎉 OPPO Reno17 系列（11/16 成都发布）出厂搭载 ColorOS 17，全焦段 4K 超清 6 秒长实况 + 实况调色盘 + 实况随心贴 + 主流平台原生超清直发；Natural Color / Natural Tone 3.0 保人像肤色。海外版 AI 可用性差异如实标注' }
+      { ver:'Reno17 系列首发搭载', date:'2026-11-16', note:'🎉 OPPO Reno17 系列（11/16 成都发布）出厂搭载 ColorOS 17，全焦段 4K 超清 6 秒长实况 + 实况调色盘 + 实况随心贴 + 主流平台原生超清直发；Natural Color / Natural Tone 3.0 保人像肤色。海外版 AI 可用性差异如实标注' },
+      { ver:'十一月相册 Photos 增量', date:'2026-11', note:'Photos Flexible Image Export（尺寸预设/自定义长边/预估体积）+ Customisable Photo Deletion（本地/云勾选、Recently deleted 已备份 60 天/未备份 30 天）；印度 11/1–11/30 分批；欧洲示例包 CPH2913_17.0.1.201。详见条目 oppo-photos' }
     ],
     links: [
       { label:'ColorOS 官网', url:'https://www.coloros.com/' },
       { label:'OPPO 社区', url:'https://community.oppo.com/circle/1155364131311190017' },
       { label:'新浪 · ColorOS 17 正式发布', url:'https://www.sina.cn/news/detail/5363070467576981.html' },
       { label:'IT168 · Reno17 发布会回顾', url:'https://mobile.it168.com/a2026/1116/6957/000006957937.shtml' }
+    ]
+  },
+  {
+    id: 'samsung-browser', status: 'released', brand: 'samsung',
+    title: '三星浏览器 · 31.0.0.81 Split view / URL 跳已开标签',
+    appType: '浏览器 · Galaxy Store / Play', aiNote: '',
+    date: '2026-11-11 Play 列表 · 11-12 Galaxy Store 推送',
+    verdict: 'good', label: '小而明确',
+    gist: '稳定版正式两条：平板 Split view 左右分栏；URL 栏搜索命中已开页时直达标签、不重载。相对 30.0.5.27 主线从 Smart Shopping / Manage windows 换档',
+    tags: [{t:'浏览器',c:'tag-app'},{t:'分栏',c:'tag-app'},{t:'月更追踪',c:'tag-month'}],
+    pros: [
+      'Split view（※ Tablet-only）：菜单选 Split view，左右分栏并排两页，平板多任务更直接',
+      'URL 栏搜索直达已开标签：命中已打开页面时跳到对应标签而不重新加载，手机侧主要感知点',
+      'Play（11/11）与 APKMirror What’s new（11/12）已有正式说明，与 beta 摘要同构，不再只有 beta 页'
+    ],
+    cons: [
+      'Split view 明确仅平板；手机无分栏收益',
+      '官方 What’s new 无功能配图；URL/标题匹配规则未写清',
+      '本轮未拆包（APKMirror Cloudflare）；针对本模块的用户原话未搜到（信息缺口，不编造）'
+    ],
+    quotes: [],
+    monthly: [
+      { ver:'31.0.0.81', date:'2026-11-12', note:'🎉 替换 30.0.5.27：Split view（仅平板）+ URL 栏搜索直达已开标签。Play / APKMirror 正式 What’s new 两条；Galaxy Store 更新服务器同日提供约 333.55 MB 包' }
+    ],
+    links: [
+      { label:'SamUpdater · Browser 31', url:'https://samupdater.com/samsung-browser-31-update/' },
+      { label:'APKMirror 31.0.0.81', url:'https://www.apkmirror.com/apk/samsung-electronics-co-ltd/samsung-internet-for-android/samsung-browser-31-0-0-81-release/' },
+      { label:'Google Play · Samsung Browser', url:'https://play.google.com/store/apps/details?id=com.sec.android.app.sbrowser&hl=en_US' }
+    ]
+  },
+  {
+    id: 'oppo-photos', status: 'released', brand: 'oppo',
+    title: 'OPPO 相册 · ColorOS 17 十一月 Flexible Export / 云端删除',
+    appType: '相册 · Photos', aiNote: '',
+    date: '2026-11-01～11-30 分批 · 示例包 CPH2913_17.0.1.201',
+    verdict: 'good', label: '实用增量',
+    gist: '编辑保存路径可调分辨率/压缩并显示预估体积；删除可勾选同步删云，Recently deleted 已备份 60 天 / 未备份 30 天',
+    tags: [{t:'相册',c:'tag-app'},{t:'导出',c:'tag-app'},{t:'月更追踪',c:'tag-month'}],
+    pros: [
+      'Flexible Image Export：Small/Medium/Large/Original + Custom 长边像素，质量 Lowest→Best 五档，面板显示 Estimated file size，保存前可知体积',
+      'Customisable Photo Deletion：确认框勾选 Also delete from the cloud；不勾则清本地留云端，适合腾空间又不想丢备份',
+      'Recently deleted 规则写进对话框：已备份 60 天、未备份 30 天，恢复窗口更清晰',
+      '印度 11/1–11/30 分批推送；欧洲渠道有示例包号 CPH2913_17.0.1.201（Find X10 Pro Max）可核对'
+    ],
+    cons: [
+      '机型名单媒体间宽度不同（FoneArena 印度 OPPO 名单 vs Beebom 含 OnePlus/Realme 宽名单），功能可能因机型裁剪',
+      '社区指定帖正文抓取失败；APKMirror Photos 17.10.62 What’s new 未写本月两条，本轮未拆包',
+      '无核对过的用户原话（信息缺口，不编造）'
+    ],
+    quotes: [],
+    monthly: [
+      { ver:'ColorOS 17 十一月 Photos', date:'2026-11', note:'🎉 Flexible Image Export + Customisable Photo Deletion；印度分批至 11/30；欧洲示例 CPH2913_17.0.1.201。来源：OPPO Community / FoneArena / Beebom / Husham' }
+    ],
+    links: [
+      { label:'OPPO Community · Nov update', url:'https://community.oppo.com/thread/2260574161791352838' },
+      { label:'FoneArena · ColorOS 17 Nov', url:'https://www.fonearena.com/blog/497429/oppo-coloros-17-november-update-features.html' },
+      { label:'Beebom · Nov features', url:'https://gadgets.beebom.com/news/coloros-17-november-2026-update-features-eligible-devices' },
+      { label:'Husham · 17.0.1.201', url:'https://www.husham.com/oppo-find-x10-pro-max-coloros-17-0-1-201-update/' }
     ]
   }
 ];
@@ -875,8 +937,8 @@ const DATE_MAP = {
   'apple-calendar': '2026-03',
   'apple-ios266': '2026-07-28',
   'google-recorder': '2025-07',
-  'google-play-system': '2026-08',
-  'xiaomi-hyperos3': '2026-08',
+  'google-play-system': '2026-11',
+  'xiaomi-hyperos3': '2026-11',
   'xiaomi-gallery': '2026-07',
   'oppo-coloros16': '2026-08',
   'honor-yoyo': '2026-08',
@@ -886,7 +948,8 @@ const DATE_MAP = {
   'google-android17': '2026-08',
   'samsung-gallery': '2026-11',
   'oppo-coloros17': '2026-11',
-  'xiaomi-hyperos3': '2026-11'
+  'samsung-browser': '2026-11',
+  'oppo-photos': '2026-11'
 };
 entries.forEach(e => { e.sortDate = DATE_MAP[e.id] || '2025-01'; });
 
