@@ -1,64 +1,800 @@
 <!DOCTYPE html>
+<!-- insight-report -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>三星浏览器 · 31.0.0.81 Split view / URL 跳已开标签 · 系统应用深度分析</title>
-<link rel="stylesheet" href="../assets/style.css">
+<title>Samsung Browser 31.0.0.81 周度基线</title>
+<style>
+/* ══════════════════════════════════════════════
+   设计系统 · 取自 HarmonyOS 7 官网实测令牌
+   品牌绿 #2189FF / 毛玻璃 blur(20px) / 圆角 20-24px / 胶囊 100px
+   ══════════════════════════════════════════════ */
+:root{
+  --ink:#000000E6; --ink-2:#0009; --ink-3:#86868B; --ink-4:#B9B9BE;
+  --bg:#FFFFFF; --bg-soft:#F5F7FB; --bg-deep:#000000;
+  --line:rgba(0,0,0,.08); --line-2:rgba(0,0,0,.14);
+  --green:#2189FF; --green-mid:#0B6FE0; --green-deep:#0A4FB8;
+  --green-tint:rgba(33,137,255,.09); --green-tint-2:rgba(33,137,255,.15);
+  /* 纯正橙：用于「延伸思考」图标与其圆点。绿色直接用标题栏高亮那支 --green(#2189FF) */
+  --orange:#FF7A00; --orange-tint:rgba(255,122,0,.16);
+  /* 圆点/图标底色：实色降到 80% 不透明度，压一压过亮 */
+  --green-soft:rgba(33,137,255,.75); --orange-soft:rgba(255,122,0,.7);
+  --r-l:24px; --r-m:20px; --r-s:14px; --r-pill:100px;
+  --shadow:0 1px 2px rgba(0,0,0,.04), 0 12px 40px -18px rgba(0,0,0,.22);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;scroll-padding-top:96px;}
+body{
+  font-family:"HarmonyOS Sans SC","HarmonyOS Sans",-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.85;
+  -webkit-font-smoothing:antialiased;font-size:16px;letter-spacing:.005em;
+}
+::selection{background:var(--green);color:#fff;}
+img,video{display:block;max-width:100%;}
+.wrap{max-width:1120px;margin:0 auto;padding:0 40px;}
+@media(max-width:640px){.wrap{padding:0 22px;}}
+
+#progress{position:fixed;top:0;left:0;height:2px;background:var(--green);width:0;z-index:300;transition:width .1s linear;}
+
+/* ── 标题栏：毛玻璃 ── */
+.nav{position:sticky;top:0;z-index:200;
+  background:rgba(255,255,255,.68);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid rgba(0,0,0,.06);}
+.nav-inner{max-width:1120px;margin:0 auto;padding:0 40px;height:62px;display:flex;align-items:center;gap:6px;}
+@media(max-width:640px){.nav-inner{padding:0 22px;gap:2px;}.brand{margin-right:12px;}
+  .nav-links{min-width:0;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;}
+  .nav-links::-webkit-scrollbar{display:none;}
+  .nav-links>a,.has-sub>a{padding:8px 10px;font-size:12.5px;}}
+.brand{text-decoration:none;font-weight:800;font-size:14.5px;letter-spacing:-.01em;color:var(--ink);margin-right:auto;white-space:nowrap;}
+.brand i{font-style:normal;color:var(--green-mid);}
+.nav-links{display:flex;align-items:center;gap:2px;}
+.nav-links>a,.has-sub>a{display:flex;align-items:center;gap:5px;
+  color:var(--ink-2);text-decoration:none;font-size:13.5px;font-weight:600;
+  padding:8px 15px;border-radius:var(--r-pill);transition:all .22s var(--ease);white-space:nowrap;}
+.nav-links>a:hover,.has-sub:hover>a{background:var(--green);color:#FFFFFF;}
+.nav-links>a.on,.has-sub>a.on{background:var(--green);color:#FFFFFF;}
+.has-sub{position:relative;}
+.has-sub>a .chev{width:8px;height:8px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;
+  transform:rotate(45deg) translateY(-1px);transition:transform .25s var(--ease);opacity:.5;}
+.has-sub:hover>a .chev{transform:rotate(225deg) translateY(-1px);}
+/* 悬停展开的子菜单 */
+.sub{position:absolute;top:calc(100% + 10px);left:50%;
+  transform:translateX(-50%) translateY(-8px) scale(.97);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:all .26s var(--ease);
+  background:rgba(255,255,255,.82);
+  -webkit-backdrop-filter:saturate(180%) blur(24px);
+  backdrop-filter:saturate(180%) blur(24px);
+  border:1px solid rgba(255,255,255,.7);border-radius:var(--r-m);
+  box-shadow:var(--shadow);padding:8px;min-width:196px;}
+.sub::before{content:"";position:absolute;top:-12px;left:0;right:0;height:12px;}
+.has-sub:hover .sub{opacity:1;visibility:visible;pointer-events:auto;
+  transform:translateX(-50%) translateY(0) scale(1);}
+/* 靠右侧的父项（如「舆情反馈」）：子菜单改为右对齐，窄窗口下也不会顶出视口 */
+.has-sub.sub-end>.sub{left:auto;right:0;transform:translateY(-8px) scale(.97);}
+.has-sub.sub-end:hover>.sub{transform:translateY(0) scale(1);}
+.sub a{display:block;padding:10px 16px;border-radius:var(--r-s);color:var(--ink-2);
+  text-decoration:none;font-size:13.5px;font-weight:600;transition:all .18s;}
+.sub a:hover{background:rgba(0,0,0,.05);color:var(--ink);}
+.sub a.on{color:var(--green-deep);background:var(--green-tint);}
+
+/* ── 题记 ── */
+.hero{background:radial-gradient(78% 76% at 50% 26%, #0A1E3D 0%, #050912 68%);color:#fff;
+  padding:92px 0 76px;position:relative;overflow:hidden;}
+.hero-tag{display:inline-block;background:var(--green);color:#FFFFFF;
+  font-size:11.5px;font-weight:800;letter-spacing:1.8px;
+  padding:7px 16px;border-radius:var(--r-pill);margin-bottom:30px;}
+.hero h1{font-size:clamp(32px,5.4vw,62px);font-weight:800;letter-spacing:-2.6px;
+  color:#fff;line-height:1.12;margin:0 0 18px;}
+.hero-sub{font-size:clamp(17px,2.4vw,26px);font-weight:400;letter-spacing:-.3px;
+  color:rgba(255,255,255,.7);margin:0;}
+
+/* ── 章节 ── */
+section{padding:77px 0 39px;border-bottom:1px solid var(--line);}
+section.sec-soft{background:var(--bg-soft);}
+section.sec-dark{background:#000;color:rgba(255,255,255,.8);border-bottom:none;}
+
+
+
+.sec-head h2{font-size:clamp(30px,4.2vw,46px);font-weight:800;letter-spacing:-1.6px;color:var(--ink);line-height:1.2;}
+.sec-head .lead{font-size:16px;color:var(--ink-3);margin-top:14px;max-width:720px;text-wrap:pretty;}
+section.sec-dark .sec-head h2{color:#fff;}
+section.sec-dark .sec-head .lead{color:rgba(255,255,255,.5);}
+
+/* ── 核心洞察高亮块 ── */
+.core{background:var(--green-tint);border-radius:var(--r-l);padding:46px 50px 48px;}
+@media(max-width:640px){.core{padding:34px 26px 36px;}}
+.core h2{font-size:clamp(26px,3.6vw,38px);font-weight:800;letter-spacing:-1.4px;
+  color:var(--ink);line-height:1.25;margin:6px 0 26px;}
+.core-list{list-style:none;margin:0;padding:0;}
+.core-list li{position:relative;padding-left:30px;margin-bottom:20px;
+  font-size:15.5px;line-height:2;color:var(--ink-2);}
+.core-list li:last-child{margin-bottom:0;}
+.core-list li::before{content:"";position:absolute;left:0;top:13px;
+  width:9px;height:9px;border-radius:50%;background:var(--green);}
+.core-list li b{color:var(--ink);font-weight:800;}
+
+/* ── 两条主线（备用） ── */
+.axis-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:0 0 60px;}
+@media(max-width:860px){.axis-grid{grid-template-columns:1fr;}}
+.axis{border-radius:var(--r-l);padding:40px 42px 36px;background:var(--bg-soft);position:relative;overflow:hidden;}
+.axis::after{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;
+  background:radial-gradient(circle, var(--green-tint-2) 0%, transparent 68%);}
+.axis-dark{background:#000;color:rgba(255,255,255,.76);}
+.axis-dark::after{background:radial-gradient(circle, rgba(33,137,255,.2) 0%, transparent 68%);}
+.axis-no{font-size:11.5px;font-weight:800;letter-spacing:2.6px;color:var(--green-mid);margin-bottom:12px;}
+.axis h3{font-size:clamp(34px,4.6vw,50px);font-weight:800;letter-spacing:-2px;color:var(--ink);margin-bottom:18px;line-height:1.08;position:relative;}
+.axis-dark h3{color:#fff;}
+.axis p{font-size:14.5px;line-height:1.95;margin-bottom:22px;position:relative;}
+.axis-chain{padding-top:20px;border-top:1px solid var(--line-2);font-size:13px;line-height:2.15;color:var(--ink-2);position:relative;}
+.axis-dark .axis-chain{border-top-color:rgba(255,255,255,.16);color:rgba(255,255,255,.6);}
+.axis-chain span{display:block;}
+.axis-chain span b{color:var(--green-deep);font-weight:700;}
+.axis-dark .axis-chain span b{color:var(--green);}
+
+/* ── 亮点分组 ── */
+.hgroup{padding-top:46px;}
+.hgroup:first-of-type{padding-top:0;}
+
+
+
+
+
+
+/* ── 总结卡（官网风格：软底 + 大圆角，无竖线）── */
+
+
+
+
+
+
+
+
+
+/* ── 亮点 ── */
+
+.hl:first-of-type{border-top:none;padding-top:0;}
+
+
+
+
+.hl>p{font-size:14.8px;line-height:2;margin:14px 0;}
+.hl .off b{color:var(--ink-2);font-weight:700;}
+
+/* ── 原话背书 ── */
+/* ── 数据 ── */
+/* 警告：不要自创组件。
+   用户明确否掉过在核心洞察顶部加一条四格大数字条（100+ / 1000+ / …），原话是「凑数的数字直接干掉」。
+   数据写进洞察条目的句子里（要点前置，别堆三连数字枚举），需要并排时用升级一览的表。
+   加任何参考实现里没有的 class 之前，先 grep 这个文件确认它是否真的存在。 */
+
+/* ── 媒体 ── */
+figure{margin:0;}
+
+
+.mgrid{display:grid;gap:26px;margin:30px 0;}
+.mgrid.c2{grid-template-columns:1fr 1fr;}
+/* 2×2 四图（比例各异的卡片）：c2 里只要有竖版就会被 .mgrid.c2:has() 改成 flex 横排，
+   要严格两列得用 quad，并且选择器带 div. 提权（:has 的权重是 0,3,1） */
+div.mgrid.c2.quad{display:grid;grid-template-columns:1fr 1fr;gap:26px 24px;justify-items:center;}
+div.mgrid.c2.quad > figure{width:100%;max-width:520px;justify-self:center;}
+@media(max-width:640px){
+  div.mgrid.c2.quad{grid-template-columns:1fr;}
+  div.mgrid.c2.quad > figure{max-width:100%;}
+}
+/* 中文里夹型号对（「HyperOS 3 与 HyperOS 4」）时包一层，避免 balance 把它劈开 */
+.nw{white-space:nowrap;}
+.mgrid.c3{grid-template-columns:repeat(3,1fr);}
+@media(max-width:760px){.mgrid.c2,.mgrid.c3{grid-template-columns:1fr;}}
+.fig-media{border-radius:var(--r-m);overflow:hidden;background:transparent;line-height:0;}
+/* 圆角处漏黑边：容器底是深色、子元素是白底图/SVG 时，抗锯齿会在四角透出一道深色。
+   给子元素同半径 + 容器底改成透明，只在有 video 时保留深色底（避免首帧白闪）。 */
+.fig-media:has(video){background:transparent;}
+
+
+
+.fig-media img,.fig-media video{width:100%;height:100%;object-fit:contain;}
+/* 视频不要自己加圆角：容器已 overflow:hidden，视频圆角会与裁剪路径产生抗锯齿缝，
+   在深色区看起来就是一道黑边。视频靠 scale 溢出到裁剪边界即可。 */
+.fig-media img{border-radius:inherit;}
+figure.narrow{max-width:520px;margin-left:auto;margin-right:auto;}
+
+/* ── 引用 ── */
+
+.vts{display:inline-block;font-family:"SF Mono",Menlo,monospace;font-size:11px;font-weight:700;
+  color:var(--green-deep);background:var(--green-tint);border-radius:6px;padding:2px 8px;margin-left:8px;white-space:nowrap;}
+
+/* ── 表格 ── */
+.tbl-wrap{overflow-x:auto;margin:28px 0;}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:680px;}
+th{text-align:left;font-weight:800;color:var(--ink);padding:14px;font-size:12.5px;letter-spacing:.4px;
+  border-bottom:2px solid var(--ink);white-space:nowrap;background:transparent;}
+td{padding:15px 14px;border-bottom:1px solid var(--line);color:var(--ink-2);vertical-align:top;line-height:1.8;}
+td.k{font-weight:700;color:var(--ink);}
+
+/* ── 升级一览表：表头与首列居中，单元格内容上下居中 ── */
+#c3 table th{text-align:center;}
+#c3 table td{vertical-align:middle;}
+#c3 table td.k{text-align:center;}
+
+/* ── 提示 ── */
+.tip{border-radius:var(--r-m);padding:24px 28px;margin:28px 0;font-size:14.5px;line-height:1.95;max-width:940px;}
+.tip-w{background:#FFF7EC;color:#7A4A00;}
+.tip-w b{color:#8F5600;}
+.tip-g{background:var(--green-tint);color:var(--green-deep);}
+.tip-g b{color:var(--green-deep);}
+
+footer{padding:0 0 68px;background:#000;color:rgba(255,255,255,.42);font-size:12.5px;line-height:1.95;}
+footer b{color:rgba(255,255,255,.8);}
+/* 正文与免责之间的收尾线（无线中文字），并让免责块在「线—页底」之间上下居中 */
+.fin{display:flex;padding:0 0 69px;}
+.fin i{flex:1;height:1px;background:rgba(255,255,255,.14);}
+/* 免责文案居中，句号处不再强制断行 */
+.disc{text-align:center;max-width:820px;margin:0 auto;}
+.disc-note{text-align:center;margin-bottom:10px;color:rgba(255,255,255,.62);font-weight:600;}
+
+/* ── 深色章节内部 ── */
+section.sec-dark .vts{color:#7FB0FF;background:rgba(33,137,255,.18);}
+section.sec-dark table th{color:#fff;border-bottom-color:rgba(255,255,255,.5);}
+section.sec-dark table td{color:rgba(255,255,255,.74);border-bottom-color:rgba(255,255,255,.1);}
+section.sec-dark table td.k{color:#fff;}
+section.sec-dark .pq{color:rgba(255,255,255,.9);}
+section.sec-dark .tip-w{background:rgba(255,255,255,.06);color:rgba(255,255,255,.8);}
+section.sec-dark .tip-w b{color:#fff;}
+section.sec-dark .tip-g{background:rgba(33,137,255,.12);color:rgba(255,255,255,.86);}
+section.sec-dark .tip-g b{color:var(--green);}
+section.sec-dark .voice{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);}
+
+.voice{border:1px solid var(--line);border-radius:var(--r-m);padding:30px 32px 28px;margin:22px 0;background:var(--bg);}
+.vhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px;}
+.vname{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.3px;}
+section.sec-dark .vname{color:#fff;}
+.vtag{font-size:12.5px;color:var(--ink-3);}
+.voice p{font-size:14.5px;line-height:1.95;}
+/* ── 4.1 每条评价下方的完整视频（与短切片一样参与滚动自动播放）── */
+.voice .vfull{margin:26px 0 0;}
+.voice .vfull .fig-media{border-radius:var(--r-s);background:#0A0D0B;}
+.voice .vfull figcaption{margin-top:10px;}
+
+
+/* ── 层级序号：一律在标题上方，无横线 ── */
+
+
+
+
+
+
+/* ── 亮点标题：绿序号在上，绿色副文案跟在标题后不换行 ── */
+
+
+
+.hl-w{display:inline-block;white-space:nowrap;margin-left:14px;vertical-align:3px;
+  font-size:13px;font-weight:700;color:var(--green-deep);background:var(--green-tint);
+  border-radius:var(--r-pill);padding:4px 13px;letter-spacing:0;}
+
+/* ── 总结块：洞察总结 + 延伸思考 ── */
+
+
+
+
+
+
+
+
+
+
+/* ── 分组标题与洞察卡片：保持亲密距离 ── */
+
+
+
+/* ── 策略示意（两栏对照）── */
+.diagram{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:28px 0;max-width:920px;}
+@media(max-width:760px){.diagram{grid-template-columns:1fr;}}
+.dpanel{background:#fff;border-radius:var(--r-m);padding:20px 22px 14px;}
+.dpanel-hl{background:var(--green-tint);box-shadow:inset 0 0 0 1.5px rgba(0,197,85,.34);}
+section:not(.sec-soft) .dpanel{background:var(--bg-soft);}
+.dtitle{font-size:12.5px;font-weight:800;letter-spacing:.06em;color:var(--ink-3);margin-bottom:12px;}
+.dpanel-hl .dtitle{color:var(--green-deep);}
+.dsvg{width:100%;height:auto;display:block;}
+.dtxt{font-size:13px;font-weight:700;fill:#8A908D;}
+.dtxt2{font-size:13px;font-weight:800;fill:#0A4FB8;}
+.dsub{font-size:12.5px;font-weight:600;fill:#A3A8A6;}
+.dsub2{font-size:12.5px;font-weight:700;fill:#00894A;}
+
+
+/* ── 同排媒体按真实比例分配宽度：高度一致、无黑边 ── */
+
+
+
+
+
+/* ── 同排媒体按真实比例分配宽度：高度一致，且框与内容同比（无黑边）── */
+.fig-media{aspect-ratio:var(--ar,1.78);}
+.mgrid.fit{display:flex;gap:24px;align-items:flex-start;margin:30px 0;}
+@media(max-width:760px){.mgrid.fit{flex-direction:column;}}
+.mgrid.fit > figure{flex-grow:var(--ar,1.78);flex-shrink:1;flex-basis:0;min-width:0;}
+/* 竖向媒体窄屏单列时居中：flex 交叉轴不拉伸，figure 会被 figcaption 宽度牵着走并贴左 */
+@media(max-width:760px){
+  .mgrid > figure[style*="--ar:0.4"]{width:min(100%,236px);justify-self:center;margin-left:auto;margin-right:auto;}
+  .mgrid.fit{align-items:center;}
+  .mgrid.fit > figure:not([style*="--ar:0.4"]){width:100%;}
+}
+
+
+/* ── 一级标题：镂空数字与标题同排 ── */
+.sec-head{display:block;margin-bottom:31px;}
+.sec-ttl{min-width:0;}
+@media(max-width:640px){.sec-head{margin-bottom:36px;}}
+
+/* ── 二 / 三级标题：序号同排、同字号、同色 ── */
+.ghead{display:block;}
+.gno{font:inherit;color:inherit;margin-right:12px;font-variant-numeric:tabular-nums;}
+.hl-h{display:block;}
+.hl-n{font:inherit;color:inherit;margin-right:12px;font-variant-numeric:tabular-nums;}
+
+/* ── 三级亮点的分割线为虚线 ── */
+.hl{margin:31px 0;padding-top:34px;border-top:1px dashed var(--line-2);}
+.hl:first-of-type{border-top:none;padding-top:0;}
+
+/* ── 标题本体样式（序号与标题同字号同色，所以序号用 font:inherit）── */
+h3.ghead{font-size:clamp(24px,3.2vw,34px);font-weight:800;letter-spacing:-1.2px;color:var(--ink);line-height:1.3;}
+h4.hl-h{font-size:clamp(19px,2.3vw,23px);font-weight:800;letter-spacing:-.7px;color:var(--ink);line-height:1.5;}
+section.sec-dark h3.ghead,
+section.sec-dark h4.hl-h{color:#fff;}
+
+/* ── 媒体框内的内联 SVG（架构图）── */
+.fig-media svg{width:100%;height:100%;display:block;border-radius:inherit;}
+/* 视频微微放大，避免圆角处露出底色细缝 */
+.fig-media video{transform:scale(1.012);transform-origin:center;}
+/* ── 架构图文字 ── */
+
+
+
+
+
+
+
+/* ── 架构图文字 ── */
+.dh{font-size:17px;font-weight:800;fill:#14181A;letter-spacing:-.2px;}
+.dtag{font-size:12px;font-weight:700;fill:#B0B6B3;}
+.dtag2{font-size:11px;font-weight:700;fill:#2189FF;}
+.dc{font-size:13.5px;font-weight:600;fill:#7C858A;}
+.dk{font-size:15px;font-weight:800;fill:#0A4FB8;}
+.dk2{font-size:12.5px;font-weight:700;fill:#0B6FE0;}
+.dd{font-size:12.5px;font-weight:600;fill:#86868B;}
+.dg{font-size:12px;font-weight:700;fill:#2189FF;}
+
+/* ── 洞察卡片：白底、无内部分割线、编号圆点上下居中 ── */
+.sum{background:#FFFFFF;border:1px solid var(--line);border-radius:var(--r-m);
+  padding:34px 38px 36px;margin:26px 0;}
+@media(max-width:640px){.sum{padding:26px 22px 28px;}}
+
+.sum ol{list-style:none;counter-reset:sumitem;margin:0;padding:0;}
+
+.sum ol li:last-child{margin-bottom:0;}
+
+
+
+/* ── 洞察卡片 ── */
+.sum-h{font-size:16.5px;font-weight:800;letter-spacing:.01em;color:var(--ink);margin:0 0 20px;
+  display:flex;align-items:center;gap:12px;}
+/* 洞察总结 / 延伸思考 前的图标：挂在伪元素上，纯装饰。
+   放在 DOM 外，既不会被编辑器改到，也不会随保存写回源码。 */
+.sum-h::before{content:"";flex:0 0 auto;width:17px;height:17px;
+  background-repeat:no-repeat;background-position:center;background-size:17px 17px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1.25 1.25 21.5 21.5' fill='none' stroke='%232189FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.2'/%3E%3Ccircle cx='12' cy='12' r='4.6'/%3E%3Ccircle cx='12' cy='12' r='1.6' fill='%232189FF' stroke='none'/%3E%3C/svg%3E");}
+/* 卡片里第二个小标题固定是「延伸思考」：与上文留安全距离，图标换灯泡、圆点换橙色。
+   圆点跟着自己所属的小标题走——洞察总结一组保持绿色，延伸思考一组才是橙色。 */
+.sum .sum-h:not(:first-child){margin-top:36px;}
+.sum .sum-h:not(:first-child)+ol li::before{background:var(--orange-soft);color:#FFFFFF;}
+.sum .sum-h:not(:first-child)::before{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1.25 -0.2 21.5 21.5' fill='none' stroke='%23FF7A00' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 13.6c.2-1.1.7-1.8 1.5-2.6 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 7.5c0 1.3.5 2.6 1.5 3.5.8.8 1.3 1.5 1.5 2.6'/%3E%3Cpath d='M9 16.6h6'/%3E%3Cpath d='M10 19.9h4'/%3E%3C/svg%3E");}
+/* 条目用「块级 + 绝对定位圆点」，不用 flex：
+   flex 会把 <b>标签：</b> 与后面的正文拆成两个子项，一旦标签没被包进同一个 span
+   （比如粘贴进来的内容），正文就被挤成独立一列，换行位置也跟着错位。
+   块级流里无论怎么拆，都按同一段文字连续排版。 */
+.sum ol li{position:relative;padding-left:29px;margin-bottom:11px;
+  font-size:14.5px;line-height:1.9;color:var(--ink);}
+.sum ol li:last-child{margin-bottom:0;}
+.sum ol li::before{counter-increment:sumitem;content:counter(sumitem);
+  position:absolute;left:0;top:5px;
+  width:17px;height:17px;border-radius:50%;background:var(--green-soft);color:#FFFFFF;
+  font-size:10.5px;font-weight:600;display:flex;align-items:center;justify-content:center;
+  line-height:1;}
+.sum ol li b{color:var(--ink);font-weight:800;white-space:nowrap;}
+
+/* ── 一级标题序号：SVG 描边镂空数字（-webkit-text-stroke 在高分屏会把「2」画坏）──
+   数字改用等宽数字字体 Tahoma：0–9 前进宽度一致，且各字形墨迹宽度也基本一致
+   （01 的墨迹右缘 77.59 / 04 的 80.19，差 2.6 单位），01–04 看起来同宽、间隙也一致。
+   macOS 的 Menlo / Monaco 零点带斜杠、Menlo 点状零，都不能用；Tahoma 零点干净。
+   Tahoma 64px 墨迹：asc 47.47 / desc 0.97 → 高 48.44；最宽 04 的 right 80.19、left −2.44 → 墨迹宽 82.63。
+   viewBox = 墨迹框四周各留 3 单位给描边 → 88.63 × 54.44。
+   含描边的可视化高 48.44 + 2.5 = 50.94，令 50.94s = 标题墨迹 42.87 → s = 0.8416。
+   盒高 54.44s = 45.81px = 0.996em；盒底低于基线 4.78 + 1.75s = 6.25px = 0.136em。
+   间隙：盒宽 74.6px ≈ 两个数字，右留白仅 2.5px，故 margin-right .52em 时
+   墨迹右缘到标题的空白 ≈ 26–29px，约一个数字宽度。
+   序号文本 letter-spacing 必须归零——h2 的 -1.6px 会让「04」两个字贴在一起。 */
+.sec-num{display:inline-block;height:.996em;vertical-align:-.136em;margin-right:.52em;}
+.svgnum{font-size:64px;font-weight:800;fill:none;stroke:var(--green);stroke-width:2.5;letter-spacing:0;
+  font-variant-numeric:tabular-nums;
+  font-family:Tahoma,Verdana,-apple-system,"PingFang SC",Arial,sans-serif;}
+
+/* ── 媒体说明：一行、居中、与素材对齐 ── */
+figcaption{font-size:12.5px;color:var(--ink-3);margin-top:12px;line-height:1.6;text-align:center;}
+
+/* ── 引用：去竖线，左上右下双引号，斜体 ── */
+
+
+
+
+/* ── 引用：绿色竖线，线高与文案等高，文案斜体 ── */
+.pq{position:relative;margin:26px 0;padding:0 0 0 22px;border-left:none;
+  font-size:15.5px;font-style:italic;color:var(--ink);line-height:2;}
+/* 上下各让出半个行距，竖线高度 = 文案墨迹高度（单行 = 1em，多行随行数增长） */
+.pq::before{content:"";position:absolute;left:0;top:.5em;bottom:.5em;width:2px;
+  border-radius:1px;background:var(--green);}
+
+/* ══════════════════════════════════════════════
+   编辑模式（浮标注入，不参与写回）
+   ══════════════════════════════════════════════ */
+/* ── 静态快照警告（编辑不会写回时显示） ── */
+#snap-warn{position:fixed;left:0;right:0;top:0;z-index:500;display:none;
+  background:#B3261E;color:#fff;font-size:13.5px;line-height:1.7;font-weight:600;
+  padding:11px 22px;text-align:center;box-shadow:0 2px 14px rgba(0,0,0,.28);}
+#snap-warn.on{display:block;}
+#snap-warn b{font-weight:800;}
+#snap-warn code{font-family:"SF Mono",Menlo,monospace;font-size:12.5px;
+  background:rgba(255,255,255,.18);padding:2px 7px;border-radius:5px;margin:0 3px;}
+#snap-warn .x{position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  cursor:pointer;font-size:17px;opacity:.75;padding:2px 8px;}
+#snap-warn .x:hover{opacity:1;}
+body.snap-warned{padding-top:52px;}
+
+/* ── 草稿恢复条（有未保存草稿时出现） ── */
+/* 位置放在导航栏（62px）下方，避免压住菜单 */
+#draft-bar{position:fixed;left:50%;top:74px;transform:translate(-50%,-160%);z-index:520;
+  display:flex;align-items:center;gap:10px;max-width:min(92vw,760px);
+  background:#1F2937;color:#fff;font-size:13px;font-weight:600;line-height:1.6;
+  padding:10px 14px 10px 18px;border-radius:14px;
+  box-shadow:0 10px 30px -12px rgba(0,0,0,.62);transition:transform .28s var(--ease);}
+#draft-bar.on{transform:translate(-50%,0);}
+#draft-bar .txt{flex:1;min-width:0;}
+#draft-bar button{font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;
+  border:none;border-radius:100px;padding:6px 14px;transition:background .16s;}
+#draft-bar #draft-restore{background:var(--green);color:#fff;}
+#draft-bar #draft-restore:hover{background:var(--green-mid);}
+#draft-bar #draft-drop{background:rgba(255,255,255,.14);color:rgba(255,255,255,.85);}
+#draft-bar #draft-drop:hover{background:rgba(255,255,255,.24);}
+body.snap-warned #draft-bar{top:126px;transform:translate(-50%,-160%);}
+body.snap-warned #draft-bar.on{transform:translate(-50%,0);}
+@media(max-width:640px){#draft-bar{font-size:12px;padding:9px 10px 9px 13px;gap:7px;}
+  #draft-bar button{padding:5px 11px;font-size:12px;}}
+
+#ed-ui{position:fixed;right:26px;bottom:26px;z-index:400;display:flex;gap:10px;align-items:center;}
+#ed-ui button{font-family:inherit;font-size:13.5px;font-weight:700;letter-spacing:.01em;cursor:pointer;
+  border:none;border-radius:100px;padding:12px 24px;background:#fff;color:var(--ink);
+  box-shadow:0 2px 10px rgba(0,0,0,.16),0 14px 36px -14px rgba(0,0,0,.5);
+  transition:transform .18s var(--ease),box-shadow .18s var(--ease),background .18s;}
+#ed-ui button:hover{transform:translateY(-1px);}
+#ed-ui button.primary{background:var(--green);color:#fff;}
+#ed-ui button#ed-bold{font-weight:800;padding:12px 17px;}
+#ed-ui button#ed-bold.on{background:#111;color:#fff;}
+#ed-ui button[hidden]{display:none;}
+#ed-hint{position:fixed;left:26px;bottom:26px;z-index:400;max-width:400px;
+  background:rgba(18,20,19,.93);color:rgba(255,255,255,.9);font-size:12.5px;line-height:1.75;
+  padding:12px 16px;border-radius:14px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}
+#ed-hint b{color:var(--green);font-weight:700;}
+#ed-hint[hidden]{display:none;}
+#ed-toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,12px);z-index:410;
+  background:rgba(18,20,19,.94);color:#fff;font-size:13.5px;font-weight:600;
+  padding:12px 22px;border-radius:100px;opacity:0;pointer-events:none;max-width:80vw;
+  transition:opacity .22s var(--ease),transform .22s var(--ease);}
+#ed-toast.on{opacity:1;transform:translate(-50%,0);}
+#ed-toast.bad{background:#B3261E;}
+html.editing [data-eid]{cursor:text;}
+html.editing [data-eid]:hover{outline:1px dashed rgba(33,137,255,.55);outline-offset:3px;border-radius:3px;}
+html.editing [data-eid][contenteditable="true"]{outline:2px solid var(--green);outline-offset:4px;
+  border-radius:3px;background:rgba(33,137,255,.07);}
+html.editing li[data-eid]{position:relative;}
+/* 删除按钮不能放在 contenteditable 的条目内部：Chromium 会把输入的文字塞进紧邻的
+   按钮文本节点，保存时随按钮一起被清理掉。改为放在条目外、紧跟条目做绝对定位。 */
+html.editing ol[data-sid]{position:relative;}
+.ed-del{position:absolute;right:-30px;top:0;width:20px;height:20px;padding:0;border:none;
+  border-radius:50%;background:rgba(0,0,0,.30);color:#fff;font-size:0;line-height:0;
+  display:flex;align-items:center;justify-content:center;box-sizing:border-box;
+  font-family:-apple-system,"PingFang SC",system-ui,sans-serif;
+  cursor:pointer;opacity:0;transition:opacity .16s;}
+.ed-del svg{display:block;}
+.ed-del.on,.ed-del:hover,.ed-del:focus{opacity:1;}
+.ed-del:hover{background:#B3261E;}
+@media(max-width:640px){
+  #ed-ui{right:16px;bottom:16px;}#ed-hint{display:none;}
+  #ed-ui button{padding:10px 18px;font-size:12.5px;}
+}
+
+/* ══════════════════════════════════════════════════════
+   移动端 / 平板适配
+   断点：≤760 平板竖及以下（对照表转堆叠卡片）、≤640 手机
+   桌面（>1024）与平板横（768–1024）保持原排版不变
+   ══════════════════════════════════════════════════════ */
+
+/* ── ≤760：两张对照表不再横向滚动，改为逐条堆叠 ── */
+@media(max-width:760px){
+  .tbl-wrap{overflow-x:visible;margin:22px 0;}
+  table{min-width:0;}
+  table,thead,tbody,tr,th,td{display:block;width:auto;}
+  thead{display:none;}
+  tr{border-bottom:1px solid var(--line);padding:16px 0;}
+  tr:first-child{padding-top:0;}
+  tr:last-child{border-bottom:none;padding-bottom:0;}
+  td{border-bottom:none;padding:0;text-align:left!important;}
+  /* 升级一览：维度当小标题，两代各带一个标签 */
+  #c3 td.k{font-size:15.5px;font-weight:800;color:var(--ink);margin-bottom:2px;}
+  #c3 td:nth-child(2),#c3 td:nth-child(3){margin-top:12px;line-height:1.85;}
+  #c3 td:nth-child(2)::before,#c3 td:nth-child(3)::before{
+    display:block;font-size:11.5px;font-weight:700;letter-spacing:.03em;
+    color:var(--ink-3);margin:0 0 4px;}
+  #c3 td:nth-child(2)::before{content:"对外宣传";}
+  #c3 td:nth-child(3)::before{content:"包内预埋";}
+  /* 用户评价：赞数与出处并成一行元信息，评论正文另起一行 */
+  #c4 tr{border-bottom-color:rgba(255,255,255,.12);display:flex;flex-wrap:wrap;gap:4px 10px;}
+  #c4 td{flex:0 0 auto;}
+  #c4 td:nth-child(1){order:1;font-weight:800;color:var(--green);}
+  #c4 td:nth-child(3){order:1;font-size:12.5px;color:var(--ink-3);align-self:center;}
+  #c4 td:nth-child(2){order:2;flex:1 0 100%;line-height:1.9;}
+}
+
+/* ── ≤640：手机 ── */
+@media(max-width:640px){
+  /* 竖向留白整体收一档：大间距多收、小间距少收，保持分组的呼吸感，
+     但不再让节与节之间空出近两屏高度（原 96+96=192px 的死白） */
+  /* 与桌面同一逻辑：把缝挪到本节一侧，使「灰底→h2」= 「导语→2.1」 */
+  section{padding:70px 0 42px;}
+  .sec-head{margin-bottom:22px;}
+  .hgroup{padding-top:30px;}
+  .hl{margin:28px 0;padding-top:20px;}
+  .sum{margin:20px 0;}
+  .voice{margin:16px 0;}
+  .mgrid{margin:22px 0;gap:18px;}
+  .pq{margin:20px 0;}
+  .tbl-wrap{margin:18px 0;}
+  .sum-h{margin-bottom:14px;}
+  .sum .sum-h:not(:first-child){margin-top:26px;}
+  .voice .vfull{margin-top:20px;}
+  .hero{padding-bottom:52px;}
+  /* 小标题副文案：放得下就同排，放不下自然换行 */
+  .hl-w{display:inline-block;margin:6px 0 0 10px;white-space:normal;vertical-align:2px;max-width:100%;}
+  /* 卡片与引用块的内边距收一档 */
+  .voice{padding:22px 20px 20px;border-radius:14px;}
+  .hl{margin:40px 0;padding-top:26px;}
+  .hgroup{padding-top:48px;}
+  .fig-media{border-radius:14px;}
+  .stat,.step{padding:20px;}
+  /* 顶部大标题：字距收紧会在小字号下糊在一起，放开一点 */
+  .hero h1{letter-spacing:-1.2px;}
+  .hero-sub{letter-spacing:0;}
+  /* 表格字号略降，行紧凑些 */
+  table{font-size:13.5px;}
+  th,td{padding:12px;}
+  /* 页脚：免责块在「收尾线—页底」之间上下居中 */
+  footer{padding-bottom:56px;}
+  .fin{padding:0 0 56px;}
+}
+
+/* ── 中英文切换 ── */
+.lang-btn{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  min-width:44px;height:28px;padding:0 11px;border:1px solid var(--line);border-radius:999px;
+  background:transparent;color:var(--ink-3);font:inherit;font-size:12.5px;font-weight:700;letter-spacing:.02em;
+  cursor:pointer;transition:color .18s var(--ease),border-color .18s var(--ease);}
+.lang-btn:hover{color:var(--ink);border-color:var(--ink-3);}
+.lang-btn:focus{outline:none;}
+.lang-btn:focus-visible{outline:2px solid var(--green);outline-offset:2px;}
+html.editing .lang-btn{display:none;}
+@media(max-width:640px){.lang-btn{min-width:42px;height:26px;padding:0 10px;font-size:12px;}}
+</style>
 </head>
 <body>
 
-<nav class="section-switch">
-  <a href="../index.html">发布会追踪</a>
-  <a href="../system-updates.html" class="active">系统更新日志</a>
-  <a href="../app-features.html">功能清单</a>
-</nav>
-
-<div class="detail-wrap">
-  <a class="back-link" href="../system-updates.html">← 返回系统更新列表</a>
-
-  <div class="detail-head">
-    <div class="brand-icon"><img src="../images/logos/samsung.svg" alt="三星"></div>
-    <div>
-      <div class="detail-app">三星 · 浏览器 · Galaxy Store / Play</div>
-      <h1 class="detail-h1">三星浏览器 · 31.0.0.81 Split view / URL 跳已开标签</h1>
-      <div class="detail-meta"><span>📅 2026-11-11 Play 列表 · 11-12 Galaxy Store 推送</span></div>
-      <div class="tags detail-tags">
-        <span class="tag tag-good">小而明确</span>
-        <span class="tag tag-app">浏览器</span><span class="tag tag-app">分栏</span><span class="tag tag-month">月更追踪</span>
+<div id="progress"></div>
+<nav class="nav"><div class="nav-inner">
+  <a class="brand" href="../system-updates.html">Samsung Browser <i>周度基线</i></a>
+  <div class="nav-links">
+    <a href="#c1">核心洞察</a>
+    <div class="has-sub">
+      <a href="#c2">功能细节<span class="chev"></span></a>
+      <div class="sub">
+        <a href="#h-split">2.1 &nbsp;Split view</a>
+        <a href="#h-url">2.2 &nbsp;URL 栏跳标签</a>
+        <a href="#h-diff">2.3 &nbsp;相对 v30</a>
+        <a href="#h-notes">2.4 &nbsp;稳定说明 vs beta</a>
+      </div>
+    </div>
+    <a href="#c3">基线变化</a>
+    <div class="has-sub sub-end">
+      <a href="#c4">舆情反馈<span class="chev"></span></a>
+      <div class="sub">
+        <a href="#h-media">4.1 &nbsp;媒体核对</a>
+        <a href="#h-users">4.2 &nbsp;用户原话</a>
       </div>
     </div>
   </div>
+</div></nav>
 
-  <div class="verdict-banner verdict-good">
-    <span class="vb-icon">👍</span>
-    <div>
-      <div class="vb-title">小而明确</div>
-      <div class="vb-sub">稳定版正式两条：平板 Split view 左右分栏；URL 栏搜索命中已开页时直达标签、不重载。相对 30.0.5.27 主线从 Smart Shopping / Manage windows 换档</div>
+<header class="hero"><div class="wrap">
+  <span class="hero-tag">WEEKLY BASELINE · 2026.11.30</span>
+  <h1>Samsung Browser 31.0.0.81</h1>
+  <p class="hero-sub">平板分栏 + URL 栏回跳已开标签：稳定渠道两条写死，手机只吃到一半</p>
+</div></header>
+
+<section id="c1"><div class="wrap">
+  <div class="sec-head"><div class="sec-ttl"><h2><svg class="sec-num" viewBox="-5.44 -50.47 88.63 54.44" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><text class="svgnum" x="0" y="0">01</text></svg>核心洞察</h2></div></div>
+  <div class="tip tip-w"><b>本轮说明：</b>无上一版 Samsung Browser 基线，本份为第一份快照。任务版本 31.0.0.81。Play（Updated Nov 11, 2026）与 APKMirror What's new 已有稳定版正式说明，两条与 beta 摘要一致。官方 What's new / About 无功能配图，功能点下不嵌图。APKMirror 本轮因 Cloudflare 未能下载 APK，包内列记「本轮未拆包」；搜过 release 页与 arm64 变体候选（versionCode 1310081502）。</div>
+  <div class="sum">
+    <div class="sum-h">洞察总结</div>
+    <ol>
+      <li><b>稳定版只钉了两条，且一条锁平板：</b>Split view 标注 ※ Tablet-only：菜单选 Split view 后左右分栏并排两页。URL 栏搜索命中已开页面时直接切到该标签、不重新加载。手机侧能感知的增量基本只有后者。</li>
+      <li><b>相对 30.0.5.27 是换主线，不是叠购物：</b>30 系稳定曾推 Smart Shopping 优惠建议与标签管理里的 Manage windows。31.0.0.81 的对外 What's new 不再提这两条，改讲分栏与回跳标签。跟进优先级应落在「多页对照」和「多标签找回」。本版对外列表不再讲优惠券。</li>
+      <li><b>稳定说明已离开「只有 beta 页」阶段：</b>2026-11-12 媒体仍看到 Galaxy Store 网页停在 30.0.5.27、只能引用 beta 31.0.0.64 摘要。取数日 Play 与 APKMirror 稳定列表已写出与 beta 同构的两条正式说明。规划引用应优先稳定渠道原文，不再依赖 beta 预告。</li>
+      <li><b>推送面比功能面宽：</b>SamUpdater 对 Galaxy Store 更新服务器的查询显示，同日 31.0.0.81（versionCode 1310081502）可打到 S23–S26 Ultra、A56、Tab S11 Ultra，One UI 7–9，印欧韩美区号。功能上 Split view 仍只服务平板；折叠屏是否算「平板」官方未写。</li>
+    </ol>
+    <div class="sum-h">延伸思考</div>
+    <ol>
+      <li>对 Transsion 浏览器 / 平板多任务：值得跟的是「应用内左右分栏、同一窗口一条标签栏」，它比系统多窗口更接近桌面浏览。不值得在手机上硬搬分栏入口。</li>
+      <li>URL 栏回跳已开标签降低重复加载，对标签很多的用户是小而真的效率点。跟进时要写清匹配规则（URL 全等还是域名），官方目前只写「that page is already open」。</li>
+      <li>包内未拆，无法确认字符串开关与折叠屏裁切。下一轮优先过 APKMirror 人工下载后再对 Split view / open tab 相关资源做过滤。</li>
+    </ol>
+  </div>
+</div></section>
+
+<section id="c2" class="sec-soft"><div class="wrap">
+  <div class="sec-head"><div class="sec-ttl"><h2><svg class="sec-num" viewBox="-5.44 -50.47 88.63 54.44" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><text class="svgnum" x="0" y="0">02</text></svg>功能细节</h2><p class="lead">只覆盖 Split view 与 URL 栏跳已开标签；路径与限制以 Play / APKMirror 稳定原文为准。官方页无本模块配图。</p></div></div>
+
+  <div id="h-split" class="hgroup">
+    <h3 class="ghead"><span class="gno">2.1</span>Split view（仅平板）</h3>
+    <div class="sum">
+      <div class="sum-h">洞察总结：</div>
+      <ol>
+        <li>官方能力边界写死 Tablet-only。操作：选菜单里的 Split view，浏览器窗口分成左右两栏，同时看两个网页。</li>
+        <li>与系统多窗口、v30 Manage windows 不是同一层：前者是系统级第二窗口，后者按窗口收标签；Split view 留在同一浏览器窗口里并排。</li>
+      </ol>
+      <div class="sum-h">延伸思考：</div>
+      <ol>
+        <li>大折叠若不算平板，这条能力会对「展开即平板」机型留白。官方未点名 Fold / TriFold，结论不强行外推。</li>
+      </ol>
+    </div>
+    <div class="hl">
+      <h4 class="hl-h"><span class="hl-n">2.1.1</span>官方路径与文案<span class="hl-w">Tablet-only</span></h4>
+      <p><b>路径（Play About / APKMirror 长说明）：</b>选择菜单中的 Split view → 窗口左右分栏 → 两页并排。<br>
+      <b>限制：</b>※ Tablet-only。官方未写折叠屏、未写默认开或关。<br>
+      <b>配图：</b>Play What's new 与 APKMirror What's new 均无本功能配图。</p>
+      <div class="pq">Supports “Split view” for efficient multi-view browsing (※ Tablet-only). When you select “Split view” from the menu, the browser window splits into left and right panes, allowing you to view two web pages side by side at the same time.<span class="vts">Google Play · About / What's new · v31.0.0.81</span></div>
     </div>
   </div>
 
-  <div class="block-title">更新了什么 & 用户怎么看</div>
-  <div class="proscons">
-    <div class="pc-col pc-good"><div class="pc-head">👍 好用</div><ul><li>Split view（※ Tablet-only）：菜单选 Split view，左右分栏并排两页，平板多任务更直接</li><li>URL 栏搜索直达已开标签：命中已打开页面时跳到对应标签而不重新加载，手机侧主要感知点</li><li>Play（11/11）与 APKMirror What’s new（11/12）已有正式说明，与 beta 摘要同构，不再只有 beta 页</li></ul></div>
-    <div class="pc-col pc-bad"><div class="pc-head">👎 不好用</div><ul><li>Split view 明确仅平板；手机无分栏收益</li><li>官方 What’s new 无功能配图；URL/标题匹配规则未写清</li><li>本轮未拆包（APKMirror Cloudflare）；针对本模块的用户原话未搜到（信息缺口，不编造）</li></ul></div>
+  <div id="h-url" class="hgroup">
+    <h3 class="ghead"><span class="gno">2.2</span>URL 栏搜索跳已开标签</h3>
+    <div class="sum">
+      <div class="sum-h">洞察总结：</div>
+      <ol>
+        <li>在 URL 栏搜索某一页时，若该页已在标签中打开，直接进入那个标签，不新开、不重载。</li>
+        <li>官方未标注仅平板，手机与平板同一条说明。对大量标签场景，这是 31 在手机上的主感知点。</li>
+      </ol>
+      <div class="sum-h">延伸思考：</div>
+      <ol>
+        <li>媒体早期（beta 期）仍写「尚不完全清楚怎么触发」。稳定版原文已把条件写清：search → already open → go directly。跟进竞品时应用稳定版句，不用 beta 期含糊转述。</li>
+      </ol>
+    </div>
+    <div class="hl">
+      <h4 class="hl-h"><span class="hl-n">2.2.1</span>官方条件句<span class="hl-w">不重载</span></h4>
+      <p><b>触发：</b>URL 栏搜索字段。<br>
+      <b>条件：</b>目标页 already open。<br>
+      <b>结果：</b>go directly to that tab without loading a new page。<br>
+      <b>未写清：</b>标题匹配还是 URL 匹配、Secret mode 标签是否参与、跨窗口是否参与。</p>
+      <div class="pq">Support instant switching to open tabs via the URL bar search field. When you search for a page in the URL bar, if that page is already open, you can go directly to that tab without loading a new page.<span class="vts">Google Play / APKMirror · v31.0.0.81</span></div>
+    </div>
   </div>
 
-
-      <div class="monthly">
-        <div class="monthly-title">📅 月度更新追踪 (Galaxy Store / 应用商店)</div>
-        <div class="monthly-row"><span class="monthly-ver">31.0.0.81</span><span class="monthly-date">2026-11-12</span><span class="monthly-note">🎉 替换 30.0.5.27：Split view（仅平板）+ URL 栏搜索直达已开标签。Play / APKMirror 正式 What’s new 两条；Galaxy Store 更新服务器同日提供约 333.55 MB 包</span></div>
-      </div>
-
-
-      <div class="links"><a class="link-btn" href="https://samupdater.com/samsung-browser-31-update/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>SamUpdater · Browser 31</a><a class="link-btn" href="https://www.apkmirror.com/apk/samsung-electronics-co-ltd/samsung-internet-for-android/samsung-browser-31-0-0-81-release/" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>APKMirror 31.0.0.81</a><a class="link-btn" href="https://play.google.com/store/apps/details?id=com.sec.android.app.sbrowser&hl=en_US" target="_blank"><svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>Google Play · Samsung Browser</a>
-      </div>
-
-  <div class="update-hint">
-    <strong>来源</strong>：SamUpdater · Browser 31 · APKMirror 31.0.0.81 · Google Play · Samsung Browser<br>
-    <strong>信息说明</strong>：以上利弊基于海外社区与媒体实测反馈整理；标记为「争议/待验证」的条目后续将持续补充 Reddit / YouTube / XDA 真实用户讨论。
+  <div id="h-diff" class="hgroup">
+    <h3 class="ghead"><span class="gno">2.3</span>相对 v30.0.5.27</h3>
+    <div class="sum">
+      <div class="sum-h">洞察总结：</div>
+      <ol>
+        <li>SamUpdater：31.0.0.81 替换 Galaxy Store 上日期为 October 23 的稳定包 30.0.5.27。</li>
+        <li>对照背景：30.0.5.27 曾加入部分购物站的 Smart Shopping 优惠建议，以及标签管理中的 Manage windows。这些不在 31.0.0.81 的 What's new 列表里。</li>
+      </ol>
+      <div class="sum-h">延伸思考：</div>
+      <ol>
+        <li>若产品线同时看「购物转化」与「浏览效率」，31 这一跳明确站在效率侧。购物能力是否仍留在包内，本轮未拆包，记未核实。</li>
+      </ol>
+    </div>
   </div>
-</div>
+
+  <div id="h-notes" class="hgroup">
+    <h3 class="ghead"><span class="gno">2.4</span>稳定说明是否仍只有 beta 摘要</h3>
+    <div class="tip tip-g"><b>结论：否。</b>取数日稳定渠道（Play What's new、APKMirror What's new）已有正式 v31.0.0.81 说明，两条与 beta 31.0.0.64 摘要同构。11-12 时「网页商店未跟上、只能看 beta」的媒体观察保留为时间线，不当成当前状态。</div>
+    <div class="hl">
+      <h4 class="hl-h"><span class="hl-n">2.4.1</span>渠道对照<span class="hl-w">Play 已跟上</span></h4>
+      <p><b>Play：</b>Updated on Nov 11, 2026；What's new 两行 bullet 与 About「New Features for you」长说明一致。<br>
+      <b>APKMirror：</b>上传 Nov 12, 2026；What's new 同文；变体含 arm64-v8a+armeabi-v7a（versionCode 1310081502）与 armeabi-v7a（1310081500）。<br>
+      <b>Galaxy Store 网页：</b>本轮打开详情页无可用正文，记未搜到网页版商店文案；更新服务器侧以 SamUpdater 11-12 查询为准。<br>
+      <b>beta 预告：</b>Galaxy Store beta 页曾在 31.0.0.64（Sep 22）列出同两条，当时被媒体当作稳定预览。</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="c3"><div class="wrap">
+  <div class="sec-head"><div class="sec-ttl"><h2><svg class="sec-num" viewBox="-5.44 -50.47 88.63 54.44" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><text class="svgnum" x="0" y="0">03</text></svg>基线变化</h2><p class="lead">无上一版 Samsung Browser 快照。下表按「对外宣传 / 包内预埋」分列本轮核对结果。</p></div></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>维度</th><th>对外宣传（31.0.0.81）</th><th>包内预埋</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Split view</td><td>菜单入口；左右分栏；※ Tablet-only</td><td>本轮未拆包</td></tr>
+      <tr><td class="k">URL 栏跳标签</td><td>搜索已开页面 → 直达标签、不重载；未标仅平板</td><td>本轮未拆包</td></tr>
+      <tr><td class="k">相对 30.0.5.27</td><td>替换 Oct 23 稳定包；What's new 改讲分栏与回跳</td><td>本轮未拆包；Smart Shopping 是否仍留包内未核实</td></tr>
+      <tr><td class="k">稳定 vs beta 文案</td><td>Play / APKMirror 稳定列表已有正式两条；与 beta 摘要同构</td><td>—</td></tr>
+      <tr><td class="k">推送范围</td><td>SamUpdater：更新服务器对 S23–S26 Ultra / A56 / Tab S11 Ultra 等报 31.0.0.81</td><td>—</td></tr>
+      <tr><td class="k">安装包</td><td>APKMirror 有 31.0.0.81 两变体（Nov 12）</td><td>Cloudflare 拦截自动化下载；本轮未拆包</td></tr>
+    </tbody>
+  </table></div>
+  <div class="sum" style="margin-top:36px">
+    <div class="sum-h">洞察总结：</div>
+    <ol>
+      <li>第一份快照。对外关键句以 Play / APKMirror 稳定原文为准，可标「对外宣传」。</li>
+      <li>任务版本与拟拆版本同为 31.0.0.81；因未取到 APK，包内列全部记未拆包，不写「包内未见」假阴性。</li>
+    </ol>
+    <div class="sum-h">延伸思考：</div>
+    <ol>
+      <li>下一轮周更优先：人工过 APKMirror 取 arm64 包做字符串过滤；核折叠屏菜单是否露出 Split view；抽用户对 URL 回跳的实感评论。</li>
+    </ol>
+  </div>
+</div></section>
+
+<section id="c4" class="sec-dark"><div class="wrap">
+  <div class="sec-head"><div class="sec-ttl"><h2><svg class="sec-num" viewBox="-5.44 -50.47 88.63 54.44" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><text class="svgnum" x="0" y="0">04</text></svg>舆情反馈</h2><p class="lead">媒体转述回打稳定原文；用户原话针对本模块本轮未搜到可核对帖。</p></div></div>
+
+  <div class="hl" id="h-media">
+    <h3 class="ghead"><span class="gno">4.1</span>媒体核对</h3>
+    <div class="voice">
+      <div class="vhead"><span class="vname">SamUpdater</span><span class="vtag">2026-11-12</span></div>
+      <p>确认更新服务器提供 31.0.0.81（1310081502，333.55 MB），并列出多机型。当时写稳定公网列表尚未贴说明、只能引用 beta 页两条。取数日该「尚无稳定说明」状态已被 Play / APKMirror 正式 What's new 覆盖。</p>
+    </div>
+    <div class="voice">
+      <div class="vhead"><span class="vname">SammyGuru</span><span class="vtag">2026-09-30 · beta 期实测</span></div>
+      <p>在 Tab S11 Ultra 验证 Split view：三点菜单、Mobile site 上方；蓝框标示当前栏。称 Z TriFold / Z Fold 8 未见未见入口。属社区实测，官方未写折叠屏结论，不并入核心洞察。</p>
+    </div>
+    <div class="voice">
+      <div class="vhead"><span class="vname">SamMobile</span><span class="vtag">2026-09-30</span></div>
+      <p>转述 changelog 两条；当时对 URL 跳标签「尚不完全清楚如何工作」。稳定版 About 长说明已补齐条件句，早期含糊转述不再用作能力边界。</p>
+    </div>
+  </div>
+
+  <div class="hl" id="h-users">
+    <h3 class="ghead"><span class="gno">4.2</span>用户原话</h3>
+    <div class="tip tip-w"><b>本轮未搜到：</b>针对 Split view 或 URL 栏跳已开标签的可核对用户原话。Play 近期评论多谈 Video Assistant / Smart Shopping，未点名 31 两条新能力；Reddit 关键词检索无命中 31.0.0.81 / Split view 帖。不编造评论。</div>
+  </div>
+</div></section>
+
+<footer>
+  <div class="fin"><i></i></div>
+  <div class="wrap">
+    <div class="disc">
+      <p class="disc-note">资料来源（均已打开原文核对）</p>
+      <p>Google Play Samsung Browser（com.sec.android.app.sbrowser，Updated Nov 11, 2026，What's new v31.0.0.81）· APKMirror Samsung Browser 31.0.0.81 release（Uploaded Nov 12, 2026）· SamUpdater「Samsung Browser 31 Stable Rolls Out」2026-11-12 · SammyGuru / SamMobile 2026-09-30 beta 期报道（仅媒体栏）· Galaxy Store Web 详情本轮无正文。任务版本：31.0.0.81；本轮未拆包（APKMirror Cloudflare）。取数日期 2026-11-30。内容仅供内部竞品规划参考，不代表三星官方立场。</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const bar=document.getElementById('progress');
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const p=(h.scrollTop)/(h.scrollHeight-h.clientHeight||1);
+  bar.style.width=(p*100)+'%';
+},{passive:true});
+</script>
 
 </body>
 </html>

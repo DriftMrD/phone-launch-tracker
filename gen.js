@@ -1196,6 +1196,10 @@ console.log('wrote', listPath);
 
 entries.forEach(e => {
   const p = path.join(OUT_DIR, e.id + '.html');
+  if (fs.existsSync(p) && fs.readFileSync(p, 'utf8').includes('insight-report')) {
+    console.log('keep insight report', p);
+    return;
+  }
   fs.writeFileSync(p, renderDetail(e), 'utf8');
   console.log('wrote', p);
 });
