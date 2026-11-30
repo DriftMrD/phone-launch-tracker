@@ -13,13 +13,13 @@ const svgExt = '<svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 
 const svgDoc = '<svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>';
 
 const brandMeta = {
-  samsung: { name: '三星', logo: 'images/logos/samsung.png', accent: 'var(--samsung)', order: 1 },
-  apple:   { name: '苹果', logo: 'images/logos/apple.png', accent: '#6366f1', order: 2 },
-  google:  { name: 'Google', logo: 'images/logos/google.png', accent: 'var(--google)', order: 3 },
-  xiaomi:  { name: '小米', logo: 'images/logos/xiaomi.png', accent: 'var(--xiaomi)', order: 4 },
-  oppo:    { name: 'OPPO', logo: 'images/logos/oppo.png', accent: 'var(--oppo)', order: 5 },
-  honor:   { name: '荣耀', logo: 'images/logos/honor.png', accent: 'var(--honor)', order: 6 },
-  vivo:    { name: 'vivo', logo: 'images/logos/vivo.png', accent: 'var(--vivo)', order: 7 },
+  samsung: { name: '三星', logo: 'images/logos/samsung.svg', accent: 'var(--samsung)', order: 1 },
+  apple:   { name: '苹果', logo: 'images/logos/apple.svg', accent: '#6366f1', order: 2 },
+  google:  { name: 'Google', logo: 'images/logos/google.svg', accent: 'var(--google)', order: 3 },
+  xiaomi:  { name: '小米', logo: 'images/logos/xiaomi.svg', accent: 'var(--xiaomi)', order: 4 },
+  oppo:    { name: 'OPPO', logo: 'images/logos/oppo.svg', accent: 'var(--oppo)', order: 5 },
+  honor:   { name: '荣耀', logo: 'images/logos/honor.svg', accent: 'var(--honor)', order: 6 },
+  vivo:    { name: 'vivo', logo: 'images/logos/vivo.svg', accent: 'var(--vivo)', order: 7 },
 };
 
 // verdict label -> tag class + banner class
@@ -961,7 +961,7 @@ function renderList() {
       </div>
       <h3>${e.title}</h3>
       <div class="card-meta">
-        <span>🧩 ${e.appType}</span>
+        <span>${e.appType}</span>
       </div>
       <div class="tags">
         <span class="tag ${vTag[e.verdict]}">${e.label}</span>
@@ -982,25 +982,29 @@ function renderList() {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>系统应用更新与利弊 · 海外功能级追踪 2026</title>
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/hub.css"><style>
+/* page-only extras */
+.card-meta span{font-size:12.5px;color:var(--ink-2)}
+</style>
 </head>
 <body>
 
 <nav class="section-switch">
-  <a href="index.html">📱 发布会追踪</a>
-  <a href="system-updates.html" class="active">🔍 系统更新日志</a>
-  <a href="app-features.html">📋 功能清单</a>
+  <a href="index.html">发布会追踪</a>
+  <a href="system-updates.html" class="active">系统更新日志</a>
+  <a href="app-features.html">功能清单</a>
 </nav>
 
 <section class="hero">
-  <div class="hero-badge"><span class="dot"></span>海外功能级深度追踪</div>
+  <div class="hero-inner"><div class="hero-badge"><span class="dot"></span>海外功能级深度追踪</div>
   <h1>系统应用<em>更新与利弊</em></h1>
-  <p class="hero-desc">⏱️ 按时间倒序 · 每个条目深挖一个具体功能：上线了什么 · 哪里好用 · 哪里不好用<br>来源：Reddit · Samsung Community · MacRumors · XDA · Tom’s Guide · 9to5 · Android Authority<br>要按「手机 × 录音机/文管/记事本…」对照，请看 <a href="app-features.html" style="color:var(--text);text-decoration:underline">系统应用功能清单</a> —— 发布会和这些更新日志都是同一部手机上的信息来源。</p>
+  <p class="hero-desc">按时间倒序追踪系统更新：上线了什么、好用在哪、吐槽在哪。详情进报告；机型对照见 <a href="app-features.html">功能清单</a>。</p>
   <div class="hero-stats">
     <div class="hero-stat"><div class="num">7</div><div class="label">品牌系统</div></div>
     <div class="hero-stat"><div class="num">${entries.filter(e=>e.status==='released').length}</div><div class="label">已发布 / 已分析</div></div>
     <div class="hero-stat"><div class="num">${entries.filter(e=>e.status==='upcoming').length}</div><div class="label">即将发布</div></div>
     <div class="hero-stat"><div class="num">${entries.length}</div><div class="label">份深度报告</div></div>
+  </div>
   </div>
 </section>
 
@@ -1073,9 +1077,9 @@ function renderDetail(e) {
 <body>
 
 <nav class="section-switch">
-  <a href="../index.html">📱 发布会追踪</a>
-  <a href="../system-updates.html" class="active">🔍 系统更新日志</a>
-  <a href="../app-features.html">📋 功能清单</a>
+  <a href="../index.html">发布会追踪</a>
+  <a href="../system-updates.html" class="active">系统更新日志</a>
+  <a href="../app-features.html">功能清单</a>
 </nav>
 
 <div class="detail-wrap">
