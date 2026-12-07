@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<!-- insight-report -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Photos 周度基线 · Video Maker / Tap to Share（2026-12-01 Android Drop）</title>
+<style>
+
+/* ══════════════════════════════════════════════
+   设计系统 · 取自 HarmonyOS 7 官网实测令牌
+   品牌绿 #1A73E8 / 毛玻璃 blur(20px) / 圆角 20-24px / 胶囊 100px
+   ══════════════════════════════════════════════ */
+:root{
+  --ink:#000000E6; --ink-2:#0009; --ink-3:#86868B; --ink-4:#B9B9BE;
+  --bg:#FFFFFF; --bg-soft:#F6F8FB; --bg-deep:#000000;
+  --line:rgba(0,0,0,.08); --line-2:rgba(0,0,0,.14);
+  --green:#1A73E8; --green-mid:#1557B0; --green-deep:#0D47A1;
+  --green-tint:rgba(26,115,232,.10); --green-tint-2:rgba(26,115,232,.16);
+  /* 纯正橙：用于「延伸思考」图标与其圆点。绿色直接用标题栏高亮那支 --green(#1A73E8) */
+  --orange:#FF7A00; --orange-tint:rgba(255,122,0,.16);
+  /* 圆点/图标底色：实色降到 80% 不透明度，压一压过亮 */
+  --green-soft:rgba(26,115,232,.75); --orange-soft:rgba(255,122,0,.7);
+  --r-l:24px; --r-m:20px; --r-s:14px; --r-pill:100px;
+  --shadow:0 1px 2px rgba(0,0,0,.04), 0 12px 40px -18px rgba(0,0,0,.22);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;scroll-padding-top:96px;}
+body{
+  font-family:"HarmonyOS Sans SC","HarmonyOS Sans",-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.85;
+  -webkit-font-smoothing:antialiased;font-size:16px;letter-spacing:.005em;
+}
+::selection{background:var(--green);color:#fff;}
+img,video{display:block;max-width:100%;}
+.wrap{max-width:1120px;margin:0 auto;padding:0 40px;}
+@media(max-width:640px){.wrap{padding:0 22px;}}
+
+#progress{position:fixed;top:0;left:0;height:2px;background:var(--green);width:0;z-index:300;transition:width .1s linear;}
+
+/* ── 标题栏：毛玻璃 ── */
+.nav{position:sticky;top:0;z-index:200;
+  background:rgba(255,255,255,.68);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid rgba(0,0,0,.06);}
+.nav-inner{max-width:1120px;margin:0 auto;padding:0 40px;height:62px;display:flex;align-items:center;gap:6px;}
+@media(max-width:640px){.nav-inner{padding:0 22px;gap:2px;}.brand{margin-right:12px;}
+  .nav-links{min-width:0;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;}
+  .nav-links::-webkit-scrollbar{display:none;}
+  .nav-links>a,.has-sub>a{padding:8px 10px;font-size:12.5px;}}
+.brand{text-decoration:none;font-weight:800;font-size:14.5px;letter-spacing:-.01em;color:var(--ink);margin-right:auto;white-space:nowrap;}
+.brand i{font-style:normal;color:var(--green-mid);}
+.nav-links{display:flex;align-items:center;gap:2px;}
+.nav-links>a,.has-sub>a{display:flex;align-items:center;gap:5px;
+  color:var(--ink-2);text-decoration:none;font-size:13.5px;font-weight:600;
+  padding:8px 15px;border-radius:var(--r-pill);transition:all .22s var(--ease);white-space:nowrap;}
+.nav-links>a:hover,.has-sub:hover>a{background:var(--green);color:#FFFFFF;}
+.nav-links>a.on,.has-sub>a.on{background:var(--green);color:#FFFFFF;}
+.has-sub{position:relative;}
+.has-sub>a .chev{width:8px;height:8px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;
+  transform:rotate(45deg) translateY(-1px);transition:transform .25s var(--ease);opacity:.5;}
+.has-sub:hover>a .chev{transform:rotate(225deg) translateY(-1px);}
+/* 悬停展开的子菜单 */
+.sub{position:absolute;top:calc(100% + 10px);left:50%;
+  transform:translateX(-50%) translateY(-8px) scale(.97);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:all .26s var(--ease);
+  background:rgba(255,255,255,.82);
+  -webkit-backdrop-filter:saturate(180%) blur(24px);
+  backdrop-filter:saturate(180%) blur(24px);
+  border:1px solid rgba(255,255,255,.7);border-radius:var(--r-m);
+  box-shadow:var(--shadow);padding:8px;min-width:196px;}
+.sub::before{content:"";position:absolute;top:-12px;left:0;right:0;height:12px;}
+.has-sub:hover .sub{opacity:1;visibility:visible;pointer-events:auto;
+  transform:translateX(-50%) translateY(0) scale(1);}
+/* 靠右侧的父项（如「舆情反馈」）：子菜单改为右对齐，窄窗口下也不会顶出视口 */
+.has-sub.sub-end>.sub{left:auto;right:0;transform:translateY(-8px) scale(.97);}
+.has-sub.sub-end:hover>.sub{transform:translateY(0) scale(1);}
+.sub a{display:block;padding:10px 16px;border-radius:var(--r-s);color:var(--ink-2);
+  text-decoration:none;font-size:13.5px;font-weight:600;transition:all .18s;}
+.sub a:hover{background:rgba(0,0,0,.05);color:var(--ink);}
+.sub a.on{color:var(--green-deep);background:var(--green-tint);}
+
+/* ── 题记 ── */
+.hero{background:radial-gradient(78% 76% at 50% 26%, #0B1F3A 0%, #050B16 68%);color:#fff;
+  padding:92px 0 76px;position:relative;overflow:hidden;}
+.hero-tag{display:inline-block;background:var(--green);color:#FFFFFF;
+  font-size:11.5px;font-weight:800;letter-spacing:1.8px;
+  padding:7px 16px;border-radius:var(--r-pill);margin-bottom:30px;}
+.hero h1{font-size:clamp(32px,5.4vw,62px);font-weight:800;letter-spacing:-2.6px;
+  color:#fff;line-height:1.12;margin:0 0 18px;}
+.hero-sub{font-size:clamp(17px,2.4vw,26px);font-weight:400;letter-spacing:-.3px;
+  color:rgba(255,255,255,.7);margin:0;}
+
+/* ── 章节 ── */
+section{padding:77px 0 39px;border-bottom:1px solid var(--line);}
+section.sec-soft{background:var(--bg-soft);}
+section.sec-dark{background:#000;color:rgba(255,255,255,.8);border-bottom:none;}
+
+
+
+.sec-head h2{font-size:clamp(30px,4.2vw,46px);font-weight:800;letter-spacing:-1.6px;color:var(--ink);line-height:1.2;}
+.sec-head .lead{font-size:16px;color:var(--ink-3);margin-top:14px;max-width:720px;text-wrap:pretty;}
+section.sec-dark .sec-head h2{color:#fff;}
+section.sec-dark .sec-head .lead{color:rgba(255,255,255,.5);}
+
+/* ── 核心洞察高亮块 ── */
+.core{background:var(--green-tint);border-radius:var(--r-l);padding:46px 50px 48px;}
+@media(max-width:640px){.core{padding:34px 26px 36px;}}
+.core h2{font-size:clamp(26px,3.6vw,38px);font-weight:800;letter-spacing:-1.4px;
+  color:var(--ink);line-height:1.25;margin:6px 0 26px;}
+.core-list{list-style:none;margin:0;padding:0;}
+.core-list li{position:relative;padding-left:30px;margin-bottom:20px;
+  font-size:15.5px;line-height:2;color:var(--ink-2);}
+.core-list li:last-child{margin-bottom:0;}
+.core-list li::before{content:"";position:absolute;left:0;top:13px;
+  width:9px;height:9px;border-radius:50%;background:var(--green);}
+.core-list li b{color:var(--ink);font-weight:800;}
+
+/* ── 两条主线（备用） ── */
+.axis-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:0 0 60px;}
+@media(max-width:860px){.axis-grid{grid-template-columns:1fr;}}
+.axis{border-radius:var(--r-l);padding:40px 42px 36px;background:var(--bg-soft);position:relative;overflow:hidden;}
+.axis::after{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;
+  background:radial-gradient(circle, var(--green-tint-2) 0%, transparent 68%);}
+.axis-dark{background:#000;color:rgba(255,255,255,.76);}
+.axis-dark::after{background:radial-gradient(circle, rgba(26,115,232,.2) 0%, transparent 68%);}
+.axis-no{font-size:11.5px;font-weight:800;letter-spacing:2.6px;color:var(--green-mid);margin-bottom:12px;}
+.axis h3{font-size:clamp(34px,4.6vw,50px);font-weight:800;letter-spacing:-2px;color:var(--ink);margin-bottom:18px;line-height:1.08;position:relative;}
+.axis-dark h3{color:#fff;}
+.axis p{font-size:14.5px;line-height:1.95;margin-bottom:22px;position:relative;}
+.axis-chain{padding-top:20px;border-top:1px solid var(--line-2);font-size:13px;line-height:2.15;color:var(--ink-2);position:relative;}
+.axis-dark .axis-chain{border-top-color:rgba(255,255,255,.16);color:rgba(255,255,255,.6);}
+.axis-chain span{display:block;}
+.axis-chain span b{color:var(--green-deep);font-weight:700;}
+.axis-dark .axis-chain span b{color:var(--green);}
+
+/* ── 亮点分组 ── */
+.hgroup{padding-top:46px;}
+.hgroup:first-of-type{padding-top:0;}
+
+
+
+
+
+
+/* ── 总结卡（官网风格：软底 + 大圆角，无竖线）── */
+
+
+
+
+
+
+
+
+
+/* ── 亮点 ── */
+
+.hl:first-of-type{border-top:none;padding-top:0;}
+
+
+
+
+.hl>p{font-size:14.8px;line-height:2;margin:14px 0;}
+.hl .off b{color:var(--ink-2);font-weight:700;}
+
+/* ── 原话背书 ── */
+/* ── 数据 ── */
+/* 警告：不要自创组件。
+   用户明确否掉过在核心洞察顶部加一条四格大数字条（100+ / 1000+ / …），原话是「凑数的数字直接干掉」。
+   数据写进洞察条目的句子里（要点前置，别堆三连数字枚举），需要并排时用升级一览的表。
+   加任何参考实现里没有的 class 之前，先 grep 这个文件确认它是否真的存在。 */
+
+/* ── 媒体 ── */
+figure{margin:0;}
+
+
+.mgrid{display:grid;gap:26px;margin:30px 0;}
+.mgrid.c2{grid-template-columns:1fr 1fr;}
+/* 2×2 四图（比例各异的卡片）：c2 里只要有竖版就会被 .mgrid.c2:has() 改成 flex 横排，
+   要严格两列得用 quad，并且选择器带 div. 提权（:has 的权重是 0,3,1） */
+div.mgrid.c2.quad{display:grid;grid-template-columns:1fr 1fr;gap:26px 24px;justify-items:center;}
+div.mgrid.c2.quad > figure{width:100%;max-width:520px;justify-self:center;}
+@media(max-width:640px){
+  div.mgrid.c2.quad{grid-template-columns:1fr;}
+  div.mgrid.c2.quad > figure{max-width:100%;}
+}
+/* 中文里夹型号对（「HyperOS 3 与 HyperOS 4」）时包一层，避免 balance 把它劈开 */
+.nw{white-space:nowrap;}
+.mgrid.c3{grid-template-columns:repeat(3,1fr);}
+@media(max-width:760px){.mgrid.c2,.mgrid.c3{grid-template-columns:1fr;}}
+.fig-media{border-radius:var(--r-m);overflow:hidden;background:transparent;line-height:0;}
+/* 圆角处漏黑边：容器底是深色、子元素是白底图/SVG 时，抗锯齿会在四角透出一道深色。
+   给子元素同半径 + 容器底改成透明，只在有 video 时保留深色底（避免首帧白闪）。 */
+.fig-media:has(video){background:transparent;}
+
+
+
+.fig-media img,.fig-media video{width:100%;height:100%;object-fit:contain;}
+/* 视频不要自己加圆角：容器已 overflow:hidden，视频圆角会与裁剪路径产生抗锯齿缝，
+   在深色区看起来就是一道黑边。视频靠 scale 溢出到裁剪边界即可。 */
+.fig-media img{border-radius:inherit;}
+figure.narrow{max-width:520px;margin-left:auto;margin-right:auto;}
+
+/* ── 引用 ── */
+
+.vts{display:inline-block;font-family:"SF Mono",Menlo,monospace;font-size:11px;font-weight:700;
+  color:var(--green-deep);background:var(--green-tint);border-radius:6px;padding:2px 8px;margin-left:8px;white-space:nowrap;}
+
+/* ── 表格 ── */
+.tbl-wrap{overflow-x:auto;margin:28px 0;}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:680px;}
+th{text-align:left;font-weight:800;color:var(--ink);padding:14px;font-size:12.5px;letter-spacing:.4px;
+  border-bottom:2px solid var(--ink);white-space:nowrap;background:transparent;}
+td{padding:15px 14px;border-bottom:1px solid var(--line);color:var(--ink-2);vertical-align:top;line-height:1.8;}
+td.k{font-weight:700;color:var(--ink);}
+
+/* ── 升级一览表：表头与首列居中，单元格内容上下居中 ── */
+#c3 table th{text-align:center;}
+#c3 table td{vertical-align:middle;}
+#c3 table td.k{text-align:center;}
+
+/* ── 提示 ── */
+.tip{border-radius:var(--r-m);padding:24px 28px;margin:28px 0;font-size:14.5px;line-height:1.95;max-width:940px;}
+.tip-w{background:#FFF7EC;color:#7A4A00;}
+.tip-w b{color:#8F5600;}
+.tip-g{background:var(--green-tint);color:var(--green-deep);}
+.tip-g b{color:var(--green-deep);}
+
+footer{padding:0 0 68px;background:#000;color:rgba(255,255,255,.42);font-size:12.5px;line-height:1.95;}
+footer b{color:rgba(255,255,255,.8);}
+/* 正文与免责之间的收尾线（无线中文字），并让免责块在「线—页底」之间上下居中 */
+.fin{display:flex;padding:0 0 69px;}
+.fin i{flex:1;height:1px;background:rgba(255,255,255,.14);}
+/* 免责文案居中，句号处不再强制断行 */
+.disc{text-align:center;max-width:820px;margin:0 auto;}
+.disc-note{text-align:center;margin-bottom:10px;color:rgba(255,255,255,.62);font-weight:600;}
+
+/* ── 深色章节内部 ── */
+section.sec-dark .vts{color:#7DFFB0;background:rgba(26,115,232,.18);}
+section.sec-dark table th{color:#fff;border-bottom-color:rgba(255,255,255,.5);}
+section.sec-dark table td{color:rgba(255,255,255,.74);border-bottom-color:rgba(255,255,255,.1);}
+section.sec-dark table td.k{color:#fff;}
+section.sec-dark .pq{color:rgba(255,255,255,.9);}
+section.sec-dark .tip-w{background:rgba(255,255,255,.06);color:rgba(255,255,255,.8);}
+section.sec-dark .tip-w b{color:#fff;}
+section.sec-dark .tip-g{background:rgba(26,115,232,.12);color:rgba(255,255,255,.86);}
+section.sec-dark .tip-g b{color:var(--green);}
+section.sec-dark .voice{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);}
+
+.voice{border:1px solid var(--line);border-radius:var(--r-m);padding:30px 32px 28px;margin:22px 0;background:var(--bg);}
+.vhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px;}
+.vname{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.3px;}
+section.sec-dark .vname{color:#fff;}
+.vtag{font-size:12.5px;color:var(--ink-3);}
+.voice p{font-size:14.5px;line-height:1.95;}
+/* ── 4.1 每条评价下方的完整视频（与短切片一样参与滚动自动播放）── */
+.voice .vfull{margin:26px 0 0;}
+.voice .vfull .fig-media{border-radius:var(--r-s);background:#0A0D12;}
+.voice .vfull figcaption{margin-top:10px;}
+
+
+/* ── 层级序号：一律在标题上方，无横线 ── */
+
+
+
+
+
+
+/* ── 亮点标题：绿序号在上，绿色副文案跟在标题后不换行 ── */
+
+
+
+.hl-w{display:inline-block;white-space:nowrap;margin-left:14px;vertical-align:3px;
+  font-size:13px;font-weight:700;color:var(--green-deep);background:var(--green-tint);
+  border-radius:var(--r-pill);padding:4px 13px;letter-spacing:0;}
+
+/* ── 总结块：洞察总结 + 延伸思考 ── */
+
+
+
+
+
+
+
+
+
+
+/* ── 分组标题与洞察卡片：保持亲密距离 ── */
+
+
+
+/* ── 策略示意（两栏对照）── */
+.diagram{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:28px 0;max-width:920px;}
+@media(max-width:760px){.diagram{grid-template-columns:1fr;}}
+.dpanel{background:#fff;border-radius:var(--r-m);padding:20px 22px 14px;}
+.dpanel-hl{background:var(--green-tint);box-shadow:inset 0 0 0 1.5px rgba(0,197,85,.34);}
+section:not(.sec-soft) .dpanel{background:var(--bg-soft);}
+.dtitle{font-size:12.5px;font-weight:800;letter-spacing:.06em;color:var(--ink-3);margin-bottom:12px;}
+.dpanel-hl .dtitle{color:var(--green-deep);}
+.dsvg{width:100%;height:auto;display:block;}
+.dtxt{font-size:13px;font-weight:700;fill:#8A908D;}
+.dtxt2{font-size:13px;font-weight:800;fill:#0D47A1;}
+.dsub{font-size:12.5px;font-weight:600;fill:#A3A8A6;}
+.dsub2{font-size:12.5px;font-weight:700;fill:#00894A;}
+
+
+/* ── 同排媒体按真实比例分配宽度：高度一致、无黑边 ── */
+
+
+
+
+
+/* ── 同排媒体按真实比例分配宽度：高度一致，且框与内容同比（无黑边）── */
+.fig-media{aspect-ratio:var(--ar,1.78);}
+.mgrid.fit{display:flex;gap:24px;align-items:flex-start;margin:30px 0;}
+@media(max-width:760px){.mgrid.fit{flex-direction:column;}}
+.mgrid.fit > figure{flex-grow:var(--ar,1.78);flex-shrink:1;flex-basis:0;min-width:0;}
+/* 竖向媒体窄屏单列时居中：flex 交叉轴不拉伸，figure 会被 figcaption 宽度牵着走并贴左 */
+@media(max-width:760px){
+  .mgrid > figure[style*="--ar:0.4"]{width:min(100%,236px);justify-self:center;margin-left:auto;margin-right:auto;}
+  .mgrid.fit{align-items:center;}
+  .mgrid.fit > figure:not([style*="--ar:0.4"]){width:100%;}
+}
+
+
+/* ── 一级标题：镂空数字与标题同排 ── */
+.sec-head{display:block;margin-bottom:31px;}
+.sec-ttl{min-width:0;}
+@media(max-width:640px){.sec-head{margin-bottom:36px;}}
+
+/* ── 二 / 三级标题：序号同排、同字号、同色 ── */
+.ghead{display:block;}
+.gno{font:inherit;color:inherit;margin-right:12px;font-variant-numeric:tabular-nums;}
+.hl-h{display:block;}
+.hl-n{font:inherit;color:inherit;margin-right:12px;font-variant-numeric:tabular-nums;}
+
+/* ── 三级亮点的分割线为虚线 ── */
+.hl{margin:31px 0;padding-top:34px;border-top:1px dashed var(--line-2);}
+.hl:first-of-type{border-top:none;padding-top:0;}
+
+/* ── 标题本体样式（序号与标题同字号同色，所以序号用 font:inherit）── */
+h3.ghead{font-size:clamp(24px,3.2vw,34px);font-weight:800;letter-spacing:-1.2px;color:var(--ink);line-height:1.3;}
+h4.hl-h{font-size:clamp(19px,2.3vw,23px);font-weight:800;letter-spacing:-.7px;color:var(--ink);line-height:1.5;}
+section.sec-dark h3.ghead,
+section.sec-dark h4.hl-h{color:#fff;}
+
+/* ── 媒体框内的内联 SVG（架构图）── */
+.fig-media svg{width:100%;height:100%;display:block;border-radius:inherit;}
+/* 视频微微放大，避免圆角处露出底色细缝 */
+.fig-media video{transform:scale(1.012);transform-origin:center;}
+/* ── 架构图文字 ── */
+
+
+
+
+
+
+
+/* ── 架构图文字 ── */
+.dh{font-size:17px;font-weight:800;fill:#14181A;letter-spacing:-.2px;}
+.dtag{font-size:12px;font-weight:700;fill:#B0B6B3;}
+.dtag2{font-size:11px;font-weight:700;fill:#1A73E8;}
+.dc{font-size:13.5px;font-weight:600;fill:#7C858A;}
+.dk{font-size:15px;font-weight:800;fill:#0D47A1;}
+.dk2{font-size:12.5px;font-weight:700;fill:#1557B0;}
+.dd{font-size:12.5px;font-weight:600;fill:#86868B;}
+.dg{font-size:12px;font-weight:700;fill:#1A73E8;}
+
+/* ── 洞察卡片：白底、无内部分割线、编号圆点上下居中 ── */
+.sum{background:#FFFFFF;border:1px solid var(--line);border-radius:var(--r-m);
+  padding:34px 38px 36px;margin:26px 0;}
+@media(max-width:640px){.sum{padding:26px 22px 28px;}}
+
+.sum ol{list-style:none;counter-reset:sumitem;margin:0;padding:0;}
+
+.sum ol li:last-child{margin-bottom:0;}
+
+
+
+/* ── 洞察卡片 ── */
+.sum-h{font-size:16.5px;font-weight:800;letter-spacing:.01em;color:var(--ink);margin:0 0 20px;
+  display:flex;align-items:center;gap:12px;}
+/* 洞察总结 / 延伸思考 前的图标：挂在伪元素上，纯装饰。
+   放在 DOM 外，既不会被编辑器改到，也不会随保存写回源码。 */
+.sum-h::before{content:"";flex:0 0 auto;width:17px;height:17px;
+  background-repeat:no-repeat;background-position:center;background-size:17px 17px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1.25 1.25 21.5 21.5' fill='none' stroke='%2300DF60' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.2'/%3E%3Ccircle cx='12' cy='12' r='4.6'/%3E%3Ccircle cx='12' cy='12' r='1.6' fill='%2300DF60' stroke='none'/%3E%3C/svg%3E");}
+/* 卡片里第二个小标题固定是「延伸思考」：与上文留安全距离，图标换灯泡、圆点换橙色。
+   圆点跟着自己所属的小标题走——洞察总结一组保持绿色，延伸思考一组才是橙色。 */
+.sum .sum-h:not(:first-child){margin-top:36px;}
+.sum .sum-h:not(:first-child)+ol li::before{background:var(--orange-soft);color:#FFFFFF;}
+.sum .sum-h:not(:first-child)::before{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1.25 -0.2 21.5 21.5' fill='none' stroke='%23FF7A00' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 13.6c.2-1.1.7-1.8 1.5-2.6 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 7.5c0 1.3.5 2.6 1.5 3.5.8.8 1.3 1.5 1.5 2.6'/%3E%3Cpath d='M9 16.6h6'/%3E%3Cpath d='M10 19.9h4'/%3E%3C/svg%3E");}
+/* 条目用「块级 + 绝对定位圆点」，不用 flex：
+   flex 会把 <b>标签：</b> 与后面的正文拆成两个子项，一旦标签没被包进同一个 span
+   （比如粘贴进来的内容），正文就被挤成独立一列，换行位置也跟着错位。
+   块级流里无论怎么拆，都按同一段文字连续排版。 */
+.sum ol li{position:relative;padding-left:29px;margin-bottom:11px;
+  font-size:14.5px;line-height:1.9;color:var(--ink);}
+.sum ol li:last-child{margin-bottom:0;}
+.sum ol li::before{counter-increment:sumitem;content:counter(sumitem);
+  position:absolute;left:0;top:5px;
+  width:17px;height:17px;border-radius:50%;background:var(--green-soft);color:#FFFFFF;
+  font-size:10.5px;font-weight:600;display:flex;align-items:center;justify-content:center;
+  line-height:1;}
+.sum ol li b{color:var(--ink);font-weight:800;white-space:nowrap;}
+
+/* ── 一级标题序号：SVG 描边镂空数字（-webkit-text-stroke 在高分屏会把「2」画坏）──
+   数字改用等宽数字字体 Tahoma：0–9 前进宽度一致，且各字形墨迹宽度也基本一致
+   （01 的墨迹右缘 77.59 / 04 的 80.19，差 2.6 单位），01–04 看起来同宽、间隙也一致。
+   macOS 的 Menlo / Monaco 零点带斜杠、Menlo 点状零，都不能用；Tahoma 零点干净。
+   Tahoma 64px 墨迹：asc 47.47 / desc 0.97 → 高 48.44；最宽 04 的 right 80.19、left −2.44 → 墨迹宽 82.63。
+   viewBox = 墨迹框四周各留 3 单位给描边 → 88.63 × 54.44。
+   含描边的可视化高 48.44 + 2.5 = 50.94，令 50.94s = 标题墨迹 42.87 → s = 0.8416。
+   盒高 54.44s = 45.81px = 0.996em；盒底低于基线 4.78 + 1.75s = 6.25px = 0.136em。
+   间隙：盒宽 74.6px ≈ 两个数字，右留白仅 2.5px，故 margin-right .52em 时
+   墨迹右缘到标题的空白 ≈ 26–29px，约一个数字宽度。
+   序号文本 letter-spacing 必须归零——h2 的 -1.6px 会让「04」两个字贴在一起。 */
+.sec-num{display:inline-block;height:.996em;vertical-align:-.136em;margin-right:.52em;}
+.svgnum{font-size:64px;font-weight:800;fill:none;stroke:var(--green);stroke-width:2.5;letter-spacing:0;
+  font-variant-numeric:tabular-nums;
+  font-family:Tahoma,Verdana,-apple-system,"PingFang SC",Arial,sans-serif;}
+
+/* ── 媒体说明：一行、居中、与素材对齐 ── */
+figcaption{font-size:12.5px;color:var(--ink-3);margin-top:12px;line-height:1.6;text-align:center;}
+
+/* ── 引用：去竖线，左上右下双引号，斜体 ── */
+
+
+
+
+/* ── 引用：绿色竖线，线高与文案等高，文案斜体 ── */
+.pq{position:relative;margin:26px 0;padding:0 0 0 22px;border-left:none;
+  font-size:15.5px;font-style:italic;color:var(--ink);line-height:2;}
+/* 上下各让出半个行距，竖线高度 = 文案墨迹高度（单行 = 1em，多行随行数增长） */
+.pq::before{content:"";position:absolute;left:0;top:.5em;bottom:.5em;width:2px;
+  border-radius:1px;background:var(--green);}
+
+/* ══════════════════════════════════════════════
+   编辑模式（浮标注入，不参与写回）
+   ══════════════════════════════════════════════ */
+/* ── 静态快照警告（编辑不会写回时显示） ── */
+#snap-warn{position:fixed;left:0;right:0;top:0;z-index:500;display:none;
+  background:#B3261E;color:#fff;font-size:13.5px;line-height:1.7;font-weight:600;
+  padding:11px 22px;text-align:center;box-shadow:0 2px 14px rgba(0,0,0,.28);}
+#snap-warn.on{display:block;}
+#snap-warn b{font-weight:800;}
+#snap-warn code{font-family:"SF Mono",Menlo,monospace;font-size:12.5px;
+  background:rgba(255,255,255,.18);padding:2px 7px;border-radius:5px;margin:0 3px;}
+#snap-warn .x{position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  cursor:pointer;font-size:17px;opacity:.75;padding:2px 8px;}
+#snap-warn .x:hover{opacity:1;}
+body.snap-warned{padding-top:52px;}
+
+/* ── 草稿恢复条（有未保存草稿时出现） ── */
+/* 位置放在导航栏（62px）下方，避免压住菜单 */
+#draft-bar{position:fixed;left:50%;top:74px;transform:translate(-50%,-160%);z-index:520;
+  display:flex;align-items:center;gap:10px;max-width:min(92vw,760px);
+  background:#1F2937;color:#fff;font-size:13px;font-weight:600;line-height:1.6;
+  padding:10px 14px 10px 18px;border-radius:14px;
+  box-shadow:0 10px 30px -12px rgba(0,0,0,.62);transition:transform .28s var(--ease);}
+#draft-bar.on{transform:translate(-50%,0);}
+#draft-bar .txt{flex:1;min-width:0;}
+#draft-bar button{font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;
+  border:none;border-radius:100px;padding:6px 14px;transition:background .16s;}
+#draft-bar #draft-restore{background:var(--green);color:#fff;}
+#draft-bar #draft-restore:hover{background:var(--green-mid);}
+#draft-bar #draft-drop{background:rgba(255,255,255,.14);color:rgba(255,255,255,.85);}
+#draft-bar #draft-drop:hover{background:rgba(255,255,255,.24);}
+body.snap-warned #draft-bar{top:126px;transform:translate(-50%,-160%);}
+body.snap-warned #draft-bar.on{transform:translate(-50%,0);}
+@media(max-width:640px){#draft-bar{font-size:12px;padding:9px 10px 9px 13px;gap:7px;}
+  #draft-bar button{padding:5px 11px;font-size:12px;}}
+
+#ed-ui{position:fixed;right:26px;bottom:26px;z-index:400;display:flex;gap:10px;align-items:center;}
+#ed-ui button{font-family:inherit;font-size:13.5px;font-weight:700;letter-spacing:.01em;cursor:pointer;
+  border:none;border-radius:100px;padding:12px 24px;background:#fff;color:var(--ink);
+  box-shadow:0 2px 10px rgba(0,0,0,.16),0 14px 36px -14px rgba(0,0,0,.5);
+  transition:transform .18s var(--ease),box-shadow .18s var(--ease),background .18s;}
+#ed-ui button:hover{transform:translateY(-1px);}
+#ed-ui button.primary{background:var(--green);color:#fff;}
+#ed-ui button#ed-bold{font-weight:800;padding:12px 17px;}
+#ed-ui button#ed-bold.on{background:#111;color:#fff;}
+#ed-ui button[hidden]{display:none;}
+#ed-hint{position:fixed;left:26px;bottom:26px;z-index:400;max-width:400px;
+  background:rgba(18,20,19,.93);color:rgba(255,255,255,.9);font-size:12.5px;line-height:1.75;
+  padding:12px 16px;border-radius:14px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}
+#ed-hint b{color:var(--green);font-weight:700;}
+#ed-hint[hidden]{display:none;}
+#ed-toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,12px);z-index:410;
+  background:rgba(18,20,19,.94);color:#fff;font-size:13.5px;font-weight:600;
+  padding:12px 22px;border-radius:100px;opacity:0;pointer-events:none;max-width:80vw;
+  transition:opacity .22s var(--ease),transform .22s var(--ease);}
+#ed-toast.on{opacity:1;transform:translate(-50%,0);}
+#ed-toast.bad{background:#B3261E;}
+html.editing [data-eid]{cursor:text;}
+html.editing [data-eid]:hover{outline:1px dashed rgba(26,115,232,.55);outline-offset:3px;border-radius:3px;}
+html.editing [data-eid][contenteditable="true"]{outline:2px solid var(--green);outline-offset:4px;
+  border-radius:3px;background:rgba(26,115,232,.07);}
+html.editing li[data-eid]{position:relative;}
+/* 删除按钮不能放在 contenteditable 的条目内部：Chromium 会把输入的文字塞进紧邻的
+   按钮文本节点，保存时随按钮一起被清理掉。改为放在条目外、紧跟条目做绝对定位。 */
+html.editing ol[data-sid]{position:relative;}
+.ed-del{position:absolute;right:-30px;top:0;width:20px;height:20px;padding:0;border:none;
+  border-radius:50%;background:rgba(0,0,0,.30);color:#fff;font-size:0;line-height:0;
+  display:flex;align-items:center;justify-content:center;box-sizing:border-box;
+  font-family:-apple-system,"PingFang SC",system-ui,sans-serif;
+  cursor:pointer;opacity:0;transition:opacity .16s;}
+.ed-del svg{display:block;}
+.ed-del.on,.ed-del:hover,.ed-del:focus{opacity:1;}
+.ed-del:hover{background:#B3261E;}
+@media(max-width:640px){
+  #ed-ui{right:16px;bottom:16px;}#ed-hint{display:none;}
+  #ed-ui button{padding:10px 18px;font-size:12.5px;}
+}
+
+/* ══════════════════════════════════════════════════════
+   移动端 / 平板适配
+   断点：≤760 平板竖及以下（对照表转堆叠卡片）、≤640 手机
+   桌面（>1024）与平板横（768–1024）保持原排版不变
+   ══════════════════════════════════════════════════════ */
+
+/* ── ≤760：两张对照表不再横向滚动，改为逐条堆叠 ── */
+@media(max-width:760px){
+  .tbl-wrap{overflow-x:visible;margin:22px 0;}
+  table{min-width:0;}
+  table,thead,tbody,tr,th,td{display:block;width:auto;}
+  thead{display:none;}
+  tr{border-bottom:1px solid var(--line);padding:16px 0;}
+  tr:first-child{padding-top:0;}
+  tr:last-child{border-bottom:none;padding-bottom:0;}
+  td{border-bottom:none;padding:0;text-align:left!important;}
+  /* 升级一览：维度当小标题，两代各带一个标签 */
+  #c3 td.k{font-size:15.5px;font-weight:800;color:var(--ink);margin-bottom:2px;}
+  #c3 td:nth-child(2),#c3 td:nth-child(3){margin-top:12px;line-height:1.85;}
+  #c3 td:nth-child(2)::before,#c3 td:nth-child(3)::before{
+    display:block;font-size:11.5px;font-weight:700;letter-spacing:.03em;
+    color:var(--ink-3);margin:0 0 4px;}
+  #c3 td:nth-child(2)::before{content:"ColorOS 17 首发相册";}
+  #c3 td:nth-child(3)::before{content:"本轮十一月包";}
+  /* 用户评价：赞数与出处并成一行元信息，评论正文另起一行 */
+  #c4 tr{border-bottom-color:rgba(255,255,255,.12);display:flex;flex-wrap:wrap;gap:4px 10px;}
+  #c4 td{flex:0 0 auto;}
+  #c4 td:nth-child(1){order:1;font-weight:800;color:var(--green);}
+  #c4 td:nth-child(3){order:1;font-size:12.5px;color:var(--ink-3);align-self:center;}
+  #c4 td:nth-child(2){order:2;flex:1 0 100%;line-height:1.9;}
+}
+
+/* ── ≤640：手机 ── */
+@media(max-width:640px){
+  /* 竖向留白整体收一档：大间距多收、小间距少收，保持分组的呼吸感，
+     但不再让节与节之间空出近两屏高度（原 96+96=192px 的死白） */
+  /* 与桌面同一逻辑：把缝挪到本节一侧，使「灰底→h2」= 「导语→2.1」 */
+  section{padding:70px 0 42px;}
+  .sec-head{margin-bottom:22px;}
+  .hgroup{padding-top:30px;}
+  .hl{margin:28px 0;padding-top:20px;}
+  .sum{margin:20px 0;}
+  .voice{margin:16px 0;}
+  .mgrid{margin:22px 0;gap:18px;}
+  .pq{margin:20px 0;}
+  .tbl-wrap{margin:18px 0;}
+  .sum-h{margin-bottom:14px;}
+  .sum .sum-h:not(:first-child){margin-top:26px;}
+  .voice .vfull{margin-top:20px;}
+  .hero{padding-bottom:52px;}
+  /* 小标题副文案：放得下就同排，放不下自然换行 */
+  .hl-w{display:inline-block;margin:6px 0 0 10px;white-space:normal;vertical-align:2px;max-width:100%;}
+  /* 卡片与引用块的内边距收一档 */
+  .voice{padding:22px 20px 20px;border-radius:14px;}
+  .hl{margin:40px 0;padding-top:26px;}
+  .hgroup{padding-top:48px;}
+  .fig-media{border-radius:14px;}
+  .stat,.step{padding:20px;}
+  /* 顶部大标题：字距收紧会在小字号下糊在一起，放开一点 */
+  .hero h1{letter-spacing:-1.2px;}
+  .hero-sub{letter-spacing:0;}
+  /* 表格字号略降，行紧凑些 */
+  table{font-size:13.5px;}
+  th,td{padding:12px;}
+  /* 页脚：免责块在「收尾线—页底」之间上下居中 */
+  footer{padding-bottom:56px;}
+  .fin{padding:0 0 56px;}
+}
+
+/* ── 中英文切换 ── */
+.lang-btn{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  min-width:44px;height:28px;padding:0 11px;border:1px solid var(--line);border-radius:999px;
+  background:transparent;color:var(--ink-3);font:inherit;font-size:12.5px;font-weight:700;letter-spacing:.02em;
+  cursor:pointer;transition:color .18s var(--ease),border-color .18s var(--ease);}
+.lang-btn:hover{color:var(--ink);border-color:var(--ink-3);}
+.lang-btn:focus{outline:none;}
+.lang-btn:focus-visible{outline:2px solid var(--green);outline-offset:2px;}
+html.editing .lang-btn{display:none;}
+@media(max-width:640px){.lang-btn{min-width:42px;height:26px;padding:0 10px;font-size:12px;}}
+
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<nav class="nav"><div class="nav-inner">
+  <a class="brand" href="../system-updates.html">Google Photos <i>周度基线</i></a>
+  <div class="nav-links">
+    <a href="#c1" class="on">01 核心洞察</a>
+    <a href="#c2">02 功能细节</a>
+    <a href="#c3">03 基线变化</a>
+    <a href="#c4">04 用户原话</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="hero-tag">WEEKLY BASELINE · 2026.12.07</div>
+  <h1>Google Photos 周度基线</h1>
+  <p class="hero-sub">December Android Drop · Video Maker 全球上线 + Photos 内 Tap to Share · 2026-12-01</p>
+</div></header>
+
+<section id="c0" class="sec-soft"><div class="wrap">
+  <div class="tip tip-w"><b>本轮缺料：</b>无上一版 Google Photos 竞品洞察基线（第一份快照）。任务以 Android Drop 功能发布为锚点，官方页未给出独立 Photos versionName。APKMirror 可见最新 Google Photos <b>8.3.0.1035852144</b>，Playwright 打开被 Cloudflare「Just a moment…」拦截，本轮未拆包。搜过：uploads/?appcategory=google-photos、google-photos-8-3-0-1035852144-release。</div>
+  <div class="tip tip-g"><b>范围一句：</b>周度基线，聚焦 2026-12-01 December Android Drop 里与 Google Photos 直接相关的两条：Video Maker（Create 入口 / 模板 / 配乐节拍剪辑）与 Photos 内 Tap to Share。不扩写同 Drop 的 Android Auto、Ask Family Link、Family Hub、ASL、3D emoji。</div>
+</div></section>
+
+<section id="c1"><div class="wrap">
+  <div class="sec-head"><div class="sec-ttl"><h2><svg class="sec-num" viewBox="-5.44 -50.47 88.63 54.44" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><text class="svgnum" x="0" y="0">01</text></svg>核心洞察</h2></div></div>
+  <div class="core">
+    <h2>相册把「成片」和「当面递照片」做成全球默认动作</h2>
+    <ul class="core-list">
+      <li><b>这一版改了什么：</b>Video Maker 从区域能力收成全球可用；用户在 Create 里选模板与配乐，系统按拍子自动切。Tap to share 从 Pixel 系扩到小米 / OPPO / Motorola 等机型，并写明可在 Google Photos 打开图片后直接碰一碰发送。</li>
+      <li><b>改到什么程度：</b>成片路径落在模板 + 节拍匹配 + 换歌即时重对拍；当面分享把相册从分享菜单里的一项抬到 NFC 碰一碰的系统级动作，代价是 Android 17+、NFC / 蓝牙 / Wi-Fi，以及机型白名单。</li>
+      <li><b>值不值得跟：</b>成片值得跟：入口收进 Create、模板预绑滤镜字体音乐、拍子对切，是相册留存与社交外溢的主路径。碰一碰分享值得跟策略、慎跟硬件：没有跨品牌 NFC 互操作与系统 Quick Share 协同，单独做相册内「碰一碰」会空转。</li>
+    </ul>
+  </div>
+  <div class="sum">
+    <div class="sum-h">洞察总结</div>
+    <ol>
+      <li><b>成片：</b>Create → Video maker；模板起步或自选素材；Help me select 可用搜索词与人物 / 地点 / 时间建议；保存前可改 clips、music、text；Memories 亦可 Edit 重排与换歌。</li>
+      <li><b>条件：</b>android.com 要求账号、网络、素材已备份；旧设备可能无法创建；配乐仅限个人非商业用途。</li>
+      <li><b>当面分享：</b>Photos 内打开图 → 与另一台兼容机重叠机顶至发光；机型表与系统帮助一致；Work Profile 不可用；默认开，可在 Settings → Google → Quick Share 关。</li>
+    </ol>
+    <div class="sum-h">延伸思考</div>
+    <ol>
+      <li>自研相册若做「一键成片」，优先把模板、配乐、节拍对切收进同一 Create 面；换歌即时重切是用户愿意迭代成片的关键反馈。</li>
+      <li>当面分享应先问清系统层 Quick Share / NFC 是否已通，再决定相册是否只做「打开即待分享」的深链，避免相册独自维护机型白名单。</li>
+    </ol>
+  </div>
+</div></section>
+
+<section id="c2" class="sec-soft"><div class="wrap">
+  <div class="sec-head"><div class="sec-ttl"><h2><svg class="sec-num" viewBox="-5.44 -50.47 88.63 54.44" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><text class="svgnum" x="0" y="0">02</text></svg>功能细节</h2><p class="lead">只写核对通过的路径与限制。</p></div></div>
+
+  <div id="h-vm" class="hgroup">
+  <h3 class="ghead"><span class="gno">2.1</span>Video Maker</h3>
+  <div class="sum">
+    <div class="sum-h">洞察总结：</div>
+    <ol>
+      <li><b>全球上线：</b>Drop 稿写明 Google Photos video maker is now available globally；流程是选时刻 → 选模板 → 选配乐 → 自动剪并按拍子切。</li>
+      <li><b>Create 主入口：</b>底栏 Create → Video maker；也可在网格多选后 Create → Video maker；Memories 观看中可 Edit。</li>
+      <li><b>模板与拍子：</b>模板预带 music / text / beat-matching；换歌会立刻按新节奏调整。</li>
+    </ol>
+    <div class="sum-h">延伸思考：</div>
+    <ol>
+      <li>帮助页把「模板起步」与「Select content」拆成两条，说明 Google 同时服务「给灵感」和「我已有素材」两类用户；对标时两条入口都要有，不能只做其中一条。</li>
+    </ol>
+  </div>
+
+  <div class="hl">
+    <h4 class="hl-h"><span class="hl-n">2.1.1</span>全球可用与成片流程<span class="hl-w">模板 · 配乐 · 节拍对切</span></h4>
+    <p><b>能力：</b>把日常片段收成可分享成片。用户选喜欢的时刻、挑模板、选配乐后，Photos 自动拼接，并把每一次剪切对齐节拍。<br>
+    <b>路径：</b>Android Drop 功能条与 Photos 专稿均指向同一能力；专稿补充 Create 页签入口。<br>
+    <b>限制：</b>android.com 脚注：兼容设备、Google Photos、Google 账号、网络；输入照片 / 视频须已备份；效果因设备而异；页面注明序列经缩短与模拟。</p>
+    <div class="mgrid c2">
+      <figure style="--ar:1.7778">
+        <div class="fig-media"><video src="../images/google-photos-dec-drop/视频/video_maker_drop.mp4" poster="../images/google-photos-dec-drop/封面/video_maker_drop.jpg" controls playsinline preload="metadata"></video></div>
+        <figcaption>Video Maker：选片段、模板与配乐后自动成片</figcaption>
+      </figure>
+      <figure style="--ar:1.0000">
+        <div class="fig-media"><video src="../images/google-photos-dec-drop/视频/video_maker_feature.mp4" poster="../images/google-photos-dec-drop/封面/video_maker_feature.webp" controls muted loop playsinline preload="metadata"></video></div>
+        <figcaption>成片流程：模板与节拍对齐</figcaption>
+      </figure>
+    </div>
+    <div class="mgrid c2">
+      <figure style="--ar:1.0000">
+        <div class="fig-media"><img src="../images/google-photos-dec-drop/图片/video_maker_still_hi.webp" alt="Opening video maker in Google Photos"></div>
+        <figcaption>打开 Video maker 的设备静帧</figcaption>
+      </figure>
+      <figure style="--ar:1.7778">
+        <div class="fig-media"><img src="../images/google-photos-dec-drop/图片/video_maker_social.png" alt="Google Photos Video Maker 官方分享图"></div>
+        <figcaption>Photos 专稿社交分享图</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="hl">
+    <h4 class="hl-h"><span class="hl-n">2.1.2</span>Create 入口与素材选择<span class="hl-w">模板起步 · Help me select</span></h4>
+    <p><b>能力：</b>Create 页签集中创作工具。Video maker 可先浏览不同主题 / 叙事模板（预带音乐、文字与拍子匹配），点 Use template 后再选素材；也可顶部 Select content，用搜索词或 Who / Where / When 建议辅助挑选，再 Create video。<br>
+    <b>路径：</b>Google Photos → 底部 Create → Video maker。网格多选照片 / 视频后亦可 Create → Video maker。<br>
+    <b>细节：</b>专稿写可用自然语言描述想做的视频，让 Photos 找相关图片与视频。帮助页提示旧设备可能无法创建；找不到建议人物 / 时间时可 Add person 或 Date range。<br>
+    <b>未搜到：</b>全球各区域模板目录是否完全一致；最低机型内存 / Android 版本在帮助页仅写「older device」而未给具体数字（android.com 对另一能力 AI video presets 写了 3 GB+ / Android 8+，但那不是本条 Video Maker）。</p>
+    <div class="mgrid fit">
+      <figure style="--ar:1.6132">
+        <div class="fig-media"><video src="../images/google-photos-dec-drop/视频/video_maker_sizzle.mp4" poster="../images/google-photos-dec-drop/封面/video_maker_sizzle.jpg" controls playsinline preload="metadata"></video></div>
+        <figcaption>Video Maker：日常片段收成可分享成片</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="hl">
+    <h4 class="hl-h"><span class="hl-n">2.1.3</span>编辑、配乐与 Memories<span class="hl-w">换歌即时重对拍</span></h4>
+    <p><b>能力：</b>预览阶段可改 clips、music、text。专稿写换歌后会立刻按新节奏调整。帮助页编辑项含 Aspect ratio、Adjust、Effects、Add Music（可改 Section / Volume / Change / Remove）、Add text、Add photos &amp; videos、拖拽重排与移除片段。<br>
+    <b>Memories：</b>观看自动浮现的记忆时点 Edit，可重排、改标题、换歌。<br>
+    <b>限制：</b>导入本机音乐需给 Photos 音乐与音频权限；随片音乐仅限个人非商业用途。删除库内原片不会自动删已保存成片，打开 Video maker 编辑器时才会把已删素材移出时间线。<br>
+    <b>未搜到：</b>节拍检测对无鼓点人声曲目的表现；模板是否允许完全去掉配乐后仍保留对切逻辑。</p>
+  </div>
+  </div>
+
+  <div id="h-tap" class="hgroup">
+  <h3 class="ghead"><span class="gno">2.2</span>Photos 内 Tap to Share</h3>
+  <div class="sum">
+    <div class="sum-h">洞察总结：</div>
+    <ol>
+      <li><b>相册深链：</b>Drop 稿写明可从 Google Photos 拉起一张图，直接与另一台手机碰一碰发送。</li>
+      <li><b>机型扩圈：</b>Pixel 6+ 之外新增小米 17 / 18 Pro 系、OPPO Find X10 系、Motorola Signature 27；Samsung 标 coming soon。</li>
+      <li><b>系统条件：</b>Android 17+；蓝牙、Wi-Fi、NFC；最新 Photos 与 Google 账号；Work Profile 不可用。</li>
+    </ol>
+    <div class="sum-h">延伸思考：</div>
+    <ol>
+      <li>对传音机型规划，关键在于能否进入 Google 的 Tap to share 支持列表，并与系统 Quick Share 开关同一套设置页。</li>
+    </ol>
+  </div>
+
+  <div class="hl">
+    <h4 class="hl-h"><span class="hl-n">2.2.1</span>从 Photos 碰一碰发送<span class="hl-w">打开图片即可分享</span></h4>
+    <p><b>能力：</b>两台兼容 Android 手机重叠机顶（屏幕朝上、对用户可见），保持接触直至发光，即可发送照片、视频、联系人等；无需翻分享菜单找人、也无需等待配对。Drop 起可在 Google Photos 打开图片后直接碰。<br>
+    <b>路径（系统帮助）：</b>打开内容 → Share，或在 Quick Share 页选好内容 → 重叠机顶至发光 → 对端接受。取消则分开两机。收到的内容在系统 Files → Downloads → Quick Share。<br>
+    <b>限制：</b>android.com：Requires Android 17+；Bluetooth、Wi-Fi、NFC 开启；体验因设备 / 市场 / 厂商而异；Photos 能力需最新 App 与 Google Account。帮助页：Work Profile 内应用不可用；默认开启，托管账号除外；可在 Settings → Google → Quick Share 关闭。</p>
+    <div class="mgrid c2">
+      <figure style="--ar:1.7778">
+        <div class="fig-media"><video src="../images/google-photos-dec-drop/视频/tap_to_share_drop.mp4" poster="../images/google-photos-dec-drop/封面/tap_to_share_drop.jpg" controls playsinline preload="metadata"></video></div>
+        <figcaption>Tap to share：两机重叠机顶即可发送</figcaption>
+      </figure>
+      <figure style="--ar:1.0000">
+        <div class="fig-media"><video src="../images/google-photos-dec-drop/视频/tap_to_share_feature.mp4" poster="../images/google-photos-dec-drop/封面/tap_to_share_feature.webp" controls muted loop playsinline preload="metadata"></video></div>
+        <figcaption>碰一碰：从相册把照片递给另一台手机</figcaption>
+      </figure>
+    </div>
+    <div class="mgrid c2">
+      <figure style="--ar:1.0000">
+        <div class="fig-media"><img src="../images/google-photos-dec-drop/图片/tap_to_share_still_hi.webp" alt="Selecting an image in Google Photos for tap to share"></div>
+        <figcaption>在 Google Photos 选中图片待分享</figcaption>
+      </figure>
+      <figure style="--ar:1.0000">
+        <div class="fig-media"><video src="../images/google-photos-dec-drop/视频/tap_to_share_qs.mp4" poster="../images/google-photos-dec-drop/封面/tap_to_share_qs.webp" controls muted loop playsinline preload="metadata"></video></div>
+        <figcaption>Quick Share：附近设备碰一碰发送</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="hl">
+    <h4 class="hl-h"><span class="hl-n">2.2.2</span>支持机型与排障<span class="hl-w">白名单 · NFC</span></h4>
+    <p><b>机型（帮助页列表）：</b>Pixel 6 及更新机型；Xiaomi 18 Pro &amp; Pro Max、17 &amp; 17 Ultra；Oppo Find X10 &amp; X10 Pro；Motorola Signature 27。Drop 稿另写 Samsung support coming soon，并链到支持设备总表。<br>
+    <b>排障：</b>帮助页建议加大屏幕重叠、去掉厚壳、尝试背靠背、确认 NFC 开、核对机型 NFC 天线位置。<br>
+    <b>未搜到：</b>传音品牌机型是否已出现在官方支持总表（本轮未点开总表逐型核对）；Photos 内「打开图即碰」与系统 Share 菜单发起是否在埋点上区分。</p>
+  </div>
+  </div>
+
+  <div id="h-pkg" class="hgroup">
+  <h3 class="ghead"><span class="gno">2.3</span>包内核对</h3>
+  <div class="hl">
+    <h4 class="hl-h"><span class="hl-n">2.3.1</span>本轮未拆包<span class="hl-w">APKMirror Cloudflare</span></h4>
+    <p>任务锚点是 2026-12-01 Android Drop 功能发布，不是某一 Photos versionName。APKMirror 站上可见 Google Photos <b>8.3.0.1035852144</b> 等近版；Playwright 打开 release 页停留在 Cloudflare 验证，未能下载 APK，故包内预埋列统一标「未拆」。已搜页面：apkmirror uploads Google Photos、google-photos-8-3-0-1035852144-release。</p>
+  </div>
+  </div>
+</div></section>
+
+<section id="c3"><div class="wrap">
+  <div class="sec-head"><div class="sec-ttl"><h2><svg class="sec-num" viewBox="-5.44 -50.47 88.63 54.44" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><text class="svgnum" x="0" y="0">03</text></svg>基线变化</h2><p class="lead">本机无上一版 Google Photos 洞察快照；下表相对 Drop 前公开口径的增量。</p></div></div>
+  <div class="tip tip-w"><b>第一份竞品洞察快照。</b>目录 <code>~/Documents/竞品洞察基线/Google_Photos/</code> 下无更早 versionName。「对外宣传」按 12/1 官方稿核对；「包内预埋」因未拆包整列标未拆。</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>维度</th><th>上一基线 / Drop 前对照</th><th>本轮 12/1（对外）</th><th>包内预埋</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="k">Video Maker 覆盖</td>
+          <td>无同范围基线；专稿前未以「全球」口径写入本目录</td>
+          <td>available globally；Create → Video maker；模板 + 节拍对切</td>
+          <td>未拆</td>
+        </tr>
+        <tr>
+          <td class="k">成片编辑</td>
+          <td>—</td>
+          <td>换歌即时重对拍；Memories 可 Edit；帮助页列齐 clips / music / text / effects</td>
+          <td>未拆</td>
+        </tr>
+        <tr>
+          <td class="k">Tap to share × Photos</td>
+          <td>8 月起 Pixel 6+ 有 Tap to share（媒体回顾）；Photos 内入口未进本目录</td>
+          <td>Photos 内打开图可碰；机型扩至小米 / OPPO / Motorola；Samsung soon</td>
+          <td>未拆</td>
+        </tr>
+        <tr>
+          <td class="k">版本锚点</td>
+          <td>—</td>
+          <td>Android Drop 2026-12-01；无官方 Photos versionName</td>
+          <td>站上可见 Photos 8.3.0.1035852144，未下载</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<section id="c4" class="sec-dark"><div class="wrap">
+  <div class="sec-head"><div class="sec-ttl"><h2><svg class="sec-num" viewBox="-5.44 -50.47 88.63 54.44" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><text class="svgnum" x="0" y="0">04</text></svg>用户原话</h2><p class="lead">本轮没有核对过出处的终端用户原话。</p></div></div>
+  <div class="tip tip-w"><b>说明：</b>材料以 Google 官方博客、android.com Drop / Quick Share 页与支持文档为主。9to5Google 等媒体仅作发现线索，未把其评论句写入结论。未做 Reddit / Play 商店评论抽样核对，故不收入用户原话表。</div>
+</div></section>
+
+<div class="fin" style="background:#000;"><i></i></div>
+<footer><div class="wrap">
+  <div class="disc">
+    <div class="disc-note">出处与取数说明</div>
+    <p><b>官方稿：</b><a href="https://blog.google/products-and-platforms/platforms/android/android-drop-december-2026/">December Android Drop 2026-12-01</a>；<a href="https://blog.google/products-and-platforms/products/photos/google-photos-video-maker/">Google Photos Video Maker 专稿</a>。<br>
+    <b>功能页 / 帮助：</b><a href="https://www.android.com/new-features-on-android/">android.com new features</a>；<a href="https://www.android.com/new-features-on-android/featured/">featured</a>；<a href="https://www.android.com/quick-share/with-android/">Quick Share</a>；<a href="https://support.google.com/photos/answer/6128862?co=GENIE.Platform%3DAndroid&amp;hl=en">Photos 创作帮助</a>；<a href="https://support.google.com/android/answer/17161144?hl=en">Tap to share 帮助</a>。<br>
+    <b>媒体线索（未当结论）：</b>9to5Google 2026-12-01 Drop 报道。<br>
+    <b>本地素材：</b>报告旁 <code>../images/google-photos-dec-drop/</code>。<br>
+    <b>包：</b>APKMirror Google Photos 8.3.0.1035852144 页面可见；Cloudflare 拦截下载，未拆包。<br>
+    仅收录核对通过的说法；未写明的机型总表细目与模板区域差异标「未搜到」。</p>
+  </div>
+</div></footer>
+
+<script>
+(() => {
+  const bar = document.getElementById('progress');
+  const links = [...document.querySelectorAll('.nav-links > a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const onScroll = () => {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    let cur = secs[0];
+    for (const s of secs) if (s.getBoundingClientRect().top <= 120) cur = s;
+    links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur.id));
+  };
+  addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+
+</body>
+</html>

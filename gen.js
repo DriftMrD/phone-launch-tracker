@@ -333,24 +333,25 @@ const entries = [
     id: 'google-play-system', status: 'released', brand: 'google',
     title: 'Google Play System · 月度更新公开',
     appType: '系统级 · 月度公开', aiNote: '',
-    date: '每月发布 · 11月更新 (11/23 v26.46)',
+    date: '每月发布 · 11/30 v26.47（本轮）· Wallet NFC A/B/F',
     verdict: 'good', label: '好评主导',
-    gist: '唯一每月公开系统级 Release Notes 的厂商；11/23 Play services v26.46 / Store v54.2：Quick Share YouTube 预览、Wallet CVV 自动填充、Play Achievements',
+    gist: '唯一每月公开系统级 Release Notes 的厂商；11/30 Play services v26.47：Wallet NFC A/B/F（QUICPay / iD）发卡增强；网页预交付 onboarding；v26.48 有版本无 RN',
     tags: [{t:'系统级',c:'tag-app'},{t:'月度公开',c:'tag-month'}],
     pros: [
       '唯一月度公开：Play services / Play Store / 系统服务 Release Notes 全公开，可按版本追踪',
       '透明可追踪：官方支持页 + 9to5Google 每月整理',
-      '【11月 v26.46】Quick Share：接收 YouTube 链接前展示 URI 预览（Phone）',
-      '【11月 v26.46】Wallet：屏锁认证后可在卡片验证屏自动填充已存 CVV/CVC；印度 Google Pay You 页可访问 passes / ID cards',
-      '【11月 Store v54.2】Play Settings 应用级年龄范围分享控制；Play Achievements 跨 Play 追踪游戏里程碑；Auto 商店导航与 Apps/Games 主页精简'
+      '【11/30 v26.47】Wallet：发卡（provision）加强 NFC 卡类型 A/B 与 F，举例 QUICPay / iD（日本非接触支付品牌）',
+      '【11/30 v26.47】Utilities：可通过网页完成预交付 onboarding；Account Management 稳定性修复',
+      '【11月 v26.46】Quick Share YouTube URI 预览；Wallet CVV/CVC 自动填充；Play Achievements 等仍可对照'
     ],
     cons: [
       '非独立 App 更新：属系统底层，用户感知弱；功能出现在 changelog 不代表已广泛可用',
-      '碎片化：实际落地因机型/OEM/地区而异；官方未写清 CVV 自动填充覆盖哪些 App/网站',
-      '本轮洞察未拆包、无核对过的用户原话；AICore / WebView 同周更新偏开发者向'
+      '碎片化：实际落地因机型/OEM/地区而异；网页 onboarding 官方未写清入口与适用范围',
+      '本轮洞察未拆包、无核对过的用户原话；v26.48 已出但 RN 功能说明未搜到'
     ],
     quotes: [],
     monthly: [
+      { ver:'Play Services v26.47', date:'2026-11-30', note:'🎉 Wallet NFC A/B/F（QUICPay / iD）发卡增强；Utilities 网页预交付 onboarding；Account Management 稳定性；Developer Services Location & Context。v26.48 有版本号、RN 未搜到。来源：Google System Services Release Notes / 洞察周度基线' },
       { ver:'Play Services v26.46 + Store v54.2', date:'2026-11-23', note:'🎉 Quick Share YouTube URI 预览；Wallet CVV/CVC 屏锁后自动填充；Google Pay India You 页卡券/证件；Play Settings 年龄范围应用级控制；Play Achievements；Auto 商店导航/主页。同周 AICore v26.11.12（11-25）、WebView v159（11-18）。来源：Google System Services Release Notes / 9to5Google' },
       { ver:'Play Services v26.45 + Store v54.1', date:'2026-11-16', note:'账号存储清理进度与大文件滑动审阅；手表可用手机 GNSS 户外定位省电；Store 表盘沉浸预览、无结果时推荐相关 App、Pixel Fold 虚拟手柄' },
       { ver:'Play Services v26.31', date:'2026-08-10', note:'Wear OS 运动路线精度提升（服务端处理原始定位数据）+ 账号管理开发者新功能；Play Store v52.7：大屏可从 Top Charts 直接打开应用详情页；Android AICore 音频流/效率/诊断优化' },
@@ -358,8 +359,8 @@ const entries = [
     ],
     links: [
       { label:'Google System Release Notes', url:'https://support.google.com/product-documentation/answer/14343500?hl=en' },
-      { label:'Nov 2026 Notes (9to5Google)', url:'https://9to5google.com/2026/11/23/november-2026-google-system-updates/' },
-      { label:'August 2026 Notes (AA)', url:'https://www.androidauthority.com/wear-os-workout-routes-google-play-services-update-3696760/' }
+      { label:'Nov 30 Notes (9to5Google)', url:'https://9to5google.com/2026/11/30/november-2026-google-system-updates/' },
+      { label:'Nov 23 Notes (9to5Google)', url:'https://9to5google.com/2026/11/23/november-2026-google-system-updates/' }
     ]
   },
   {
@@ -922,6 +923,34 @@ const entries = [
       { label:'Beebom · Nov features', url:'https://gadgets.beebom.com/news/coloros-17-november-2026-update-features-eligible-devices' },
       { label:'Husham · 17.0.1.201', url:'https://www.husham.com/oppo-find-x10-pro-max-coloros-17-0-1-201-update/' }
     ]
+
+  },
+  {
+    id: 'google-photos', status: 'released', brand: 'google',
+    title: 'Google Photos · Video Maker / Tap to Share（December Android Drop）',
+    appType: '相册 · Photos', aiNote: '',
+    date: '2026-12-01 December Android Drop',
+    verdict: 'good', label: '实用增量',
+    gist: 'Video Maker 全球可用：Create 选模板与配乐，按拍子自动剪；Photos 内可直接 Tap to Share 碰一碰发图',
+    tags: [{t:'相册',c:'tag-app'},{t:'Video Maker',c:'tag-ai'},{t:'Tap to Share',c:'tag-app'},{t:'月更追踪',c:'tag-month'}],
+    pros: [
+      'Video Maker 全球上线：Create → Video maker，选时刻/模板/配乐后自动节拍剪辑',
+      'Photos 内 Tap to Share：打开图片即可与兼容机碰一碰发送，无需翻分享菜单',
+      '官方稿与功能页有演示视频/静帧，路径与限制写清（Android 17+、蓝牙/Wi-Fi/NFC、Work Profile 不可用）'
+    ],
+    cons: [
+      '官方未给出独立 Photos versionName；APKMirror 8.3.0 页被 Cloudflare 拦截，本轮未拆包',
+      'Tap to share 机型名单仍在扩展（小米/OPPO/Motorola 等），厂商未进表则不可用',
+      '无核对过的终端用户原话（信息缺口，不编造）'
+    ],
+    quotes: [],
+    monthly: [
+      { ver:'December Android Drop · Photos', date:'2026-12-01', note:'🎉 Video Maker 全球；Photos 内 Tap to Share。来源：Google Android Drop / Photos Video Maker 专稿' }
+    ],
+    links: [
+      { label:'December Android Drop', url:'https://blog.google/products-and-platforms/platforms/android/android-drop-december-2026/' },
+      { label:'Photos Video Maker', url:'https://blog.google/products-and-platforms/products/photos/google-photos-video-maker/' }
+    ]
   }
 ];
 
@@ -937,7 +966,7 @@ const DATE_MAP = {
   'apple-calendar': '2026-03',
   'apple-ios266': '2026-07-28',
   'google-recorder': '2025-07',
-  'google-play-system': '2026-11',
+  'google-play-system': '2026-11-30',
   'xiaomi-hyperos3': '2026-11',
   'xiaomi-gallery': '2026-07',
   'oppo-coloros16': '2026-08',
@@ -949,7 +978,8 @@ const DATE_MAP = {
   'samsung-gallery': '2026-11',
   'oppo-coloros17': '2026-11',
   'samsung-browser': '2026-11',
-  'oppo-photos': '2026-11'
+  'oppo-photos': '2026-11',
+  'google-photos': '2026-12-01'
 };
 entries.forEach(e => { e.sortDate = DATE_MAP[e.id] || '2025-01'; });
 

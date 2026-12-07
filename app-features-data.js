@@ -1223,5 +1223,31 @@ FEATURES: [
   source: { kind: 'update', label: '系统更新 · ColorOS 17', href: 'updates/oppo-coloros17.html', url: 'https://m.toutiao.com/article/7708430119357923883' }
 }
 
+,
+{
+  name: 'Google Photos：Video Maker 全球节拍成片',
+  product: 'gallery',
+  brands: ['google'],
+  desc: 'December Android Drop（2026-12-01）：Google Photos Create → Video maker 全球可用。选时刻、模板与配乐后，系统按拍子自动剪辑；可从网格多选素材再进入。需 Google 账号与网络，输入素材须已备份。',
+  note: '「给模板灵感」和「我已有素材」两条入口都要有。自有相册做一键成片时，默认显示预估成片效果并记住上次模板/配乐，比只丢一个导出按钮更完整。',
+  source: { kind: 'update', label: '系统更新 · Google Photos', href: 'updates/google-photos.html', url: 'https://blog.google/products-and-platforms/products/photos/google-photos-video-maker/' }
+},
+{
+  name: 'Google Photos：相册内 Tap to Share 碰一碰发图',
+  product: 'gallery',
+  brands: ['google'],
+  desc: '在 Google Photos 打开图片后，可与兼容 Android 机重叠机顶直接发送，无需翻分享菜单。需 Android 17+、蓝牙/Wi-Fi/NFC；Work Profile 不可用；名单含小米/OPPO/Motorola 等并持续扩展。',
+  note: '当面分享的关键是进厂商支持列表，并与系统 Quick Share 开关同一设置页。自有快传若做相册深链，应写清机型条件与托管账号限制。',
+  source: { kind: 'update', label: '系统更新 · Google Photos', href: 'updates/google-photos.html', url: 'https://blog.google/products-and-platforms/platforms/android/android-drop-december-2026/' }
+},
+{
+  name: 'Google Play System：Wallet NFC A/B/F（QUICPay / iD）',
+  product: 'labs',
+  brands: ['google'],
+  desc: 'Play services v26.47（2026-11-30）：Wallet 发卡加强 NFC 卡类型 A/B 与 F，举例 QUICPay 与 iD（日本非接触支付）。同批含网页预交付 onboarding 与账号管理稳定性；v26.48 有版本号但 RN 未公开功能说明。',
+  note: '支付能力藏在 Play 服务更新里时，changelog 要用地区语言写清「能加哪类卡」。自有钱包若做交通/e-Money，发卡流程图和活跃卡切换要成对交付。',
+  source: { kind: 'update', label: '系统更新 · Google Play System', href: 'updates/google-play-system.html', url: 'https://support.google.com/product-documentation/answer/14343500?hl=en' }
+}
+
 ]
 };

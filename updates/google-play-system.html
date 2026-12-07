@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Google Play System 周度基线 · Play services v26.46 / Play Store v54.2</title>
+<title>Google Play System 周度基线 · Play services v26.47</title>
 <style>
 /* ══════════════════════════════════════════════
    设计系统 · 取自 HarmonyOS 7 官网实测令牌
@@ -538,8 +538,8 @@ html.editing ol[data-sid]{position:relative;}
   #c3 td:nth-child(2)::before,#c3 td:nth-child(3)::before{
     display:block;font-size:11.5px;font-weight:700;letter-spacing:.03em;
     color:var(--ink-3);margin:0 0 4px;}
-  #c3 td:nth-child(2)::before{content:"站点 8 月条目";}
-  #c3 td:nth-child(3)::before{content:"本轮 11 月";}
+  #c3 td:nth-child(2)::before{content:"上一基线 26.46";}
+  #c3 td:nth-child(3)::before{content:"本轮 26.47";}
   /* 用户评价：赞数与出处并成一行元信息，评论正文另起一行 */
   #c4 tr{border-bottom-color:rgba(255,255,255,.12);display:flex;flex-wrap:wrap;gap:4px 10px;}
   #c4 td{flex:0 0 auto;}
@@ -597,6 +597,7 @@ html.editing .lang-btn{display:none;}
 @media(max-width:640px){.lang-btn{min-width:42px;height:26px;padding:0 10px;font-size:12px;}}
 </style>
 </head>
+
 <body>
 
 <div id="progress"></div>
@@ -611,163 +612,180 @@ html.editing .lang-btn{display:none;}
 </div></nav>
 
 <header class="hero"><div class="wrap">
-  <div class="hero-tag">WEEKLY BASELINE · 2026.11.30</div>
+  <div class="hero-tag">WEEKLY BASELINE · 2026.12.07</div>
   <h1>Google Play System 周度基线</h1>
-  <p class="hero-sub">Play services v26.46 · Play Store v54.2 · 2026-11-23</p>
+  <p class="hero-sub">Play services v26.47 · 2026-11-30 · 相对 26.46 增量</p>
 </div></header>
 
 <section id="c0" class="sec-soft"><div class="wrap">
-  <div class="tip tip-w"><b>本轮缺料：</b>无上一版同范围竞品洞察基线（第一份快照）。官方 Release Notes 页无功能配图，本轮不嵌图。APKMirror 有 Play services 26.46.32 与 Play Store 54.2.12，但 Cloudflare 拦截下载（curl 403「Just a moment…」），本轮未拆包。已搜页面：google-play-services-26-46-32-release、com.android.vending 54.2 搜索结果。</div>
-  <div class="tip tip-g"><b>范围一句：</b>周度基线，只看 Google 系统级月度更新中用户可感知条目：Play services v26.46、Play Store v54.2；同周附带核对 AICore v26.11.12 与 WebView v159。与站点既有 google-play-system（停在 2026-08）做增量对照。不编造未写明的落地机型或地区。</div>
+  <div class="tip tip-w"><b>本轮缺料：</b>System Services Release Notes 页无模块视觉材料。Account Management 稳定性、Utilities「网页预交付 onboarding」、Developer Services Location &amp; Context 三条，在 RN、System services 说明与更新路径帮助页、wallet.google、日本 Wallet 加卡帮助页均未找到该模块专属官方视觉材料。Wallet NFC A/B/F（QUICPay / iD）视觉材料来自 QUICPay 官方 Android 设定页与 wallet.google。Google Help 频道 ID Pass 成片因 YouTube 403 未能本地落盘（且 ID Pass ≠ RN 中的日本支付品牌 iD）。APKMirror 可见 google-play-services-26-47-30-release，Cloudflare 拦截下载，本轮未拆包。v26.48 版本已出（约 12/3），官方 RN 未搜到功能说明，不编造。</div>
+  <div class="tip tip-g"><b>范围一句：</b>周度基线，竞品 Google Play services / Google System Services，版本 v26.47（2026-11-30）。只写官方 RN 面向终端用户的条目：Account Management 稳定性、Utilities 网页预交付 onboarding、Wallet NFC A/B/F（如 QUICPay / iD）、Developer Services Location &amp; Context。对照上一份本机基线 26.46。</div>
 </div></section>
 
 <section id="c1"><div class="wrap">
   <div class="sec-head"><div class="sec-ttl"><h2><svg class="sec-num" viewBox="-5.44 -50.47 88.63 54.44" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><text class="svgnum" x="0" y="0">01</text></svg>核心洞察</h2></div></div>
   <div class="core">
-    <h2>11 月下旬这一刀，落在「分享前确认、支付少敲一次、年龄按 App 控」</h2>
+    <h2>11-30 这一刀，用户侧几乎只剩「卡怎么加进 Wallet」</h2>
     <ul class="core-list">
-      <li><b>用户能摸到的三条：</b>Quick Share 收 YouTube 链接前先出预览；Wallet 在屏锁认证后自动填 CVV/CVC；Play 设置里按应用管年龄范围分享，并新增跨 Play 的 Play Achievements。</li>
-      <li><b>跟不跟：</b>年龄范围分享是监管与隐私能力，和 11 月初的年龄范围查询 API 成对；CVV 自动填充是支付摩擦下降，官方没写覆盖哪些校验屏，规划时不能当「全站免输」。Quick Share 预览是分享链路的信任补丁，值低成本对标。</li>
-      <li><b>交付现实：</b>条目进了 Release Notes 不等于全量到机。官方写明部分能力可能实验性、仅部分用户；媒体同述分批推送。站点八月条目只到 Wear 路线精度与大屏 Top Charts，本轮相对那一截是一整段支付 / 隐私 / 游戏成就增量。</li>
+      <li><b>能摸到的一条：</b>Wallet 发卡（provision）加强 NFC 卡类型 A/B 与 F，举例写到 QUICPay 和 ID。结合日本 Wallet 帮助页，这里的 ID 是日本非接触支付品牌 iD，不是 Google Wallet 的数字证件 ID Pass。</li>
+      <li><b>半透明的一条：</b>Utilities 允许多「预交付 onboarding」走网页完成。官方只给这一句，媒体也写明未展开对象设备或流程；不能当成通用换机引导。</li>
+      <li><b>跟不跟：</b>NFC A/B/F 补强是支付底座能力，对日本等 FeliCa / 特定卡类型市场有意义；稳定性与 Location &amp; Context 开发者项对终端规划优先级低。条目进 RN 不等于到机，分批推送依旧成立。</li>
     </ul>
   </div>
   <div class="sum">
     <div class="sum-h">洞察总结</div>
     <ol>
-      <li><b>支付：</b>CVV/CVC 自动填充把「掏实体卡对码」收成屏锁一次认证，便利明确，边界未公开；印度 Google Pay 的 You 页接入卡券与证件，是唯一写明地区的 Wallet 条目。</li>
-      <li><b>隐私：</b>年龄范围从「开发者可查」推进到「用户在 Play Settings 按 App 管分享」，和 Family Link 侧年龄分享能力同向；法定强制地区不能靠手动关掉。</li>
-      <li><b>游戏与互联：</b>Play Achievements 把里程碑拉到 Play 层；Quick Share 对 YouTube URI 先预览再接受，补的是误收链接。</li>
+      <li><b>支付：</b>v26.47 相对 26.46 的 CVV 自动填充与印度 You 页，这一刀转向「更多卡类型能被成功发卡」，点名 QUICPay / iD 这类 NFC A/B/F 场景。</li>
+      <li><b>交付路径：</b>预交付 onboarding 网页化，可能服务新机到货前配置，但官方未写品牌、入口 URL 或是否限 Pixel。</li>
+      <li><b>非用户面：</b>Account Management 只写稳定性；Location &amp; Context 明确面向 Google 与第三方开发者。</li>
     </ol>
     <div class="sum-h">延伸思考</div>
     <ol>
-      <li>自研若做近场分享，优先补「接收前内容预览」，比堆传输速度更能降误触与钓鱼感。</li>
-      <li>年龄与支付两条都依赖服务端开关与地区策略；Release Notes 只能当能力清单，不能当覆盖承诺。</li>
+      <li>自研钱包若要对日本或同类卡组织，优先核对发卡链路对 Type F / FeliCa 类卡的兼容。</li>
+      <li>「预交付网页 onboarding」值得单开一页跟踪：一旦出现 Pixel / Fi 落地页，才有可写的路径与限制。</li>
     </ol>
   </div>
 </div></section>
 
 <section id="c2" class="sec-soft"><div class="wrap">
-  <div class="sec-head"><div class="sec-ttl"><h2><svg class="sec-num" viewBox="-5.44 -50.47 88.63 54.44" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><text class="svgnum" x="0" y="0">02</text></svg>功能细节</h2><p class="lead">只写核对通过的路径、限制与地区。官方页无配图。出处集中在页脚。</p></div></div>
+  <div class="sec-head"><div class="sec-ttl"><h2><svg class="sec-num" viewBox="-5.44 -50.47 88.63 54.44" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><text class="svgnum" x="0" y="0">02</text></svg>功能细节</h2><p class="lead">只写核对通过的原意、路径与限制。缺官方媒资的功能点在条内写明已查页面。</p></div></div>
 
   <div id="h-play" class="hgroup">
-  <h3 class="ghead"><span class="gno">2.1</span>Play services v26.46</h3>
+  <h3 class="ghead"><span class="gno">2.1</span>Play services v26.47</h3>
   <div class="sum">
     <div class="sum-h">洞察总结：</div>
     <ol>
-      <li><b>Quick Share：</b>接收方在接受传输前看到 YouTube URI 预览，平台标 Phone。</li>
-      <li><b>Wallet：</b>卡片验证屏可在屏锁认证后自动填充已存卡 CVV/CVC；另修 Wallet 相关问题；印度 Google Pay 的 You 页可打开 passes 与 ID cards。</li>
-      <li><b>其余：</b>跨设备体验 UX 改进、Device Connectivity 开发者能力，用户感知弱，不单列跟进建议。</li>
+      <li><b>Wallet：</b>发卡支持改进后的 NFC 卡类型 A/B 与 F，举例 QUICPay 与 ID；平台 Phone。</li>
+      <li><b>Utilities：</b>预交付 onboarding 可走网页体验完成；平台 Phone；对象与入口未公开。</li>
+      <li><b>其余：</b>Account Management 稳定性更新；Location &amp; Context 新开发者能力（Phone、Wear）。</li>
     </ol>
     <div class="sum-h">延伸思考：</div>
     <ol>
-      <li>CVV 自动填充的安全模型是「设备解锁 ≈ 持卡人在场」，没有第二因子实体卡；家庭共用机要评估风险。</li>
+      <li>日本 Wallet 帮助页要求 QUICPay / iD 设备支持 Osaifu-Keitai，且 Android 9+；RN 本身没写这些前置，规划要以帮助页为准。</li>
     </ol>
   </div>
 
   <div class="hl">
-    <h4 class="hl-h"><span class="hl-n">2.1.1</span>Quick Share · YouTube 预览<span class="hl-w">接受前先看见链接</span></h4>
-    <p><b>能力：</b>待分享的 YouTube URI 会在接收方接受 Quick Share 传输前展示预览。<br>
+    <h4 class="hl-h"><span class="hl-n">2.1.1</span>Wallet · NFC A/B/F 发卡<span class="hl-w">QUICPay / iD</span></h4>
+    <p><b>能力：</b>可以在改进后的 NFC 卡类型 A/B 与 F 支持下完成卡片 provision，原文举例 like QUICPay and ID。<br>
     <b>平台：</b>Phone。<br>
-    <b>限制：</b>官方未写预览展示哪些字段、是否覆盖 Shorts / 播放列表、是否限特定 Android 版本或机型。未搜到落地机型名单。</p>
+    <b>补细节（日本 Wallet 帮助页，非 RN 同句）：</b>日本可把 QUICPay、iD 等作为非接触支付方式加入 Google Wallet；支付卡需 Android 9+；e-Money / QUICPay / iD 需要支持 Osaifu-Keitai 的设备。路径：打开 Google Wallet → 底部添加 → 选支付卡 / 相关类型 → 扫描或输入 → 接受条款 → 完成验证。可在卡砖上切换当前活跃的 e-Money / transit / iD / QUICPay。<br>
+    <b>命名辨析：</b>RN 中的 ID 与数字证件「ID Pass」不是同一产品；ID Pass 有独立帮助页与护照制证流程，不写入本条结论。<br>
+    <b>限制：</b>RN 未写发卡行白名单、地区名单或失败码；具体卡能否加上仍取决于发卡方与地区。</p>
+    <div class="mgrid c2">
+      <figure style="--ar:2.0571">
+        <div class="fig-media"><img src="../images/google-play-system/wallet_hero.jpg" alt="Google Wallet 官网主视觉"></div>
+        <figcaption>支付卡、证件与票证收进同一 Wallet</figcaption>
+      </figure>
+      <figure style="--ar:1.0000">
+        <div class="fig-media"><img src="../images/google-play-system/quicpay_googlepay.png" alt="QUICPay 与 Google 钱包配合示意"></div>
+        <figcaption>QUICPay 官方页对 Google 钱包的配合示意</figcaption>
+      </figure>
+    </div>
+    <div class="mgrid c2">
+      <figure style="--ar:0.4867">
+        <div class="fig-media"><img src="../images/google-play-system/quicpay_setting_01.jpg" alt="打开 Google 钱包准备添加卡片"></div>
+        <figcaption>打开 Google 钱包，进入添加流程</figcaption>
+      </figure>
+      <figure style="--ar:0.4867">
+        <div class="fig-media"><img src="../images/google-play-system/quicpay_setting_02.jpg" alt="选择添加到钱包"></div>
+        <figcaption>选择「添加到钱包」</figcaption>
+      </figure>
+    </div>
+    <div class="mgrid c2">
+      <figure style="--ar:0.4867">
+        <div class="fig-media"><img src="../images/google-play-system/quicpay_setting_03.jpg" alt="选择信用卡或借记卡"></div>
+        <figcaption>选择信用卡或借记卡类型</figcaption>
+      </figure>
+      <figure style="--ar:0.4867">
+        <div class="fig-media"><img src="../images/google-play-system/quicpay_setting_06.jpg" alt="同意条款并继续发卡"></div>
+        <figcaption>同意条款后继续发卡验证</figcaption>
+      </figure>
+    </div>
+    <div class="mgrid">
+      <figure class="narrow" style="--ar:1.7822">
+        <div class="fig-media">
+          <video controls playsinline preload="metadata" poster="../images/google-play-system/quicpay_regist_gp01_poster.jpg" src="../images/google-play-system/quicpay_regist_gp01.mp4"></video>
+        </div>
+        <figcaption>QUICPay 官方：在 Android 上把卡登记进 Google 钱包</figcaption>
+      </figure>
+    </div>
   </div>
 
   <div class="hl">
-    <h4 class="hl-h"><span class="hl-n">2.1.2</span>Wallet · CVV/CVC 自动填充<span class="hl-w">屏锁后少敲一次</span></h4>
-    <p><b>能力：</b>在 Google Wallet 的卡片验证屏，完成设备屏锁认证后，可自动填充已保存卡的安全码（CVV/CVC）。<br>
+    <h4 class="hl-h"><span class="hl-n">2.1.2</span>Utilities · 网页预交付 onboarding<span class="hl-w">只给了一句</span></h4>
+    <p><b>能力：</b>现在可以通过基于网页的体验，完成预交付（pre-delivery）onboarding 流程。<br>
     <b>平台：</b>Phone。<br>
-    <b>限制：</b>官方未写支持哪些 App、网站或支付校验场景，也未写是否绑定特定 Wallet 版本、生物识别或机型。媒体转述同样标明覆盖范围未公开。未搜到官方机型名单。</p>
+    <b>限制：</b>官方未写适用哪些设备订单、入口域名、是否需要 Google 账号登录、与开箱 Setup Wizard 的关系。9to5Google / HelenTech 等转述均停留在同一句，未补路径。<br>
+    <b>官方页检索：</b>System Services RN、Learn more about Google system services updates、Manage system services settings、wallet.google、9to5Google 11-30 文均无本条专属视觉材料。</p>
   </div>
 
   <div class="hl">
-    <h4 class="hl-h"><span class="hl-n">2.1.3</span>Google Pay India · You 页卡券<span class="hl-w">地区写死 India</span></h4>
-    <p><b>能力：</b>更新后可在 Google Pay India 的 You 页访问 wallet passes 与 ID cards。<br>
+    <h4 class="hl-h"><span class="hl-n">2.1.3</span>Account Management · 稳定性<span class="hl-w">无新交互</span></h4>
+    <p><b>能力：</b>系统管理服务更新，改善 Stability。<br>
     <b>平台：</b>Phone。<br>
-    <b>地区：</b>原文明确 India；不要外推到其它国家的 Google Pay / Wallet 入口。</p>
-  </div>
-  </div>
-
-  <div id="h-store" class="hgroup">
-  <h3 class="ghead"><span class="gno">2.2</span>Play Store v54.2</h3>
-  <div class="sum">
-    <div class="sum-h">洞察总结：</div>
-    <ol>
-      <li><b>年龄范围分享：</b>在 Play Settings 用应用级控件管理分享偏好；只传年龄段、不传精确生日的细节来自二次报道，官方原文只写到 Settings + app-level controls。</li>
-      <li><b>Play Achievements：</b>追踪跨 Google Play 的游戏里程碑与技能；未写游戏白名单或与 Play Games 成就的关系。</li>
-      <li><b>Android Auto：</b>商店导航精简，Apps / Games 新主页；仅 Auto。</li>
-    </ol>
-    <div class="sum-h">延伸思考：</div>
-    <ol>
-      <li>年龄能力与 v26.44 的「查询设备用户年龄范围 API」前后衔接：先给开发者查，再给用户按 App 控分享。</li>
-    </ol>
+    <b>限制：</b>无用户可见功能描述，不构成跟进项。<br>
+    <b>官方页检索：</b>RN 页与 System services 相关帮助页均无本条专属视觉材料。</p>
   </div>
 
   <div class="hl">
-    <h4 class="hl-h"><span class="hl-n">2.2.1</span>年龄范围分享 · 应用级控制<span class="hl-w">Play Settings 里按 App 管</span></h4>
-    <p><b>官方原意：</b>可直接在 Play Settings 管理年龄范围分享偏好，并有新的应用级控件。平台 Phone。<br>
-    <b>二次材料补细节（Borncity，非官方原文）：</b>路径写为资料 → 设置 → 家人；每应用可选始终 / 从不 / 询问后再传；只传预定义年龄段（如 16–17、18+），不传精确生日；法定强制分享地区不可手动改；事后拒绝不会回溯删除已传数据；法国尚无明确时间表。这些细节未出现在官方 Release Notes 同句，规划引用时分开标注。<br>
-    <b>未搜到：</b>官方完整国家白名单、强制地区清单。</p>
-  </div>
-
-  <div class="hl">
-    <h4 class="hl-h"><span class="hl-n">2.2.2</span>Play Achievements<span class="hl-w">里程碑拉到 Play 层</span></h4>
-    <p><b>能力：</b>可赚取追踪游戏里程碑与技能的 Play Achievements，覆盖范围写为 across Google Play。<br>
-    <b>平台：</b>Phone。<br>
-    <b>未搜到：</b>独立官方玩法说明页、支持游戏列表、是否替代或并列 Play Games 成就。</p>
-  </div>
-
-  <div class="hl">
-    <h4 class="hl-h"><span class="hl-n">2.2.3</span>Android Auto 商店主页<span class="hl-w">导航精简</span></h4>
-    <p><b>能力：</b>精简商店导航，并为 Apps、Games 提供新主页。<br>
-    <b>平台：</b>Auto。未写车机型号或 Android Automotive / Google built-in 差异。</p>
+    <h4 class="hl-h"><span class="hl-n">2.1.4</span>Developer Services · Location &amp; Context<span class="hl-w">开发者向</span></h4>
+    <p><b>能力：</b>为 Google 与第三方应用开发者提供支持 Location &amp; Context 相关流程的新开发者功能。<br>
+    <b>平台：</b>Phone、Wear。<br>
+    <b>限制：</b>面向开发者，RN 未列 API 名。终端用户规划不当作新功能卖点。<br>
+    <b>官方页检索：</b>RN 页与 developers.google.com/android/guides/releases 均无面向终端用户的本条视觉材料。</p>
   </div>
   </div>
 
   <div id="h-side" class="hgroup">
-  <h3 class="ghead"><span class="gno">2.3</span>同周附带</h3>
+  <h3 class="ghead"><span class="gno">2.2</span>同周边界</h3>
   <div class="hl">
-    <h4 class="hl-h"><span class="hl-n">2.3.1</span>AICore v26.11.12 · WebView v159<span class="hl-w">开发者向为主</span></h4>
-    <p><b>AICore v26.11.12（2026-11-25）：</b>PC / Phone 上更快模型加载、内存共享与模型状态管理，以及稳定性与诊断工具更新。<br>
-    <b>WebView v159（2026-11-18）：</b>安全与隐私改进、bug 修复，以及展示网页内容相关的开发者能力。官方注明部分功能可能实验性、仅部分用户。</p>
+    <h4 class="hl-h"><span class="hl-n">2.2.1</span>Play Store v54.3 · 同日发布<span class="hl-w">不扩写</span></h4>
+    <p>同一天 RN 还有 Play Store v54.3：游戏预注册解锁上线折扣、关注请求 / follow-back、默认生物识别验购等。本任务范围是 Play services v26.47 用户向条目，Store 条不展开成功能点。</p>
   </div>
   <div class="hl">
-    <h4 class="hl-h"><span class="hl-n">2.3.2</span>包内核对<span class="hl-w">本轮未拆包</span></h4>
-    <p>APKMirror 上可见任务同代包：Google Play services <b>26.46.32</b>（2026-11 多变体上传）、Google Play Store <b>54.2.12</b>。Whats new 指向官方 System Services Release Notes，无额外用户文案。因 Cloudflare 拦截未能下载 APK，包内预埋列统一标「未拆」。任务版本写 v26.46 / v54.2，与站上已拆候选版本名一致前缀。</p>
+    <h4 class="hl-h"><span class="hl-n">2.2.2</span>v26.48 · 有版本无 RN<span class="hl-w">不编造</span></h4>
+    <p>约 2026-12-03 起有 Google Play services v26.48 推送记录（Jetstream、APKMirror 26.48.31 等），但 Google System Services Release Notes 截至取数日仍未刊出 v26.48 功能说明。结论：版本已出、RN 未搜到，不写入功能细节。</p>
+  </div>
+  <div class="hl">
+    <h4 class="hl-h"><span class="hl-n">2.2.3</span>包内核对<span class="hl-w">本轮未拆包</span></h4>
+    <p>任务版本 v26.47。APKMirror 搜索可见 <b>google-play-services-26-47-30-release</b>；下载被 Cloudflare 拦截（与 26.46 基线同一失败模式）。包内预埋列统一标「未拆」。搜过页面：APKMirror Play services 26.47 release 与站点搜索结果。</p>
   </div>
   </div>
 </div></section>
 
 <section id="c3"><div class="wrap">
-  <div class="sec-head"><div class="sec-ttl"><h2><svg class="sec-num" viewBox="-5.44 -50.47 88.63 54.44" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><text class="svgnum" x="0" y="0">03</text></svg>基线变化</h2><p class="lead">对照站点既有 google-play-system（停在 2026-08）与本机无上一版洞察基线。</p></div></div>
-  <div class="tip tip-w"><b>第一份竞品洞察快照。</b>本机 <code>~/Documents/竞品洞察基线/Google_Play_System/</code> 下无更早 versionName。下表「对外宣传」相对站点 8 月条目；「包内预埋」因未拆包整列标未拆。</div>
+  <div class="sec-head"><div class="sec-ttl"><h2><svg class="sec-num" viewBox="-5.44 -50.47 88.63 54.44" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><text class="svgnum" x="0" y="0">03</text></svg>基线变化</h2><p class="lead">对照本机上一份快照 Google_Play_System/26.46（取数 2026-11-30）。</p></div></div>
+  <div class="tip tip-g"><b>有上一版基线。</b>路径 <code>~/Documents/竞品洞察基线/Google_Play_System/26.46/</code>。下表只收核对通过的对外变化；包内因两轮均未拆包，整列标未拆。</div>
   <div class="tbl-wrap">
     <table>
       <thead>
-        <tr><th>维度</th><th>站点 8 月条目（对外）</th><th>本轮 11-23（对外）</th><th>包内预埋</th></tr>
+        <tr><th>维度</th><th>上一基线 26.46（对外）</th><th>本轮 26.47（对外）</th><th>包内预埋</th></tr>
       </thead>
       <tbody>
         <tr>
           <td class="k">Play services 用户可感知</td>
-          <td>Wear 运动路线精度（服务端处理原始定位）；账号管理开发者向</td>
           <td>Quick Share YouTube 预览；Wallet CVV/CVC 自动填充；Google Pay India You 页卡券</td>
+          <td>Wallet NFC A/B/F 发卡（QUICPay / iD）；网页预交付 onboarding；Account 稳定性；Location &amp; Context 开发者项</td>
           <td>未拆</td>
         </tr>
         <tr>
-          <td class="k">Play Store 用户可感知</td>
-          <td>大屏 Top Charts 直开详情；影音搜索 / 赛事轮播等更早条目</td>
-          <td>年龄范围分享应用级控制；Play Achievements；Auto 商店导航与主页</td>
+          <td class="k">支付主线</td>
+          <td>验证屏少敲 CVV；印度入口扩卡券</td>
+          <td>发卡侧扩 NFC 卡类型（A/B/F）</td>
           <td>未拆</td>
         </tr>
         <tr>
           <td class="k">版本锚点</td>
-          <td>Play Services v26.31 · Store v52.7 · 2026-08-10</td>
           <td>Play services v26.46 · Store v54.2 · 2026-11-23</td>
-          <td>站上可见 26.46.32 / 54.2.12，未下载</td>
+          <td>Play services v26.47 · 2026-11-30（同日 Store v54.3 不展开）</td>
+          <td>站上可见 26.47.30 候选，未下载</td>
         </tr>
         <tr>
-          <td class="k">同周附带</td>
-          <td>AICore 音频流等（8 月表述）</td>
-          <td>AICore v26.11.12；WebView v159；Private Compute B.32/C.10 维护</td>
-          <td>未拆</td>
+          <td class="k">后续版本</td>
+          <td>—</td>
+          <td>v26.48 已出、官方 RN 功能说明未搜到</td>
+          <td>APKMirror 可见 26.48.31，未拆</td>
         </tr>
       </tbody>
     </table>
@@ -776,18 +794,18 @@ html.editing .lang-btn{display:none;}
 
 <section id="c4" class="sec-dark"><div class="wrap">
   <div class="sec-head"><div class="sec-ttl"><h2><svg class="sec-num" viewBox="-5.44 -50.47 88.63 54.44" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><text class="svgnum" x="0" y="0">04</text></svg>用户原话</h2><p class="lead">本轮没有核对过出处的终端用户原话。</p></div></div>
-  <div class="tip tip-w"><b>说明：</b>检索到的公开材料以官方 Release Notes 与科技媒体转述为主（9to5Google、Android Authority、PhoneArena、Borncity）。PhoneArena 评论区与媒体立场性表述未做单条出处核对，故不收入用户原话表。若下轮需要舆情，应另开 Reddit / 官方社区抽样并逐条回链。</div>
+  <div class="tip tip-w"><b>说明：</b>公开材料以官方 Release Notes、9to5Google、HelenTech、SammyGuru、Jetstream 等整理转述为主。评论区与未回链帖不收入。若下轮要舆情，另开社区抽样并逐条回链。</div>
 </div></section>
 
 <div class="fin" style="background:#000;"><i></i></div>
 <footer><div class="wrap">
   <div class="disc">
     <div class="disc-note">出处与取数说明</div>
-    <p><b>官方：</b>Google System Services Release Notes（support.google.com/product-documentation/answer/14343500），November 2026 · Play services v26.46 / Play Store v54.2 段，取数 2026-11-30。<br>
-    <b>整理转述：</b>9to5Google 2026-11-23；Android Authority / PhoneArena 2026-11-24（CVV）；Borncity 2026-11-24（年龄分享路径二次细节）。<br>
-    <b>包：</b>APKMirror Play services 26.46.32、Play Store 54.2.12 页面可见；下载被 Cloudflare 拦截，未拆包。<br>
-    <b>站点对照：</b>phone-launch-tracker/updates/google-play-system.html（读到 8 月条目，只读未改）。<br>
-    仅收录核对通过的说法；未写明机型与地区的能力不外推。</p>
+    <p><b>官方：</b>Google System Services Release Notes（support.google.com/product-documentation/answer/14343500）November 2026 · Play services v26.47 段；日本 Wallet 加卡帮助页 answer/13314575；Manage system services settings；Learn more about Google system services updates；wallet.google；QUICPay 官方 Android 设定页（含 regist_gp01.mp4）。取数 2026-12-07。<br>
+    <b>整理转述：</b>9to5Google 2026-11-30；HelenTech；SammyGuru；Jetstream（v26.48 有版本无 RN）。<br>
+    <b>包：</b>APKMirror google-play-services-26-47-30-release 页面可见；Cloudflare 拦截，未拆包。<br>
+    <b>上一基线：</b>Google_Play_System/26.46。<br>
+    仅收录核对通过的说法；未写明机型与地区的能力不外推。RN 中 ID 按日本支付品牌 iD 理解，不与 ID Pass 混写。</p>
   </div>
 </div></footer>
 
