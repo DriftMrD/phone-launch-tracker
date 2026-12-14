@@ -1,0 +1,902 @@
+[
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/4_hyperos-0807.png?imageMogr2/thumbnail/1900x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/c2.png?imageMogr2/thumbnail/2523x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/first-screen-num-phone-0808.png?imageMogr2/thumbnail/480x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/first-screen-slogan30-phone-0808.png?imageMogr2/thumbnail/600x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/sc-aiKv-phone.png?imageMogr2/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/OS4_aesthetics-pc-poster-0812.jpg?imageMogr2/thumbnail/1200x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/aes-glassEnvVideo-pc-poster-0810.png?imageMogr2/thumbnail/1800x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/aesthetics_glassTranslucent_2-poster.jpg?imageMogr2/thumbnail/1200x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/aes-glassDrag_2-poster.jpg?imageMogr2/thumbnail/1200x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/aes-lockClock-pc-poster-0812.jpg?imageMogr2/thumbnail/1200x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/aes-lockNotify-pc-poster-0812.jpg?imageMogr2/thumbnail/1200x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/aesthetics_folderSwitch_2-poster.jpg?imageMogr2/thumbnail/1200x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/aesthetics_widgetStack_2-poster.jpg?imageMogr2/thumbnail/1200x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/aes-fileManage-poster.jpg?imageMogr2/thumbnail/1200x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/aes-padAlbum-poster.jpg?imageMogr2/thumbnail/1200x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/aes-contact-poster.jpg?imageMogr2/thumbnail/1200x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/aes-noteShot1-poster.jpg?imageMogr2/thumbnail/1200x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/aes-weatherPhone-poster-0807-phone.png?imageMogr2/thumbnail/750x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/basic-switchDemo1-poster.jpg?imageMogr2/thumbnail/1200x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/basic-switchDemo3-poster.jpg?imageMogr2/thumbnail/1200x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/basic-switchDemo2_2-poster.jpg?imageMogr2/thumbnail/1200x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/basic-switchDemo4-poster.jpg?imageMogr2/thumbnail/1200x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/ai-taskIsland-pc-poster-0812.jpg?imageMogr2/thumbnail/1200x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/ai-thinkDone-pc-poster-0812.jpg?imageMogr2/thumbnail/1200x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/ai-barLite-poster.jpg?imageMogr2/thumbnail/1200x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/ai-inspNav-poster.jpg?imageMogr2/thumbnail/1200x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/jiricheng.jpg?imageMogr2/thumbnail/500x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/ai-inspSame-poster.jpg?imageMogr2/thumbnail/1200x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/ai-iotPad-poster.jpg?imageMogr2/thumbnail/1200x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/ai-carPad-poster.jpg?imageMogr2/thumbnail/1200x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/ai-inspPhoto-poster.jpg?imageMogr2/thumbnail/1200x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/ai-xiaoai-logo.png?imageMogr2/thumbnail/120x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/ai-genResearch-poster.png?imageMogr2/thumbnail/1200x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/ai-genPpt-pc-poster.jpg?imageMogr2/thumbnail/1200x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/ai-xizang-poster_1.jpg?imageMogr2/thumbnail/1200x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/ai-relayPhone-pc-poster-0812.jpg?imageMogr2/thumbnail/1200x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/phone-model-0812.png?imageMogr2/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/aes-glassLightSystem.png?imageMogr2/thumbnail/3600x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/_.png?imageMogr2/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/ai-album.png?imageMogr2/thumbnail/600x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/ai-iotPhone-0812.png?imageMogr2/thumbnail/400x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/aes-weatherPhone-poster.jpg?imageMogr2/thumbnail/300x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/wggVhbiwHSBSy-_2QMLmi.png?imageMogr2/thumbnail/400x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/ai-scheduleNotifyPhone-0813-2.png?imageMogr2/thumbnail/900x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/ai-ecoDevice-pc-0817.png?imageMogr2/thumbnail/1200x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/ai-crossFileLaptop-0807-pc.png?imageMogr2/thumbnail/1700x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/ai-relayLaptop-pc-0817.png?imageMogr2/thumbnail/1700x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/ai-memory-top-0817.png?imageMogr2/thumbnail/700x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/ai-privacy-002-1_1.png?imageMogr2/thumbnail/400x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/ai-privacyCompute-0807.png?imageMogr2/thumbnail/1200x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/ai-crossFilePhone-composite-0813-2.png?imageMogr2/thumbnail/600x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/ai-privacy-004_2_1.png?imageMogr2/thumbnail/900x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://hm.baidu.com/hm.gif?hca=886E032690F80D36&cc=1&ck=1&cl=24-bit&ds=1440x900&vl=900&et=0&ja=0&ln=zh-cn&lo=0&rnd=651506726&si=e43ecbb681b46534dc10c40ddeb05b43&v=1.3.2&lv=1&sn=51970&r=0&ww=1440&u=https%3A%2F%2Fhyperos.mi.com%2F&tt=%E5%B0%8F%E7%B1%B3%E6%BE%8E%E6%B9%83OS%204%EF%BD%9CXiaomi%20HyperOS%204",
+    "ct": "image/gif",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/aes-noteShot3.png?imageMogr2/thumbnail/500x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/aes-noteShot2.png?imageMogr2/thumbnail/500x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/aes-weatherPad.png?imageMogr2/thumbnail/1600x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://tracking.miui.com/track/v4/js_a",
+    "ct": "application/json; charset=utf-8",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/aes-weatherPhone-poster.jpg?imageMogr2/thumbnail/1200x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/ai-travelPlan_3.png?imageMogr2/thumbnail/1520x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/ai-scheduleTaskPhone-0813-2.png?imageMogr2/thumbnail/900x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/first-screen-bg-pc-0807_1.png?imageMogr2/thumbnail/2000x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/ai-privacy-003-1_1.png?imageMogr2/thumbnail/400x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/ai-memory-bottom_1.png?imageMogr2/thumbnail/700x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-barLite-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-taskIsland-pc-0812.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-inspPhoto-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/OS4_aesthetics-pc-0812.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-barLite-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-taskIsland-pc-0812.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-inspPhoto-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-barLite-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/OS4_aesthetics-pc-0812.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-taskIsland-pc-0812.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-inspPhoto-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/PROzeWxr-HXxfwa0CzZGE.png?imageMogr2/thumbnail/5700x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/OS4_aesthetics-pc-0812.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-barLite-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-glassTranslucent-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-glassDrag-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-glassEnvVideo-pc-0810.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/basic-memoryOptimize_3.png?imageMogr2/thumbnail/400x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/basic-loadOptimize_3.png?imageMogr2/thumbnail/400x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/basic-runtimeEnv.png?imageMogr2/thumbnail/400x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-lockClock-pc-0812.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-lockNotify-pc-0812.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-folderSwitch-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-widgetStack-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-fileManage-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-padAlbum-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-contact-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-weatherPhone-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-noteShot1-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-glassTranslucent-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-glassDrag-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/ai-xiaoai-bg.png?imageMogr2/thumbnail/1920x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/ai-xiaoai-logo.png?imageMogr2/thumbnail/200x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-lockClock-pc-0812.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/basic-switchDemo1-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/basic-switchDemo3-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/basic-switchDemo2_2-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/basic-switchDemo4-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-glassTranslucent-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-lockNotify-pc-0812.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-folderSwitch-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-widgetStack-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-fileManage-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-padAlbum-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-noteShot1-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-weatherPhone-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-glassDrag-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-thinkDone-pc-0812.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-taskIsland-pc-0812.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-barLite-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-glassEnvVideo-pc-0810.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-lockClock-pc-0812.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/basic-switchDemo1-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-inspNav-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-inspSame-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-inspSched-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/basic-switchDemo3-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-folderSwitch-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-widgetStack-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-lockNotify-pc-0812.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-iotPad-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-carPad-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-contact-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/basic-switchDemo2_2-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/basic-switchDemo4-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-fileManage-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-padAlbum-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-noteShot1-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-weatherPhone-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-glassEnvVideo-pc-0810.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-thinkDone-pc-0812.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-genPpt-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-genWeb-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-genResearch-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/basic-switchDemo3-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-relayPhone-pc-0812.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/more_island_1.png?imageMogr2/thumbnail/100x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/more_recorder_1.png?imageMogr2/thumbnail/100x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/more_deviceCenter_1.png?imageMogr2/thumbnail/100x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/more_voiceNote_1.png?imageMogr2/thumbnail/100x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/more_aiCall_1.png?imageMogr2/thumbnail/100x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/more_ime_1.png?imageMogr2/thumbnail/100x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/aes-contact-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/basic-switchDemo2_2-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/basic-switchDemo4-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-iotPad-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-inspNav-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-inspSame-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-inspSched-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/links-icContinuity.png?imageMogr2/thumbnail/100x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/links-qrWechat.png?imageMogr2/thumbnail/200x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cia.hyperos.mi.com/hyperos4homepage/links-icPrivacy.png?imageMogr2/thumbnail/100x/quality/80/format/webp",
+    "ct": "image/webp",
+    "status": 200
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-thinkDone-pc-0812.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-genPpt-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-carPad-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-relayPhone-pc-0812.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-genResearch-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-iotPad-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-inspNav-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-inspSame-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-inspSched-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-genPpt-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-genWeb-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-genWeb-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-carPad-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-genResearch-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/basic-switchDemo1-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/basic-switchDemo4-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/basic-switchDemo3-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/basic-switchDemo2_2-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-taskIsland-pc-0812.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-thinkDone-pc-0812.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-taskIsland-pc-0812.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-inspNav-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-inspSame-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-genResearch-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  },
+  {
+    "url": "https://cdn-file.hyperos.mi.com/assets-hyperos4homepage/video/ai-genPpt-pc.mp4",
+    "ct": "application/x-www-form-urlencoded",
+    "status": 206
+  }
+]

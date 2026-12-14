@@ -1,0 +1,18 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+browserType.launch: Executable doesn't exist at /Users/shswchengming/Library/Caches/ms-playwright/chromium_headless_shell-1148/chrome-mac/headless_shell
+╔═════════════════════════════════════════════════════════════════════════╗
+║ Looks like Playwright Test or Playwright was just installed or updated. ║
+║ Please run the following command to download new browsers:              ║
+║                                                                         ║
+║     npx playwright install                                              ║
+║                                                                         ║
+║ <3 Playwright Team                                                      ║
+╚═════════════════════════════════════════════════════════════════════════╝
+    at /Users/shswchengming/multica_workspaces_desktop-multica.transsion-os.com/innovation-16de4624a80e/inn-4890-af3ba3985116/workdir/.tmp-harvest/harvest_official.mjs:42:26 {
+  name: 'Error'
+}
+
+Node.js v26.3.1

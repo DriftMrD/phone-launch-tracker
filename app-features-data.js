@@ -42,7 +42,10 @@ PHONES: [
   { id: 'mi18proglobal',    name: '小米 18 Pro 全球版', brand: 'xiaomi',  os: 'HyperOS 4' },
   { id: 'honor700',         name: '荣耀 700',          brand: 'honor',   os: 'MagicOS 11' },
   { id: 'huaweimatex8',     name: 'Mate X8',           brand: 'huawei',  os: 'HarmonyOS 7' },
-  { id: 'vivox500india',    name: 'vivo X500 印度版',  brand: 'vivo',    os: 'OriginOS 7' }
+  { id: 'vivox500india',    name: 'vivo X500 印度版',  brand: 'vivo',    os: 'OriginOS 7' },
+  { id: 'mi18',             name: '小米 18',           brand: 'xiaomi',  os: 'HyperOS 4' },
+  { id: 'pura-x-max-global', name: 'Pura X Max 全球版', brand: 'huawei', os: 'EMUI 16' },
+  { id: 'iqoo16-malaysia',  name: 'iQOO 16 马来西亚', brand: 'iqoo',    os: 'OriginOS 7' }
 ],
 
 BRAND: {
@@ -1247,6 +1250,59 @@ FEATURES: [
   desc: 'Play services v26.47（2026-11-30）：Wallet 发卡加强 NFC 卡类型 A/B 与 F，举例 QUICPay 与 iD（日本非接触支付）。同批含网页预交付 onboarding 与账号管理稳定性；v26.48 有版本号但 RN 未公开功能说明。',
   note: '支付能力藏在 Play 服务更新里时，changelog 要用地区语言写清「能加哪类卡」。自有钱包若做交通/e-Money，发卡流程图和活跃卡切换要成对交付。',
   source: { kind: 'update', label: '系统更新 · Google Play System', href: 'updates/google-play-system.html', url: 'https://support.google.com/product-documentation/answer/14343500?hl=en' }
+},
+
+{
+  name: '小米 18：徕卡双 2 亿 + 传奇一瞬',
+  product: 'gallery',
+  brands: ['xiaomi'],
+  phones: ['mi18'],
+  desc: '小米 18（2026-12-10）标准版下放 Pro 级影像：徕卡 2 亿大底主摄 + 2 亿大底潜望，配合「传奇一瞬」大模型影像与云端增强人像。',
+  note: '标准版影像对齐 Pro 是数字系列错峰策略的关键卖点。自有中端旗舰若强调「同级影像」，需把样张与算法入口写进发布会主视觉，而不是只列参数。',
+  source: { kind: 'launch', label: '发布会 · 小米 18', href: 'reports/mi18.html', url: 'https://www.mi.com/' }
+},
+{
+  name: '小米 18：7250mAh 硅碳续航',
+  product: 'labs',
+  brands: ['xiaomi'],
+  phones: ['mi18'],
+  desc: '6.4″ 直屏机身内塞入 7250mAh 高硅碳电池，发布会与官网强调续航可视化与散热结构。',
+  note: '小屏旗舰的续航叙事要同时给「容量数字」和「机身解剖图」。自有产品做续航卖点时，避免只报 mAh 不展示空间分配。',
+  source: { kind: 'launch', label: '发布会 · 小米 18', href: 'reports/mi18.html', url: 'https://finance.sina.com.cn/tech/mobile/n/n/2026-12-10/doc-inkcsifz3654796.shtml' }
+},
+{
+  name: 'Pura X Max 全球：双宽折叠 + AI Pose',
+  product: 'gallery',
+  brands: ['huawei'],
+  phones: ['pura-x-max-global'],
+  desc: '伊斯坦布尔全球发布：√2:1 双宽折叠形态、潜望长焦与可调光圈主摄，外加双屏 AI Pose 姿势灵感。海外跑 EMUI 16 / AppGallery。',
+  note: '阔折叠出海的差异化不只在比例，还在「折叠态/展开态」各自的影像引导。自有折叠机影像助手应按形态分流交互。',
+  source: { kind: 'launch', label: '发布会 · Pura X Max 全球', href: 'reports/pura-x-max-global.html', url: 'https://consumer.huawei.com/en/press/events/2026/huawei-innovative-product-launch-december-10/' }
+},
+{
+  name: 'iQOO 16 马来西亚：双芯游戏续航',
+  product: 'labs',
+  brands: ['iqoo'],
+  phones: ['iqoo16-malaysia'],
+  desc: '马来西亚首发窗口：iQOO 16（骁龙 8 Elite Extreme Gen 6 + 约 8300mAh）与 16s（8s Gen 4 + 7650mAh）同场，OriginOS 7 / Gemini Nano 海外口径。',
+  note: '海外首发要把「国行已有型号」和「本地新型号」拆开讲清价格带。自有出海发布会应用本地货币与渠道写进第一屏。',
+  source: { kind: 'launch', label: '发布会 · iQOO 16 马来西亚', href: 'reports/iqoo16-malaysia.html', url: 'https://www.globenewswire.com/news-release/2026/12/08/3416993/0/en/iqoo-unveils-the-iqoo-16-and-16s-bringing-desktop-level-multitasking-and-next-gen-performance-to-the-mobile-era.html' }
+},
+{
+  name: 'Google Play System v26.48：Photos 内 Tap to Share',
+  product: 'gallery',
+  brands: ['google'],
+  desc: 'Play services v26.48（2026-12-07）：可在 Google Photos 内直接双机轻碰传图/视频；同批多账号 Sign-in with ease、Wallet ToS/NFC tokenize、Play Store v54.4 AI 功能对比预览。',
+  note: '系统服务更新要把「用户能摸到的入口」写进人话 changelog。自有快传若挂进相册，应与系统开关同一设置页。',
+  source: { kind: 'update', label: '系统更新 · Google Play System v26.48', href: 'updates/google-play-system-2648.html', url: 'https://support.google.com/product-documentation/answer/14343500?hl=en' }
+},
+{
+  name: 'Samsung Voice Recorder：Scheduled Recordings（隐藏）',
+  product: 'recorder',
+  brands: ['samsung'],
+  desc: 'Voice Recorder v21.5.95.53（Galaxy Store，2026-12-07）包内含定时开录：周重复、日历事件联动、提前提醒、最长 10 小时；Auto transcribe 限 3 小时。能力或仍隐藏，未确认全量开放。',
+  note: '「进包但未露出」要在报告里写明，避免当成已推功能。自有录音机做定时录时，权限（闹钟/麦克风占用）失败态要提前设计。',
+  source: { kind: 'update', label: '系统更新 · Samsung Voice Recorder', href: 'updates/samsung-voice-recorder-215953.html', url: 'https://samupdater.com/samsung-voice-recorder-21-5-95-53-one-ui-9-5-scheduled-recordings/' }
 }
 
 ]

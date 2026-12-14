@@ -29,6 +29,43 @@ const vIcon = { good: '👍', mixed: '⚠️', bad: '😤' };
 
 const entries = [
   {
+    id: 'google-play-system-2648', status: 'released', brand: 'google',
+    title: 'Google Play System · v26.48 / Store v54.4 / WebView v160',
+    appType: '系统级 · 月度公开', aiNote: '',
+    date: '2026-12-07 · Play services v26.48',
+    verdict: 'good', label: '实用增量',
+    gist: 'v26.48：Photos 内 Tap to Share；多账号 Sign-in with ease；Wallet ToS/NFC tokenize；Store v54.4 AI 功能对比预览；WebView v160',
+    tags: [{t:'系统级',c:'tag-app'},{t:'月度公开',c:'tag-month'},{t:'Tap to Share',c:'tag-ai'}],
+    pros: [],
+    cons: [],
+    quotes: [],
+    monthly: [
+      { ver:'Play Services v26.48 + Store v54.4 + WebView v160', date:'2026-12-07', note:'🎉 Photos Tap to Share；Sign-in with ease 多账号；Wallet ToS/NFC tokenize；Store AI 对比预览 / Sidekick Offline / Play Shorts；WebView v160。来源：Google System Services Release Notes / 洞察周度基线' }
+    ],
+    links: [
+      { label:'Google System Release Notes', url:'https://support.google.com/product-documentation/answer/14343500?hl=en' },
+      { label:'Dec 2026 Notes (9to5Google)', url:'https://9to5google.com/2026/12/07/december-2026-google-system-updates/' }
+    ]
+  },
+  {
+    id: 'samsung-voice-recorder-215953', status: 'released', brand: 'samsung',
+    title: 'Voice Recorder 21.5.95.53 · Scheduled Recordings',
+    appType: '录音机 · 定时录音', aiNote: 'Auto transcribe',
+    date: '2026-12-07 · Galaxy Store v21.5.95.53',
+    verdict: 'mixed', label: '能力已进包',
+    gist: 'Galaxy Store 签名包检出 Scheduled Recordings（周重复/日历联动/提前提醒）；功能或仍隐藏，勿写成全量开放',
+    tags: [{t:'录音机',c:'tag-app'},{t:'定时录音',c:'tag-ai'},{t:'One UI 9.5',c:'tag-month'}],
+    pros: [],
+    cons: [],
+    quotes: [],
+    monthly: [
+      { ver:'v21.5.95.53', date:'2026-12-07', note:'📦 Galaxy Store 签名包含 Scheduled Recordings（最多 50 档、最长 10h、周重复、日历事件联动、10 分钟提醒；Auto transcribe ≤3h）。或仍为隐藏能力。来源：samupdater 拆包 / 洞察周度基线' }
+    ],
+    links: [
+      { label:'samupdater teardown', url:'https://samupdater.com/samsung-voice-recorder-21-5-95-53-one-ui-9-5-scheduled-recordings/' }
+    ]
+  },
+  {
     id: 'samsung-voice-recorder', status: 'released', brand: 'samsung',
     title: 'Voice Recorder · Galaxy AI 转录与摘要',
     appType: '录音机 · AI 转录/摘要', aiNote: 'AI 转录 / AI 摘要',
@@ -333,9 +370,9 @@ const entries = [
     id: 'google-play-system', status: 'released', brand: 'google',
     title: 'Google Play System · 月度更新公开',
     appType: '系统级 · 月度公开', aiNote: '',
-    date: '每月发布 · 11/30 v26.47（本轮）· Wallet NFC A/B/F',
+    date: '每月发布 · 12/07 v26.48（本轮）· Photos Tap to Share',
     verdict: 'good', label: '好评主导',
-    gist: '唯一每月公开系统级 Release Notes 的厂商；11/30 Play services v26.47：Wallet NFC A/B/F（QUICPay / iD）发卡增强；网页预交付 onboarding；v26.48 有版本无 RN',
+    gist: '唯一每月公开系统级 Release Notes 的厂商；12/07 Play services v26.48：Photos 内 Tap to Share、多账号 Sign-in、Wallet tokenize；详版见 google-play-system-2648',
     tags: [{t:'系统级',c:'tag-app'},{t:'月度公开',c:'tag-month'}],
     pros: [
       '唯一月度公开：Play services / Play Store / 系统服务 Release Notes 全公开，可按版本追踪',
@@ -351,7 +388,8 @@ const entries = [
     ],
     quotes: [],
     monthly: [
-      { ver:'Play Services v26.47', date:'2026-11-30', note:'🎉 Wallet NFC A/B/F（QUICPay / iD）发卡增强；Utilities 网页预交付 onboarding；Account Management 稳定性；Developer Services Location & Context。v26.48 有版本号、RN 未搜到。来源：Google System Services Release Notes / 洞察周度基线' },
+      { ver:'Play Services v26.48 + Store v54.4 + WebView v160', date:'2026-12-07', note:'🎉 Photos 内 Tap to Share；Sign-in with ease 多账号；Wallet ToS/NFC tokenize；Store AI 对比预览 / Sidekick Offline / Play Shorts；WebView v160。详版：updates/google-play-system-2648.html。来源：Google System Services Release Notes / 洞察周度基线' },
+      { ver:'Play Services v26.47', date:'2026-11-30', note:'🎉 Wallet NFC A/B/F（QUICPay / iD）发卡增强；Utilities 网页预交付 onboarding；Account Management 稳定性；Developer Services Location & Context。来源：Google System Services Release Notes / 洞察周度基线' },
       { ver:'Play Services v26.46 + Store v54.2', date:'2026-11-23', note:'🎉 Quick Share YouTube URI 预览；Wallet CVV/CVC 屏锁后自动填充；Google Pay India You 页卡券/证件；Play Settings 年龄范围应用级控制；Play Achievements；Auto 商店导航/主页。同周 AICore v26.11.12（11-25）、WebView v159（11-18）。来源：Google System Services Release Notes / 9to5Google' },
       { ver:'Play Services v26.45 + Store v54.1', date:'2026-11-16', note:'账号存储清理进度与大文件滑动审阅；手表可用手机 GNSS 户外定位省电；Store 表盘沉浸预览、无结果时推荐相关 App、Pixel Fold 虚拟手柄' },
       { ver:'Play Services v26.31', date:'2026-08-10', note:'Wear OS 运动路线精度提升（服务端处理原始定位数据）+ 账号管理开发者新功能；Play Store v52.7：大屏可从 Top Charts 直接打开应用详情页；Android AICore 音频流/效率/诊断优化' },
@@ -929,9 +967,9 @@ const entries = [
     id: 'google-photos', status: 'released', brand: 'google',
     title: 'Google Photos · Video Maker / Tap to Share（December Android Drop）',
     appType: '相册 · Photos', aiNote: '',
-    date: '2026-12-01 December Android Drop',
+    date: '2026-12-01 December Android Drop · 12/07 v26.48 加深',
     verdict: 'good', label: '实用增量',
-    gist: 'Video Maker 全球可用：Create 选模板与配乐，按拍子自动剪；Photos 内可直接 Tap to Share 碰一碰发图',
+    gist: 'Video Maker 全球可用；Photos 内 Tap to Share；Family Hub 相关演示一并挂入本轮周度基线',
     tags: [{t:'相册',c:'tag-app'},{t:'Video Maker',c:'tag-ai'},{t:'Tap to Share',c:'tag-app'},{t:'月更追踪',c:'tag-month'}],
     pros: [
       'Video Maker 全球上线：Create → Video maker，选时刻/模板/配乐后自动节拍剪辑',
@@ -966,7 +1004,9 @@ const DATE_MAP = {
   'apple-calendar': '2026-03',
   'apple-ios266': '2026-07-28',
   'google-recorder': '2025-07',
-  'google-play-system': '2026-11-30',
+  'google-play-system': '2026-12-07',
+  'google-play-system-2648': '2026-12-07',
+  'samsung-voice-recorder-215953': '2026-12-07',
   'xiaomi-hyperos3': '2026-11',
   'xiaomi-gallery': '2026-07',
   'oppo-coloros16': '2026-08',
@@ -979,7 +1019,7 @@ const DATE_MAP = {
   'oppo-coloros17': '2026-11',
   'samsung-browser': '2026-11',
   'oppo-photos': '2026-11',
-  'google-photos': '2026-12-01'
+  'google-photos': '2026-12-07'
 };
 entries.forEach(e => { e.sortDate = DATE_MAP[e.id] || '2025-01'; });
 
